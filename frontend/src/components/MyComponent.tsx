@@ -1,7 +1,8 @@
 const MyComponent = () => {
+    const data: any = 10;
 
     const handleClick = () => {
-        console.log('I have clicked the button')
+        console.log('I have clicked the button', data)
     }
     return (
         <div>
