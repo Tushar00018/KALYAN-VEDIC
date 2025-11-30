@@ -1,6 +1,15 @@
 server:
-  port: 8080
+  port: 9090
 
 spring:
   application:
     name: api-gateway
+  cloud:
+    gateway:
+      server:
+        webflux:
+          routes:
+            - id: booking-service
+              uri: lb://booking-service
+              predicates:
+                - Path=/auth/**, /user/**
