@@ -1,13 +1,13 @@
 package com.notification.notification_service;
 
-import org.junit.jupiter.api.Test;
-import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.boot.SpringApplication;
+import org.springframework.boot.autoconfigure.SpringBootApplication;
 
-@SpringBootTest
-class NotificationServiceApplicationTests {
+@SpringBootApplication
+class NotificationServiceApplication {
 
-	@Test
-	void contextLoads() {
+	public static void main(String[] args) {
+		SpringApplication.run(NotificationServiceApplication.class, args);
 	}
 
 }

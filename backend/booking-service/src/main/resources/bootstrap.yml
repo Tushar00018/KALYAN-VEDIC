@@ -1,0 +1,9 @@
+spring:
+  application:
+    name: booking-service
+
+  cloud:
+    config:
+      enabled: true
+      uri: http://localhost:5050
+      fail-fast: true
