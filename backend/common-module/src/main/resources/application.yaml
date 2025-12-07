@@ -1,0 +1,6 @@
+server:
+  port: 4040
+
+spring:
+  application:
+    name: common-module
