@@ -1,4 +1,4 @@
-package com.auth.auth_service.response;
+package com.common.common_module.response;
 
 import lombok.Builder;
 import lombok.Data;

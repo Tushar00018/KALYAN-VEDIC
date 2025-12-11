@@ -1,8 +1,8 @@
 package com.auth.auth_service.controller;
 
 import com.auth.auth_service.dao.LoginUser;
-import com.auth.auth_service.response.ApiResponse;
 import com.auth.auth_service.service.LoginService;
+import com.common.common_module.response.ApiResponse;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
