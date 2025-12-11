@@ -1,7 +1,7 @@
 package com.auth.auth_service.exception;
 
-import com.auth.auth_service.response.ApiResponse;
-import com.auth.auth_service.response.ErrorResponse;
+import com.common.common_module.response.ApiResponse;
+import com.common.common_module.response.ErrorResponse;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.validation.ConstraintViolationException;
 import org.springframework.dao.DataIntegrityViolationException;

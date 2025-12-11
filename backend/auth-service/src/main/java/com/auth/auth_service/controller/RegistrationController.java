@@ -1,8 +1,8 @@
 package com.auth.auth_service.controller;
 
 import com.auth.auth_service.model.User;
-import com.auth.auth_service.response.ApiResponse;
 import com.auth.auth_service.service.RegistrationService;
+import com.common.common_module.response.ApiResponse;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;

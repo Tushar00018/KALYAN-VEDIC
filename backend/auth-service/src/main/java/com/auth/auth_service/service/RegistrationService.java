@@ -2,7 +2,7 @@ package com.auth.auth_service.service;
 
 import com.auth.auth_service.model.User;
 import com.auth.auth_service.repository.UserRepo;
-import com.auth.auth_service.response.ApiResponse;
+import com.common.common_module.response.ApiResponse;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -19,6 +19,7 @@ public class RegistrationService {
     public ResponseEntity<ApiResponse<User>> register(User user) {
         user.setPassword(passwordEncoder.encode(user.getPassword()));
         User registeredUser = userRepo.save(user);
+        registeredUser.setPassword(null);
         ApiResponse<User> response = ApiResponse.<User>builder()
                 .success(Boolean.TRUE)
                 .message("Registered Successfully")
