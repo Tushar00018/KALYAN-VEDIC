@@ -1,7 +1,10 @@
-function App() {
+import { Login } from "@pages/login"
 
+const App: React.FC = () => {
   return (
-    <h1>This is an KALYAN-VEDIC APPLICATION helloooo ikhugyjcfvkuyj</h1>
+    <>
+      <Login />
+    </>
   )
 }
 

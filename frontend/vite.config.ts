@@ -14,5 +14,8 @@ export default defineConfig({
         additionalData: `@import "src/styles/variables.scss";`
       }
     }
+  },
+  server: {
+    port: 3000,
   }
 })
