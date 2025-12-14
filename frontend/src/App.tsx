@@ -1,10 +1,60 @@
-import { Login } from "@pages/login"
+import { useSelector } from "react-redux";
+import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
+import { RootState } from "./store/store";
+import { Suspense, useEffect } from "react";
+import { componentMapping, openRoutes } from "./routes";
+import "@styles/main.scss";
+import ModeSwitch from "@components/switch";
+import Unauthorized from "@pages/unauthorized";
 
 const App: React.FC = () => {
+  const appRoutes = useSelector((state: RootState) => state.commonDataReducer.routes);
+  const theme = useSelector((state: RootState) => state.commonDataReducer.theme);
+
+  useEffect(() => {
+    document.body.className = theme;
+  }, [theme]);
+
+  const getRoute = (routeKey: string, path: string, isAllowed: boolean, isProtected: boolean) => {
+    const Component = componentMapping[routeKey];
+    return (
+      <Route
+        key={routeKey}
+        path={path}
+        element={
+          !isAllowed ? (
+            <Unauthorized />
+          )
+            // : isProtected ? (
+            //   <Navigate to="/login" replace />
+            // ) 
+            : (
+              <Suspense fallback={<div>Loading...</div>}>
+                {Component && <Component />}
+              </Suspense>
+            )
+        }
+      />
+    );
+  };
+
+
   return (
-    <>
-      <Login />
-    </>
+    <div className={theme} >
+      <BrowserRouter>
+        <Routes>
+          <Route path='/' element={<Navigate to={'/login'} />} />
+          {openRoutes.map(({ key, path, isAllowed, isProtected }) => (
+            getRoute(key, path, isAllowed, isProtected)
+          ))}
+          {appRoutes?.map(({ key, path, isProtected, isAllowed }) => (
+            getRoute(key, path, isAllowed, isProtected)
+          ))}
+          <Route path='*' element={<Navigate to={'/404'} replace />} />
+        </Routes>
+      </BrowserRouter>
+      <ModeSwitch />
+    </div>
   )
 }
 

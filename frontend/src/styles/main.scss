@@ -1,0 +1,27 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap');
+
+body {
+    font-family: "Montserrat", sans-serif !important;
+}
+
+body input,
+body select,
+body button {
+    font-family: "Montserrat", sans-serif !important;
+}
+
+body.light {
+    background-color: aliceblue !important;
+    color: #040e22 !important;
+}
+
+body.dark {
+    background-color: #040e22 !important;
+    color: aliceblue !important;
+}
+
+body.dark input,
+body.dark select {
+    color: #040e22 !important;
+}
+

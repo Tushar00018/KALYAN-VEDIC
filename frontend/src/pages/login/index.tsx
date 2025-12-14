@@ -1,29 +1,148 @@
-import { useDispatch, useSelector } from "react-redux"
-import { updateAdminData } from "src/store/actions/admin";
-import { updateProviderData } from "src/store/actions/provider";
-import { updateUserData } from "src/store/actions/user";
+import { useEffect, useState } from "react";
+import './login.scss';
+import { FormData } from "src/typing/common";
+import { useLogin } from "src/queries/useLogin";
+import Dialog from "@components/dialog";
+import { Link, useNavigate } from "react-router-dom";
+import CommonFormField from "@components/commonformfield";
+import { FaGreaterThan } from "react-icons/fa6";
+import { toast } from "react-toastify";
+import { useDispatch, useSelector } from "react-redux";
+import { adminRoutes, blockedRoutes, deletedRoutes, providerRoutes, userRoutes } from "src/routes";
+import { updateCommonDataAction } from "src/store/actions/commonData";
 import { RootState } from "src/store/store";
 
-interface Login {
+export type FormKey = 'email' | 'password';
 
-}
-
-export const Login: React.FC<Login> = () => {
-    const adminName = useSelector((state: RootState) => state.adminReducer.userName);
-    const userName = useSelector((state: RootState) => state.userReducer.userName);
-    const providerName = useSelector((state: RootState) => state.providerReducer.userName);
+const data: Record<FormKey, FormData> = {
+    email: {
+        key: "email",
+        value: "",
+        label: "Email",
+        isRequired: true,
+        error: "",
+        type: "text"
+    },
+    password: {
+        key: "password",
+        value: "",
+        label: "Password",
+        isRequired: true,
+        error: "",
+        type: "text"
+    }
+};
+const Login = () => {
+    const navigate = useNavigate();
+    const { mutate, isPending } = useLogin();
     const dispatch = useDispatch();
+    const [formData, setFormData] = useState<Record<FormKey, FormData>>(data);
+    const isLoggedIn = useSelector((state: RootState) => state.commonDataReducer.isLogged);
+    const userStatus = useSelector((state: RootState) => state.commonDataReducer.userStatus);
+
+    useEffect(() => {
+        const navigations = {
+            ACTIVE: '/dashboard',
+            BLOCKED: '/logout',
+            DELETED: '/logout'
+        }
+        if (isLoggedIn && userStatus !== null) {
+            navigate(navigations[userStatus]);
+        }
+    }, [])
+
+    const handleChange = (key: FormKey, value: string) => {
+        setFormData((prev) => ({
+            ...prev,
+            [key]: {
+                ...prev[key],
+                value,
+                error: ''
+            }
+        }));
+    };
+
+    const handleSubmit = () => {
+        const emailRegex = /^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$/;
+        let shouldProceed = true;
+        (Object.keys(formData) as FormKey[]).forEach((key) => {
+            const { isRequired, value } = formData[key];
+            let errorMessage: string;
+            if (isRequired) {
+                if (!value) {
+                    errorMessage = 'This field is required';
+                    shouldProceed = false;
+                } else if (key === 'email' && !emailRegex.test(value)) {
+                    errorMessage = 'Invalid email address';
+                    shouldProceed = false;
+                }
+            }
+            setFormData((prev) => ({
+                ...prev,
+                [key]: {
+                    ...prev[key],
+                    error: errorMessage
+                }
+            }))
+        });
+        if (!shouldProceed) return;
+
+        const loginPayload = {
+            email: formData.email.value,
+            password: formData.password.value
+        };
+
+        mutate(loginPayload, {
+            onSuccess: (response) => {
+                toast.success('LoggedIn successfully, Navigating...');
+                const { status, type } = response.data;
+                const routeMapping = {
+                    USER: userRoutes,
+                    ADMIN: adminRoutes,
+                    PROVIDER: providerRoutes
+                }
+                const statusMappedRoutes = {
+                    BLOCKED: blockedRoutes,
+                    DELETED: deletedRoutes,
+                    ACTIVE: routeMapping[type]
+                }
+                dispatch(updateCommonDataAction('routes', statusMappedRoutes[status]));
+                dispatch(updateCommonDataAction('isLogged', true));
+                dispatch(updateCommonDataAction('userType', type));
+                dispatch(updateCommonDataAction('userStatus', status));
+                const navigationRout = {
+                    BLOCKED: '/blocked',
+                    DELETED: '/deleted',
+                    ACTIVE: '/dashboard'
+                }
+                navigate(navigationRout[status]);
+                setFormData(data);
+            },
+            onError: (error: any) => {
+                toast.error(error.response?.data.error.message);
+            }
+        });
+    };
+
     return (
-        <div>
-            <div>
-                <h1 onClick={() => dispatch(updateAdminData('isAdmin', false))} >{adminName}</h1>
+        <Dialog header='Login' open={true} >
+            <div className="login-container">
+                <CommonFormField
+                    formData={formData}
+                    handleChange={handleChange}
+                />
+                <div className="forget-password" >
+                    <Link to={'/reset-password'} >Forget Password ?</Link>
+                </div>
+                <button className="login-btn" onClick={handleSubmit}>{isPending ? 'Logging...' : 'Login'}</button>
+                <hr />
+                <div className="registration-block" >
+                    <Link to={'/registration'} >Don't have an Account</Link>
+                    <FaGreaterThan color='#8800ff' />
+                </div>
             </div>
-            <div>
-                <h1 onClick={() => dispatch(updateProviderData('isProvider', false))} >{providerName}</h1>
-            </div>
-            <div>
-                <h1 onClick={() => dispatch(updateUserData('isUser', false))} >{userName}</h1>
-            </div>
-        </div>
-    )
-}
+        </Dialog >
+    );
+};
+
+export default Login;

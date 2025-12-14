@@ -1,3 +1,7 @@
-const getLazyLoadedComponent = (path: string) => {
-    return React.lazy(() => import(path));
+export const errorMessages = {
+    REQUIRED: 'This field is required',
+}
+
+export const constructInvalidMsg = (label: string) => {
+    return `Invalid ${label}`;
 }

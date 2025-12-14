@@ -1,0 +1,69 @@
+.dialog-overlay {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  overflow: auto;
+
+  .dialog-container {
+    position: relative;
+    background-color: #ffffff;
+    color: #040e22;
+    min-width: 350px;
+    padding: 20px 25px;
+    border-radius: 10px;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    animation: popup 0.5s ease-out;
+  }
+
+  .dialog-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    .header {
+      font-size: 24px;
+      font-weight: 600;
+    }
+
+    svg {
+      cursor: pointer;
+    }
+  }
+
+  .dialog-footer {
+    display: flex;
+    justify-content: flex-end;
+
+    .button {
+      padding: 6px 14px;
+      border: none;
+      border-radius: 6px;
+      background-color: #4f46e5;
+      color: #ffffff;
+      font-size: 16px;
+      cursor: pointer;
+      transition: background-color 0.2s ease;
+
+      &:hover {
+        background-color: #4338ca;
+      }
+    }
+  }
+}
+
+@keyframes popup {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}

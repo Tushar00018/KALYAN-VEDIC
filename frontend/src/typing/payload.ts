@@ -1,4 +1,4 @@
 interface Payload {
-    phone: number,
+    phone: string,
     password: string
 }

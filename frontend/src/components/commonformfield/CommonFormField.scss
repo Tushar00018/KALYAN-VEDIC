@@ -1,0 +1,61 @@
+.common-form-field {
+    .form-fields {
+        display: flex;
+        flex-direction: column;
+        margin-bottom: 16px;
+
+        .field-label {
+            margin-bottom: 5px;
+        }
+    }
+
+    select,
+    input {
+        padding: 8px 10px;
+        font-size: 14px;
+        border-radius: 4px;
+        border: 1px solid #ccc;
+
+        &:focus {
+            outline: none;
+            border-color: #1976d2;
+        }
+    }
+
+    .field-label {
+        display: flex;
+    }
+
+    .error-text {
+        color: red;
+        font-size: 12px;
+        margin-top: 4px;
+    }
+
+    .required {
+        color: red;
+        margin-left: 4px;
+    }
+
+    .field-error {
+
+        input {
+            border: 1px solid red !important;
+        }
+
+        input::placeholder {
+            color: red;
+            opacity: 1;
+        }
+        select {
+            border: 1px solid red !important;
+            color: red !important;
+            opacity: 1;
+
+            option {
+                color: #040e22 !important;
+            }
+        }
+        
+    }
+}

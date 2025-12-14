@@ -2,12 +2,12 @@ import { createSlice, PayloadAction } from "@reduxjs/toolkit";
 
 export interface UserStore {
     userName: string,
-    isUser: boolean
+    userType: string
 }
 
 const initialState: UserStore = {
-    userName: 'Rajat Patidar',
-    isUser: true
+    userName: '',
+    userType: ''
 }
 
 const user = createSlice({
