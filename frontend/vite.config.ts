@@ -8,11 +8,7 @@ export default defineConfig({
   plugins: [react(), viteTsconfigPaths(), visualizer({ filename: "dist/bundle-report.html" }), checker({
     typescript: true,
   })],
-  css: {
-    preprocessorOptions: {
-      scss: {
-        additionalData: `@import "src/styles/variables.scss";`
-      }
-    }
+  server: {
+    port: 3000,
   }
 })
