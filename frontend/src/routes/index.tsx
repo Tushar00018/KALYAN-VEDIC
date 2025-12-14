@@ -90,13 +90,13 @@ export const getLazyLoadedComponent = (path: string) => {
 }
 
 export const componentMapping = {
-    login: lazy(() => import('../pages/login')),
-    logout: lazy(() => import('../pages/logout')),
-    registration: lazy(() => import('../pages/registration')),
-    dashboard: lazy(() => import('../pages/dashboard')),
-    unauthorized: lazy(() => import('../pages/unauthorized')),
-    notFound: lazy(() => import('../pages/notFound')),
-    blocked: lazy(() => import('../pages/blocked')),
-    deleted: lazy(() => import('../pages/deleted')),
-    resetPassword: lazy(() => import('../pages/resetPassword')),
+    login: lazy(() => import('../pages/login/index')),
+    logout: lazy(() => import('../pages/logout/index')),
+    registration: lazy(() => import('../pages/registration/index')),
+    dashboard: lazy(() => import('../pages/dashboard/index')),
+    unauthorized: lazy(() => import('../pages/unauthorized/index')),
+    notFound: lazy(() => import('../pages/notFound/index')),
+    blocked: lazy(() => import('../pages/blocked/index')),
+    deleted: lazy(() => import('../pages/deleted/index')),
+    resetPassword: lazy(() => import('../pages/resetPassword/index')),
 };
