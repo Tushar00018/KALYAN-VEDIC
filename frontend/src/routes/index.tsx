@@ -1,4 +1,4 @@
-import React from "react";
+import React, { lazy } from "react";
 import { Routes } from "src/typing/common";
 
 export const openRoutes: Routes[] = [
@@ -89,14 +89,14 @@ export const getLazyLoadedComponent = (path: string) => {
     return React.lazy(() => import(path));
 }
 
-export const componentMapping: Record<string, React.FC> = {
-    login: getLazyLoadedComponent('../pages/login'),
-    logout: getLazyLoadedComponent('../pages/logout'),
-    registration: getLazyLoadedComponent('../pages/registration'),
-    dashboard: getLazyLoadedComponent('../pages/dashboard'),
-    unauthorized: getLazyLoadedComponent('../pages/unauthorized'),
-    notFound: getLazyLoadedComponent('../pages/notFound'),
-    blocked: getLazyLoadedComponent('../pages/blocked'),
-    deleted: getLazyLoadedComponent('../pages/deleted'),
-    resetPassword: getLazyLoadedComponent('../pages/resetPassword'),
-}
+export const componentMapping = {
+    login: lazy(() => import('../pages/login')),
+    logout: lazy(() => import('../pages/logout')),
+    registration: lazy(() => import('../pages/registration')),
+    dashboard: lazy(() => import('../pages/dashboard')),
+    unauthorized: lazy(() => import('../pages/unauthorized')),
+    notFound: lazy(() => import('../pages/notFound')),
+    blocked: lazy(() => import('../pages/blocked')),
+    deleted: lazy(() => import('../pages/deleted')),
+    resetPassword: lazy(() => import('../pages/resetPassword')),
+};
