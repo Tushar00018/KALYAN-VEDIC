@@ -31,6 +31,12 @@ export const openRoutes: Routes[] = [
         key: 'notFound',
         isProtected: false,
         isAllowed: true,
+    },
+    {
+        path: '/reset-password',
+        key: 'resetPassword',
+        isProtected: false,
+        isAllowed: true,
     }
 ]
 
@@ -92,4 +98,5 @@ export const componentMapping: Record<string, React.FC> = {
     notFound: getLazyLoadedComponent('../pages/notFound'),
     blocked: getLazyLoadedComponent('../pages/blocked'),
     deleted: getLazyLoadedComponent('../pages/deleted'),
+    resetPassword: getLazyLoadedComponent('../pages/resetPassword'),
 }
