@@ -6,6 +6,7 @@ import { componentMapping, openRoutes } from "./routes";
 import "@styles/main.scss";
 import ModeSwitch from "@components/switch";
 import Unauthorized from "@pages/unauthorized";
+import { RouteKey } from "./typing/common";
 
 const App: React.FC = () => {
   const appRoutes = useSelector((state: RootState) => state.commonDataReducer.routes);
@@ -15,7 +16,7 @@ const App: React.FC = () => {
     document.body.className = theme;
   }, [theme]);
 
-  const getRoute = (routeKey: string, path: string, isAllowed: boolean, isProtected: boolean) => {
+  const getRoute = (routeKey: RouteKey, path: string, isAllowed: boolean, isProtected: boolean) => {
     const Component = componentMapping[routeKey];
     return (
       <Route

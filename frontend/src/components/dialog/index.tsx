@@ -1,4 +1,4 @@
-import './Dialog.scss';
+import './dialog.scss';
 import { RxCross1 } from "react-icons/rx";
 
 interface Dialog {

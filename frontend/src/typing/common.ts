@@ -1,10 +1,13 @@
+import { componentMapping } from "src/routes";
+
 export interface Routes {
     path: string,
-    key: string,
+    key: RouteKey,
     isProtected: boolean,
     isAllowed: boolean
 }
 
+export type RouteKey = keyof typeof componentMapping;
 export type FieldType = 'text' | 'number' | 'select';
 export type EndPoint = 'login' | 'logout' | 'register';
 export type UserType = 'PROVIDER' | 'USER' | 'ADMIN';
