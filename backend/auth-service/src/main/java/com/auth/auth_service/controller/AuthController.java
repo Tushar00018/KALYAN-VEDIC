@@ -1,23 +1,49 @@
 package com.auth.auth_service.controller;
 
+import com.auth.auth_service.dao.LoginUser;
+import com.auth.auth_service.dao.ResetPassword;
+import com.auth.auth_service.service.AuthService;
+import com.common.common_module.model.UserDto;
+import com.common.common_module.response.ApiResponse;
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import com.auth.auth_service.model.User;
 import com.auth.auth_service.repository.UserRepo;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
 @RestController
 @RequiredArgsConstructor
-@RequestMapping("/user")
+@RequestMapping("/v1")
 public class AuthController {
 
     private final UserRepo userRepo;
+    private final AuthService authService;
 
-    @GetMapping
+    @GetMapping("/user")
     public List<User> getUser() {
         return userRepo.findAll();
+    }
+
+    @PostMapping("/login")
+    public ResponseEntity<ApiResponse<UserDto>> login(@Valid @RequestBody LoginUser loginUser) {
+        return authService.login(loginUser);
+    }
+
+    @PostMapping("/register")
+    public ResponseEntity<ApiResponse<User>> register(@Valid @RequestBody User user) {
+        return authService.register(user) ;
+    }
+
+    @PostMapping("/logout")
+    public ResponseEntity<ApiResponse<Void>> logout() {
+        return authService.logout() ;
+    }
+
+    @PatchMapping("/reset-password")
+    public ResponseEntity<ApiResponse<User>> updatePassword(@Valid @RequestBody ResetPassword resetPassword) {
+        return authService.resetPassword(resetPassword);
     }
 }
