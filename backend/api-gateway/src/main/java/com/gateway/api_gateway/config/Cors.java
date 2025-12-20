@@ -13,7 +13,8 @@ public class Cors {
     public CorsWebFilter corsWebFilter() {
         CorsConfiguration corsConfig = new CorsConfiguration();
         corsConfig.addAllowedOrigin("http://localhost:3000");
-        corsConfig.addAllowedMethod("*"); // or list individually
+        corsConfig.addAllowedOrigin("https://kalyan-vedic.vercel.app");
+        corsConfig.addAllowedMethod("*");
         corsConfig.addAllowedHeader("*");
         corsConfig.setAllowCredentials(true);
 

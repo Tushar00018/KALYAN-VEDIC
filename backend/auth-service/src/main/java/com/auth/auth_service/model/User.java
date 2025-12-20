@@ -44,6 +44,7 @@ public class User {
     @Email(message = "Invalid email format")
     private String email;
 
+    @Indexed(unique = true)
     @NotBlank(message = "Mobile number is required")
     @Pattern(regexp = "^\\+?[0-9]{10,15}$", message = "Invalid mobile number")
     private String mobile;
