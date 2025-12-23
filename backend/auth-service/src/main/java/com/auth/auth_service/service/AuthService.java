@@ -2,9 +2,9 @@ package com.auth.auth_service.service;
 
 import com.auth.auth_service.dao.LoginUser;
 import com.auth.auth_service.dao.ResetPassword;
-import com.auth.auth_service.exception.BusinessException;
 import com.auth.auth_service.model.User;
 import com.auth.auth_service.repository.UserRepo;
+import com.common.common_module.exception.BusinessException;
 import com.common.common_module.model.UserDto;
 import com.common.common_module.response.ApiResponse;
 import com.common.common_module.utility.Constants;
