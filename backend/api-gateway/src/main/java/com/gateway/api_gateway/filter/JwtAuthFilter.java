@@ -46,7 +46,7 @@ public class JwtAuthFilter implements WebFilter {
 
         ServerHttpRequest request = exchange.getRequest();
         ServerHttpResponse response = exchange.getResponse();
-        if (request.getPath().value().startsWith("/auth/")) {
+        if (request.getPath().value().startsWith("/authService/")) {
             return chain.filter(exchange);
         }
         HttpCookie accessTokenCookie = exchange.getRequest()
@@ -58,7 +58,7 @@ public class JwtAuthFilter implements WebFilter {
                 .getFirst(Constants.REFRESH_TOKEN);
 
 
-        if (accessTokenCookie != null || accessRefreshToken != null) {
+        if (accessTokenCookie != null && accessRefreshToken != null) {
 
             String token = accessTokenCookie.getValue();
             String refreshToken = accessRefreshToken.getValue();

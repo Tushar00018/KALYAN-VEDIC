@@ -1,4 +1,4 @@
-package com.auth.auth_service.exception;
+package com.common.common_module.exception;
 
 public class BusinessException extends RuntimeException {
     private final String code;

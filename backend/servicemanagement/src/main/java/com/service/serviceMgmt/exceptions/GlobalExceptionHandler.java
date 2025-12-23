@@ -1,5 +1,7 @@
-package com.auth.auth_service.exception;
+package com.service.serviceMgmt.exceptions;
 
+
+import com.common.common_module.exception.BusinessException;
 import com.common.common_module.response.ApiResponse;
 import com.common.common_module.response.ErrorResponse;
 import com.common.common_module.utility.UtilityMethods;
@@ -12,8 +14,8 @@ import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.MethodArgumentNotValidException;
-import org.springframework.web.bind.annotation.ControllerAdvice;
 import org.springframework.web.bind.annotation.ExceptionHandler;
+import org.springframework.web.bind.annotation.RestControllerAdvice;
 
 import java.time.Instant;
 import java.util.HashMap;
@@ -21,7 +23,7 @@ import java.util.Map;
 import java.util.stream.Collectors;
 
 @Slf4j
-@ControllerAdvice
+@RestControllerAdvice
 public class GlobalExceptionHandler {
 
     @ExceptionHandler(BusinessException.class)
