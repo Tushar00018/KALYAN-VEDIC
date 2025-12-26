@@ -12,6 +12,17 @@
         <module name="auth-service" />
         <module name="config-service" />
       </profile>
+      <profile name="Annotation profile for serviceManagement" enabled="true">
+        <sourceOutputDir name="target/generated-sources/annotations" />
+        <sourceTestOutputDir name="target/generated-test-sources/test-annotations" />
+        <outputRelativeToContentRoot value="true" />
+        <processorPath useClasspath="false">
+          <entry name="$MAVEN_REPOSITORY$/org/projectlombok/lombok/1.18.42/lombok-1.18.42.jar" />
+          <entry name="$MAVEN_REPOSITORY$/org/projectlombok/lombok/1.18.42/lombok-1.18.42.jar" />
+        </processorPath>
+        <module name="notification-service" />
+        <module name="booking-service" />
+      </profile>
       <profile name="Annotation profile for common-module" enabled="true">
         <sourceOutputDir name="target/generated-sources/annotations" />
         <sourceTestOutputDir name="target/generated-test-sources/test-annotations" />
@@ -20,14 +31,23 @@
           <entry name="$MAVEN_REPOSITORY$/org/projectlombok/lombok/1.18.42/lombok-1.18.42.jar" />
         </processorPath>
         <module name="common-module" />
-        <module name="notification-service" />
-        <module name="booking-service" />
+      </profile>
+      <profile name="Annotation profile for servicemanagement" enabled="true">
+        <sourceOutputDir name="target/generated-sources/annotations" />
+        <sourceTestOutputDir name="target/generated-test-sources/test-annotations" />
+        <outputRelativeToContentRoot value="true" />
+        <processorPath useClasspath="false">
+          <entry name="$MAVEN_REPOSITORY$/org/projectlombok/lombok/1.18.42/lombok-1.18.42.jar" />
+        </processorPath>
+        <module name="servicemanagement" />
       </profile>
     </annotationProcessing>
     <bytecodeTargetLevel>
+      <module name="application" target="1.5" />
       <module name="backend" target="1.5" />
       <module name="common_module" target="21" />
       <module name="e-kalyan-vedica" target="1.5" />
+      <module name="service-management" target="21" />
     </bytecodeTargetLevel>
   </component>
   <component name="JavacSettings">
@@ -40,6 +60,8 @@
       <module name="config-service" options="-parameters" />
       <module name="eureka-service" options="-parameters" />
       <module name="notification-service" options="-parameters" />
+      <module name="service-management" options="-parameters" />
+      <module name="servicemanagement" options="-parameters" />
     </option>
   </component>
 </project>
