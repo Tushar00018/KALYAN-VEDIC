@@ -9,7 +9,7 @@ export interface Routes {
 
 export type RouteKey = keyof typeof componentMapping;
 export type FieldType = 'text' | 'number' | 'select';
-export type EndPoint = 'login' | 'logout' | 'register';
+export type EndPoint = 'login' | 'logout' | 'register' | 'resetPassword' | 'user';
 export type UserType = 'PROVIDER' | 'USER' | 'ADMIN';
 export type UserStatus = 'ACTIVE' | 'BLOCKED' | 'DELETED';
 
