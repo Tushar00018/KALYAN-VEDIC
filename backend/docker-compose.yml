@@ -1,0 +1,67 @@
+version: "3.9"
+
+services:
+
+  config-service:
+    build: ./config-service
+    container_name: config-service
+    ports:
+      - "5050:5050"
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:5050/actuator/health"]
+      interval: 10s
+      retries: 5
+
+  eureka-service:
+    build: ./eureka-service
+    container_name: eureka-service
+    ports:
+      - "8761:8761"
+    depends_on:
+      config-service:
+        condition: service_healthy
+
+  api-gateway:
+    build: ./api-gateway
+    container_name: api-gateway
+    ports:
+      - "9090:9090"
+    depends_on:
+      - config-service
+      - eureka-service
+
+  auth-service:
+    build: ./auth-service
+    container_name: auth-service
+    ports:
+      - "8080:8080"
+    depends_on:
+      - config-service
+      - eureka-service
+
+  booking-service:
+    build: ./booking-service
+    container_name: booking-service
+    ports:
+      - "7070:7070"
+    depends_on:
+      - config-service
+      - eureka-service
+
+  notification-service:
+    build: ./notification-service
+    container_name: notification-service
+    ports:
+      - "6060:6060"
+    depends_on:
+      - config-service
+      - eureka-service
+
+  service-management:
+    build: ./service-management
+    container_name: service-management
+    ports:
+      - "4040:4040"
+    depends_on:
+      - config-service
+      - eureka-service
