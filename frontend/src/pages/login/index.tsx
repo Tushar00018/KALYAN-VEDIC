@@ -18,7 +18,7 @@ export type FormKey = 'email' | 'password';
 const data: Record<FormKey, FormData> = {
     email: {
         key: "email",
-        value: "ganesh@kalyanvedic.com",
+        value: "",
         label: "Email",
         isRequired: true,
         error: "",
@@ -26,7 +26,7 @@ const data: Record<FormKey, FormData> = {
     },
     password: {
         key: "password",
-        value: "Ganesh@1234",
+        value: "",
         label: "Password",
         isRequired: true,
         error: "",
@@ -47,11 +47,11 @@ const Login = () => {
             BLOCKED: '/logout',
             DELETED: '/logout'
         }
-        if (isLoggedIn && userStatus !== null) {
-            navigate(navigations[userStatus]);
-        }
         if (!isLoggedIn) {
             dispatch(updateToInitialState());
+        }
+        if (isLoggedIn && userStatus !== null) {
+            navigate(navigations[userStatus]);
         }
     }, [isLoggedIn])
 
