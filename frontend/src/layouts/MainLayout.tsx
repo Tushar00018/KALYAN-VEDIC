@@ -1,10 +1,17 @@
+import { Outlet, useNavigate } from "react-router-dom";
 import React, { useState } from "react";
-import { Outlet } from "react-router-dom";
 import { IoMenu } from "react-icons/io5";
+import { sideBars } from "@utils/common";
 import "./mainLayout.scss";
 
 const MainLayout: React.FC = () => {
+    const navigate = useNavigate();
     const [sidebarOpen, setSidebarOpen] = useState(false);
+
+    const handleSideBarClick = (path: string) => {
+        navigate(path);
+        setSidebarOpen(false);
+    }
 
     return (
         <div className={`main-layout ${sidebarOpen ? "sidebar-open" : "sidebar-close"}`}>
@@ -13,12 +20,14 @@ const MainLayout: React.FC = () => {
             >
                 {sidebarOpen && (
                     <span className="sidebar-icons">
-                        {[1, 2, 3, 4, 5, 6, "7 data da da ds asd aqwe aklom lml"].map((icon, index) => (
+                        {sideBars.map(({ label, icon: Icon, path }, key) => (
                             <h4
-                                key={index}
-                                className="sidebar-icon"
+                                key={key}
+                                className="sidebar-content"
+                                onClick={() => handleSideBarClick(path)}
                             >
-                                ICON ICON ICON  {icon}
+                                <Icon size={24} />
+                                <span>{label}</span>
                             </h4>
                         ))}
                     </span>

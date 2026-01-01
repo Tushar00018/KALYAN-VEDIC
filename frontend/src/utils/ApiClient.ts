@@ -10,7 +10,7 @@ export const axiosInstance = axios.create({
 });
 
 const redirectionPaths: Record<number, string> = {
-    401: '/login',
+    401: '/logout',
     403: '/unauthorized'
 }
 
@@ -19,10 +19,20 @@ axiosInstance.interceptors.response.use(
         return response;
     },
     (error) => {
-        const statusCode: number = error.response?.status;
-        if (redirectionPaths[statusCode]) {
+        console.error('AXIOS ERROR:', error);
+
+        const statusCode = error.response?.status;
+
+        if (error.code === 'ERR_NETWORK') {
+            window.location.href = '/logout';
+            return;
+        }
+
+        if (statusCode && redirectionPaths[statusCode]) {
             window.location.href = redirectionPaths[statusCode];
         }
+
         return Promise.reject(error);
     }
 );
+
