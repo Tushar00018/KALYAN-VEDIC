@@ -7,10 +7,12 @@ import "@styles/main.scss";
 import ModeSwitch from "@components/switch";
 import Unauthorized from "@pages/unauthorized";
 import { RouteKey } from "./typing/common";
+import MainLayout from "./layouts/MainLayout";
 
 const App: React.FC = () => {
   const appRoutes = useSelector((state: RootState) => state.commonDataReducer.routes);
   const theme = useSelector((state: RootState) => state.commonDataReducer.theme);
+  const isLoggedIn = useSelector((state: RootState) => state.commonDataReducer.isLogged);
 
   useEffect(() => {
     document.body.className = theme;
@@ -44,14 +46,16 @@ const App: React.FC = () => {
     <div className={theme} >
       <BrowserRouter>
         <Routes>
-          <Route path='/' element={<Navigate to={'/login'} />} />
-          {openRoutes.map(({ key, path, isAllowed, isProtected }) => (
-            getRoute(key, path, isAllowed, isProtected)
-          ))}
-          {appRoutes?.map(({ key, path, isProtected, isAllowed }) => (
-            getRoute(key, path, isAllowed, isProtected)
-          ))}
-          <Route path='*' element={<Navigate to={'/404'} replace />} />
+          <Route element={isLoggedIn && <MainLayout />} >
+            <Route path='/' element={<Navigate to={'/login'} />} />
+            {openRoutes.map(({ key, path, isAllowed, isProtected }) => (
+              getRoute(key, path, isAllowed, isProtected)
+            ))}
+            {appRoutes?.map(({ key, path, isProtected, isAllowed }) => (
+              getRoute(key, path, isAllowed, isProtected)
+            ))}
+            <Route path='*' element={<Navigate to={'/404'} replace />} />
+          </Route>
         </Routes>
       </BrowserRouter>
       <ModeSwitch />

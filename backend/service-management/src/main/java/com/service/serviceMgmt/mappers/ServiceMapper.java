@@ -1,0 +1,48 @@
+package com.service.serviceMgmt.mappers;
+
+import com.service.serviceMgmt.dao.ServiceDAO;
+import com.service.serviceMgmt.indices.ServiceIndex;
+import com.service.serviceMgmt.model.ServiceDocument;
+import com.service.serviceMgmt.model.ServiceResource;
+
+public class ServiceMapper {
+
+    public static ServiceDocument toServiceDaoToDoc(ServiceDAO serviceDAO) {
+        ServiceDocument serviceDocument = new ServiceDocument();
+        serviceDocument.setServiceName(serviceDAO.getServiceName());
+        serviceDocument.setServiceType(serviceDAO.getServiceType());
+        serviceDocument.setDescription(serviceDAO.getDescription());
+        ServiceResource serviceResource = new ServiceResource();
+        serviceResource.setId(serviceDAO.getResource());
+        serviceDocument.setResource(serviceResource);
+        serviceDocument.setMinCapacity(serviceDAO.getMinCapacity());
+        serviceDocument.setMaxCapacity(serviceDAO.getMaxCapacity());
+        serviceDocument.setStatus(serviceDAO.getStatus());
+        return serviceDocument;
+    }
+
+    public static ServiceDAO toServiceDocTODao(ServiceDocument serviceDocument) {
+        ServiceDAO serviceDAO = new ServiceDAO();
+        serviceDAO.setId(serviceDocument.getId());
+        serviceDAO.setServiceName(serviceDocument.getServiceName());
+        serviceDAO.setServiceType(serviceDocument.getServiceType());
+        serviceDAO.setDescription(serviceDocument.getDescription());
+        serviceDAO.setMinCapacity(serviceDocument.getMinCapacity());
+        serviceDAO.setMaxCapacity(serviceDocument.getMaxCapacity());
+        serviceDAO.setStatus(serviceDocument.getStatus());
+        return serviceDAO;
+    }
+
+    public static ServiceIndex toServiceDocToIndex(ServiceDocument serviceCreateRequest) {
+        ServiceIndex serviceIndex = new ServiceIndex();
+        serviceIndex.setId(serviceCreateRequest.getId());
+        serviceIndex.setServiceName(serviceCreateRequest.getServiceName());
+        serviceIndex.setServiceType(serviceCreateRequest.getServiceType());
+        serviceIndex.setDescription(serviceCreateRequest.getDescription());
+        serviceIndex.setResource(serviceCreateRequest.getResource());
+        serviceIndex.setMinCapacity(serviceCreateRequest.getMinCapacity());
+        serviceIndex.setMaxCapacity(serviceCreateRequest.getMaxCapacity());
+        serviceIndex.setStatus(serviceCreateRequest.getStatus());
+        return serviceIndex;
+    }
+}

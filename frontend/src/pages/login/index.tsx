@@ -11,6 +11,7 @@ import { useDispatch, useSelector } from "react-redux";
 import { adminRoutes, blockedRoutes, deletedRoutes, providerRoutes, userRoutes } from "src/routes";
 import { updateCommonDataAction } from "src/store/actions/commonData";
 import { RootState } from "src/store/store";
+import { updateToInitialState } from "src/store/reducer/common";
 
 export type FormKey = 'email' | 'password';
 
@@ -46,10 +47,13 @@ const Login = () => {
             BLOCKED: '/logout',
             DELETED: '/logout'
         }
+        if (!isLoggedIn) {
+            dispatch(updateToInitialState());
+        }
         if (isLoggedIn && userStatus !== null) {
             navigate(navigations[userStatus]);
         }
-    }, [])
+    }, [isLoggedIn])
 
     const handleChange = (key: FormKey, value: string) => {
         setFormData((prev) => ({

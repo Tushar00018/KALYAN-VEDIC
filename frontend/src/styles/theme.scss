@@ -1,10 +1,13 @@
-:root {
-  --bg: #ffffff;
-  --text: #000000;
+.dark {
+  --text-color: aliceblue;
+  --bg-color: #0f1214;
+  --border: rgb(136, 135, 135);
+  --nav-bg: #0f1214;
 }
 
-[dark-theme='dark'] {
-  --bg: #121212;
-  --text: #ffffff;
+.light {
+  --text-color: #0f1214;
+  --bg-color: aliceblue;
+  --border: rgb(136, 135, 135);
+  --nav-bg: rgb(217, 233, 249);
 }
-
