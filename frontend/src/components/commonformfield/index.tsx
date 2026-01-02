@@ -1,6 +1,8 @@
-import { FormKey } from '@pages/login';
+import { useState } from 'react';
 import './CommonFormField.scss';
 import { FormData } from 'src/typing/common';
+
+type FormKey = any;
 
 interface CommonFormFieldProps {
     formData: Record<FormKey, FormData>;
@@ -11,6 +13,13 @@ const CommonFormField: React.FC<CommonFormFieldProps> = ({
     formData,
     handleChange,
 }) => {
+
+    const [isFocused, setIsFocused] = useState(false);
+
+    const handleOptionClick = (option: string, fieldKey: string) => {
+        handleChange(fieldKey, option);
+        setIsFocused(false);
+    };
 
     const handleNumberChange = (key: FormKey, value: string) => {
         if (value === "") {
@@ -25,7 +34,7 @@ const CommonFormField: React.FC<CommonFormFieldProps> = ({
 
     return (
         <div className="common-form-field">
-            {(Object.keys(formData) as FormKey[]).map((fieldKey) => {
+            {(Object.keys(formData)).map((fieldKey) => {
                 const {
                     key,
                     type,
@@ -34,8 +43,9 @@ const CommonFormField: React.FC<CommonFormFieldProps> = ({
                     isRequired,
                     error,
                     options,
-                    maxLength
-                } = formData[fieldKey];
+                    maxLength,
+                    showLabel
+                } = formData[fieldKey] as any;
 
                 if (type === 'text') {
                     return (
@@ -111,7 +121,7 @@ const CommonFormField: React.FC<CommonFormFieldProps> = ({
                                     Select {label}
                                 </option>
 
-                                {options?.map((option) => (
+                                {options?.map((option: string) => (
                                     <option key={option} value={option}>
                                         {option}
                                     </option>
@@ -123,6 +133,43 @@ const CommonFormField: React.FC<CommonFormFieldProps> = ({
                             )}
                         </span>
                     );
+                }
+
+                if (type === 'search') {
+                    return (
+                        <span key={fieldKey} className={`${fieldKey}-field form-fields ${error ? "field-error" : ""}`}>
+                            {showLabel && (
+                                <label htmlFor={fieldKey} className="field-label">
+                                    {label}
+                                    {isRequired && <span className="required">*</span>}
+                                </label>
+                            )}
+
+                            <input
+                                id={fieldKey}
+                                value={value}
+                                placeholder={label}
+                                aria-label={label}
+                                onChange={(e) => handleChange(fieldKey, e.target.value)}
+                                onFocus={() => setIsFocused(true)}
+                                onBlur={() => setTimeout(() => setIsFocused(false), 150)}
+                            />
+
+                            {isFocused && options?.length > 0 && (
+                                <span className="search-options">
+                                    {options.map((option: string, index: number) => (
+                                        <span
+                                            key={index}
+                                            className="option"
+                                            onMouseDown={() => handleOptionClick(option, fieldKey)}
+                                        >
+                                            {option}
+                                        </span>
+                                    ))}
+                                </span>
+                            )}
+                        </span>
+                    )
                 }
 
                 return null;

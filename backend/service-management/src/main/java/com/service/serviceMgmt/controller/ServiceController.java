@@ -3,10 +3,14 @@ package com.service.serviceMgmt.controller;
 import com.common.common_module.response.ApiResponse;
 import com.service.serviceMgmt.dao.ServiceDAO;
 import com.service.serviceMgmt.dto.ServiceDTO;
+import com.service.serviceMgmt.indices.ServiceIndex;
+import com.service.serviceMgmt.model.ServiceDocument;
 import com.service.serviceMgmt.model.ServiceResource;
+import com.service.serviceMgmt.repository.ServiceRepo;
 import com.service.serviceMgmt.service.ServiceApplicationService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -21,6 +25,12 @@ import java.util.List;
 public class ServiceController {
 
     private final ServiceApplicationService serviceApplicationService;
+    private final ServiceRepo serviceRepo;
+
+    @GetMapping
+    public ResponseEntity<ApiResponse<Iterable<ServiceIndex>>> getIndexedServices() {
+        return serviceApplicationService.getServices();
+    }
 
     @PostMapping
     public ResponseEntity<ApiResponse<ServiceDTO>> addService(
