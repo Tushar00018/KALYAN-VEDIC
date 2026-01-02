@@ -4,11 +4,13 @@ import com.common.common_module.exception.BusinessException;
 import com.common.common_module.response.ApiResponse;
 import com.service.serviceMgmt.dao.ServiceDAO;
 import com.service.serviceMgmt.dto.ServiceDTO;
+import com.service.serviceMgmt.indices.ServiceIndex;
 import com.service.serviceMgmt.mappers.ServiceMapper;
 import com.service.serviceMgmt.model.ServiceDocument;
 import com.service.serviceMgmt.model.ServiceResource;
 import com.service.serviceMgmt.producers.ServiceProducer;
 import com.service.serviceMgmt.repository.ResourceRepo;
+import com.service.serviceMgmt.repository.ServiceElasticRepo;
 import com.service.serviceMgmt.repository.ServiceRepo;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -31,6 +33,7 @@ public class ServiceApplicationService {
     private final ResourceRepo resourceRepo;
     private final ServiceProducer serviceProducer;
     private final CloudinaryService cloudinaryService;
+    private final ServiceElasticRepo serviceElasticRepo;
 
     public ResponseEntity<ApiResponse<ServiceDTO>> createService(ServiceDAO service) {
         ServiceDocument serviceDocument = serviceRepo.save(ServiceMapper.toServiceDaoToDoc(service));
@@ -88,4 +91,13 @@ public class ServiceApplicationService {
         return ResponseEntity.status(HttpStatus.CREATED).body(response);
     }
 
+    public ResponseEntity<ApiResponse<Iterable<ServiceIndex>>> getServices() {
+        Iterable<ServiceIndex> services = serviceElasticRepo.findAll();
+        ApiResponse<Iterable<ServiceIndex>> response = ApiResponse.<Iterable<ServiceIndex>>builder()
+                .success(Boolean.TRUE)
+                .message("Fetched all services successfully")
+                .data(services)
+                .build();
+        return ResponseEntity.status(HttpStatus.OK).body(response);
+    }
 }
