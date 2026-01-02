@@ -13,12 +13,12 @@ import { updateCommonDataAction } from "src/store/actions/commonData";
 import { RootState } from "src/store/store";
 import { updateToInitialState } from "src/store/reducer/common";
 
-export type FormKey = 'email' | 'password';
+export type LoginKey = 'email' | 'password';
 
-const data: Record<FormKey, FormData> = {
+const data: Record<LoginKey, FormData> = {
     email: {
         key: "email",
-        value: "",
+        value: "ganesh@kalyanvedic.com",
         label: "Email",
         isRequired: true,
         error: "",
@@ -26,7 +26,7 @@ const data: Record<FormKey, FormData> = {
     },
     password: {
         key: "password",
-        value: "",
+        value: "Ganesh@1234",
         label: "Password",
         isRequired: true,
         error: "",
@@ -37,7 +37,7 @@ const Login = () => {
     const navigate = useNavigate();
     const { mutate, isPending } = useLogin();
     const dispatch = useDispatch();
-    const [formData, setFormData] = useState<Record<FormKey, FormData>>(data);
+    const [formData, setFormData] = useState<Record<LoginKey, FormData>>(data);
     const isLoggedIn = useSelector((state: RootState) => state.commonDataReducer.isLogged);
     const userStatus = useSelector((state: RootState) => state.commonDataReducer.userStatus);
 
@@ -55,7 +55,7 @@ const Login = () => {
         }
     }, [isLoggedIn])
 
-    const handleChange = (key: FormKey, value: string) => {
+    const handleChange = (key: LoginKey, value: string) => {
         setFormData((prev) => ({
             ...prev,
             [key]: {
@@ -69,7 +69,7 @@ const Login = () => {
     const handleSubmit = () => {
         const emailRegex = /^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$/;
         let shouldProceed = true;
-        (Object.keys(formData) as FormKey[]).forEach((key) => {
+        (Object.keys(formData) as LoginKey[]).forEach((key) => {
             const { isRequired, value } = formData[key];
             let errorMessage: string;
             if (isRequired) {

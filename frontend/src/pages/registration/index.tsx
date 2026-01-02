@@ -8,9 +8,9 @@ import { useRegister } from "src/queries/useRegistration";
 import { toast } from "react-toastify";
 import { useNavigate } from "react-router-dom";
 
-export type FormKey = 'email' | 'password' | 'firstName' | 'lastName' | 'mobile' | 'userType';
+export type RegistrationFormKey = 'email' | 'password' | 'firstName' | 'lastName' | 'mobile' | 'userType';
 
-const data: Record<FormKey, FormData> = {
+const data: Record<RegistrationFormKey, FormData> = {
     email: {
         key: "email",
         value: "",
@@ -63,11 +63,11 @@ const data: Record<FormKey, FormData> = {
     }
 };
 const Registration: React.FC = () => {
-    const [formData, setFormData] = useState<Record<FormKey, FormData>>(data);
+    const [formData, setFormData] = useState<Record<RegistrationFormKey, FormData>>(data);
     const { mutate, isPending } = useRegister();
     const navigate = useNavigate();
 
-    const handleFormChange = (key: FormKey, value: string) => {
+    const handleFormChange = (key: RegistrationFormKey, value: string) => {
         setFormData((prev) => ({
             ...prev,
             [key]: {
@@ -81,7 +81,7 @@ const Registration: React.FC = () => {
     const handleSaveClick = () => {
         const emailRegex = /^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$/;
         let shouldProceed = true;
-        (Object.keys(formData) as FormKey[]).forEach((key) => {
+        (Object.keys(formData) as RegistrationFormKey[]).forEach((key) => {
             const { isRequired, value } = formData[key];
             let errorMessage: string;
             if (isRequired) {
