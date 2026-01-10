@@ -39,7 +39,7 @@ const Login = () => {
     const dispatch = useDispatch();
     const [formData, setFormData] = useState<Record<LoginKey, FormData>>(data);
     const isLoggedIn = useSelector((state: RootState) => state.commonDataReducer.isLogged);
-    const userStatus = useSelector((state: RootState) => state.commonDataReducer.userStatus);
+    const userStatus = useSelector((state: RootState) => state.commonDataReducer.metaData.userStatus);
 
     useEffect(() => {
         const navigations = {
@@ -99,7 +99,7 @@ const Login = () => {
         mutate(loginPayload, {
             onSuccess: (response) => {
                 toast.success('LoggedIn successfully, Navigating...');
-                const { status, type } = response.data;
+                const { status, type, firstName, lastName, id, email, mobile, profile } = response.data;
                 const routeMapping = {
                     USER: userRoutes,
                     ADMIN: adminRoutes,
@@ -110,10 +110,19 @@ const Login = () => {
                     DELETED: deletedRoutes,
                     ACTIVE: routeMapping[type]
                 }
+                const metaData = {
+                    id,
+                    email,
+                    mobile,
+                    userStatus: status,
+                    userType: type,
+                    userName: `${firstName} ${lastName}`,
+                    profile: profile ? profile : 'https://res.cloudinary.com/dt6osnwe3/image/upload/v1767380077/117964202-abstract-sign-avatar-men-icon-male-profile-white-symbol-on-gray-circle-background-vector_ggjlyn.avif',
+                }
+                console.log(metaData)
                 dispatch(updateCommonDataAction('routes', statusMappedRoutes[status]));
                 dispatch(updateCommonDataAction('isLogged', true));
-                dispatch(updateCommonDataAction('userType', type));
-                dispatch(updateCommonDataAction('userStatus', status));
+                dispatch(updateCommonDataAction('metaData', metaData));
                 const navigationRout = {
                     BLOCKED: '/blocked',
                     DELETED: '/deleted',

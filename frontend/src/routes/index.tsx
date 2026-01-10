@@ -42,7 +42,7 @@ export const openRoutes: Routes[] = [
 
 export const adminRoutes: Routes[] = [
     {
-        path: '/dashboard',
+        path: '/admin/dashboard',
         key: 'dashboard',
         isProtected: false,
         isAllowed: true,
@@ -51,7 +51,7 @@ export const adminRoutes: Routes[] = [
 
 export const providerRoutes: Routes[] = [
     {
-        path: '/dashboard',
+        path: '/provider/dashboard',
         key: 'dashboard',
         isProtected: false,
         isAllowed: true,

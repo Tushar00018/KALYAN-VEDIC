@@ -13,13 +13,14 @@ export type LoginResponse = {
     success: boolean;
     message: string,
     data: {
-        id: number;
+        id: string;
         email: string;
-        firstName: string,
-        lastName: string,
-        mobile: string,
-        type: UserType,
-        status: UserStatus
+        firstName: string;
+        lastName: string;
+        mobile: string;
+        type: UserType;
+        status: UserStatus;
+        profile: string;
     };
 };
 

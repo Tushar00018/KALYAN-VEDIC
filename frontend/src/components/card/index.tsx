@@ -35,7 +35,7 @@ const ServiceCard: React.FC<ServiceCard> = ({ service }) => {
             <div className="fade-wrapper">
                 <img
                     loading="lazy"
-                    src={images[index]}
+                    src={images?.[index]}
                     alt={serviceName}
                     className={`fade-image ${fade ? "fade-in" : "fade-out"}`}
                 />

@@ -3,18 +3,32 @@ import { Routes, UserStatus, UserType } from "src/typing/common";
 
 export interface CommonData {
     routes: Routes[],
-    theme: 'dark' | 'light',
-    isLogged: boolean,
-    userType: UserType | null,
-    userStatus: UserStatus | null,
+    theme: 'dark' | 'light';
+    isLogged: boolean;
+    metaData: {
+        id: string;
+        email: string;
+        mobile: string;
+        userName: string;
+        userType: UserType | null;
+        userStatus: UserStatus | null;
+        profile: string;
+    }
 }
 
 const initialState: CommonData = {
     routes: [],
     theme: 'dark',
     isLogged: false,
-    userType: null,
-    userStatus: null,
+    metaData: {
+        id: '',
+        email: '',
+        mobile: '',
+        userName: '',
+        userType: null,
+        userStatus: null,
+        profile: ''
+    }
 }
 
 const commonData = createSlice({

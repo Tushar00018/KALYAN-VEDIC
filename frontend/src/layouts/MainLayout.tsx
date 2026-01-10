@@ -1,5 +1,5 @@
 import { Outlet, useNavigate } from "react-router-dom";
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { IoMenu } from "react-icons/io5";
 import { sideBars } from "@utils/common";
 import "./mainLayout.scss";
@@ -8,14 +8,20 @@ import CommonFormField from "@components/commonformfield";
 import { CgProfile } from "react-icons/cg";
 import { IoIosNotificationsOutline } from "react-icons/io";
 import { useDebounce } from "src/hooks/useDebounce";
+import { IoCartOutline } from "react-icons/io5";
 import { useGetServices } from "src/queries/useGetServices";
-
+import { useSelector } from "react-redux";
+import { RootState } from "src/store/store";
+import Badge from "@mui/material/Badge";
 
 export type SearchBarKey = 'search';
 
 const MainLayout: React.FC = () => {
     const navigate = useNavigate();
+    const profileRef = useRef<HTMLSpanElement | null>(null);
     const [sidebarOpen, setSidebarOpen] = useState(false);
+    const [showProfile, setShowProfile] = useState(false);
+    const [searchKey, setSearchKey] = useState('');
     const [formData, setFormData] = useState<Record<SearchBarKey, FormData>>({
         search: {
             key: "search",
@@ -28,13 +34,10 @@ const MainLayout: React.FC = () => {
             showLabel: false
         }
     });
-    const searchKey = useDebounce(formData.search.value);
+    const debouncedKey = useDebounce(formData.search.value);
     const { data, isPending } = useGetServices(searchKey);
+    const { userName, email, mobile, profile } = useSelector((state: RootState) => state.commonDataReducer.metaData);
 
-    const handleSideBarClick = (path: string) => {
-        navigate(path);
-        setSidebarOpen(false);
-    }
 
     useEffect(() => {
         if (!isPending && data) {
@@ -42,13 +45,31 @@ const MainLayout: React.FC = () => {
                 ...prev,
                 search: {
                     ...prev.search,
-                    options: data?.map((data) => data.serviceName),
+                    options: data as string[],
                 }
             }))
         }
     }, [data, isPending])
 
-    const handleChange = (key: SearchBarKey, value: string) => {
+    useEffect(() => {
+        const handleClickOutside = (event: MouseEvent) => {
+            if ( profileRef.current && !profileRef.current.contains(event.target as Node)) {
+                setShowProfile(false);
+            }
+        };
+
+        document.addEventListener("mousedown", handleClickOutside);
+        return () => {
+            document.removeEventListener("mousedown", handleClickOutside);
+        };
+    }, []);
+
+    const handleSideBarClick = (path: string) => {
+        navigate(path);
+        setSidebarOpen(false);
+    };
+
+    const handleChange = (key: SearchBarKey, value: string, isSearch?: boolean) => {
         setFormData((prev) => ({
             ...prev,
             [key]: {
@@ -56,7 +77,16 @@ const MainLayout: React.FC = () => {
                 value
             }
         }))
-    }
+        if (isSearch) {
+            setSearchKey('');
+        } else {
+            setSearchKey(debouncedKey);
+        }
+    };
+
+    const handleProfileClick = () => {
+        setShowProfile((prev) => !prev);
+    };
 
     return (
         <div className={`main-layout ${sidebarOpen ? "sidebar-open" : "sidebar-close"}`}>
@@ -80,7 +110,6 @@ const MainLayout: React.FC = () => {
                         </span>
                     </>
                 )}
-
             </aside>
 
             {sidebarOpen && (
@@ -104,9 +133,31 @@ const MainLayout: React.FC = () => {
                             formData={formData}
                             handleChange={handleChange}
                         />
-                        <span>
-                            <span><IoIosNotificationsOutline size={24} /></span>
-                            <span><CgProfile size={24} /></span>
+                        <span className="navbar-right" >
+                            <Badge badgeContent={4} color="info">
+                                <IoCartOutline size={34} />
+                            </Badge>
+                            <IoIosNotificationsOutline size={34} />
+                            <span className="profile-wrapper" ref={profileRef} >
+                                <CgProfile size={30} onClick={handleProfileClick} />
+                                {showProfile && (
+                                    <div className="profile-card">
+                                        <div className="card" >
+                                            <img
+                                                src={profile}
+                                                alt="Profile"
+                                                width={80}
+                                                height={80}
+                                                loading="lazy"
+                                            />
+                                            <p>{userName}</p>
+                                            <p>{email}</p>
+                                            <p>{mobile}</p>
+                                        </div>
+                                        <h3 className="logout" onClick={() => navigate('/logout')} >Logout</h3>
+                                    </div>
+                                )}
+                            </span>
                         </span>
                     </span>
                 </header>
