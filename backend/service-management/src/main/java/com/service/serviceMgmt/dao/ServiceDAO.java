@@ -19,6 +19,9 @@ public class ServiceDAO {
     public static final String REQ_SERVICE_TYPE = "ServiceIndex type is required";
     public static final String REQ_DESCRIPTION = "Description is required";
     public static final String REQ_IMAGES = "Missing reference ID of an resource";
+    public static final String REQ_PRICE = "Service price/day is required";
+    public static final String REQ_ADDRESS = "Service address is required";
+    public static final String REQ_LAT_LANG = "Latitude and longitude are required";
     public static final String MIN_CAPACITY = "Minimum Capacity must be at least 10";
     public static final String MAX_CAPACITY = "Maximum capacity is required";
     public static final String MAX_IMAGES = "Maximum 10 images allowed";
@@ -52,4 +55,22 @@ public class ServiceDAO {
     private String resource;
 
     private Map<String, Object> data;
+
+    @NotNull(message = REQ_PRICE)
+    @DecimalMin(value = "0.0")
+    private Float price;
+
+    @NotNull(message = REQ_ADDRESS)
+    private String address;
+
+    @NotNull(message = REQ_LAT_LANG)
+    @DecimalMin(value = "-90.0")
+    @DecimalMax(value = "90.0")
+    private Float latitude;
+
+    @NotNull(message = REQ_LAT_LANG)
+    @DecimalMin(value = "-180.0")
+    @DecimalMax(value = "180.0")
+    private Float longitude;
+
 }
