@@ -10,6 +10,7 @@ import org.springframework.data.mongodb.core.mapping.Document;
 import org.springframework.data.mongodb.core.mapping.DocumentReference;
 
 import java.time.Instant;
+import java.util.List;
 import java.util.Map;
 
 @Data
@@ -24,7 +25,12 @@ public class ServiceDocument {
     private int minCapacity;
     private int maxCapacity;
     private String description;
-
+    private float price;
+    private String address;
+    private float latitude;
+    private float longitude;
+    @DocumentReference(lazy = true)
+    private List<Review> review;
     @DocumentReference(lazy = true)
     private ServiceResource resource;
     private Map<String, Object> data;

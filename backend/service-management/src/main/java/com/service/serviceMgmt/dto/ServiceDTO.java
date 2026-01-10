@@ -3,8 +3,10 @@ package com.service.serviceMgmt.dto;
 import com.service.serviceMgmt.dao.ServiceDAO;
 import com.service.serviceMgmt.enums.ServiceType;
 import com.service.serviceMgmt.enums.Status;
+import com.service.serviceMgmt.model.Review;
 import com.service.serviceMgmt.model.ServiceDocument;
 import com.service.serviceMgmt.model.ServiceResource;
+import jakarta.validation.constraints.NotNull;
 import lombok.Data;
 
 import java.util.List;
@@ -21,6 +23,11 @@ public class ServiceDTO {
     private String description;
     private ServiceResource resource;
     private Map<String, Object> data;
+    private float price;
+    private List<Review> review;
+    private String address;
+    private float latitude;
+    private float longitude;
 
     public static ServiceDTO toServiceDocToDto(ServiceDocument serviceDocument) {
         ServiceDTO serviceDTO = new ServiceDTO();
@@ -33,6 +40,11 @@ public class ServiceDTO {
         serviceDTO.setDescription(serviceDocument.getDescription());
         serviceDTO.setResource(serviceDocument.getResource());
         serviceDTO.setData(serviceDocument.getData());
+        serviceDTO.setPrice(serviceDocument.getPrice());
+        serviceDTO.setReview(serviceDocument.getReview());
+        serviceDTO.setAddress(serviceDocument.getAddress());
+        serviceDTO.setLatitude(serviceDocument.getLatitude());
+        serviceDTO.setLongitude(serviceDocument.getLongitude());
         return serviceDTO;
     }
 
@@ -45,6 +57,10 @@ public class ServiceDTO {
         serviceDTO.setMaxCapacity(serviceDAO.getMaxCapacity());
         serviceDTO.setDescription(serviceDAO.getDescription());
         serviceDTO.setData(serviceDAO.getData());
+        serviceDTO.setPrice(serviceDAO.getPrice());
+        serviceDTO.setAddress(serviceDAO.getAddress());
+        serviceDTO.setLatitude(serviceDAO.getLatitude());
+        serviceDTO.setLongitude(serviceDAO.getLongitude());
         return serviceDTO;
     }
 
@@ -58,6 +74,10 @@ public class ServiceDTO {
         serviceDocument.setDescription(serviceDTO.getDescription());
         serviceDocument.setResource(serviceDTO.getResource());
         serviceDocument.setData(serviceDTO.getData());
+        serviceDocument.setPrice(serviceDTO.getPrice());
+        serviceDocument.setAddress(serviceDTO.getAddress());
+        serviceDocument.setLatitude(serviceDTO.getLatitude());
+        serviceDocument.setLongitude(serviceDTO.getLongitude());
         return serviceDocument;
     }
 }

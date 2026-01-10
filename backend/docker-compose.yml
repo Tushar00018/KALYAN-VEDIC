@@ -3,65 +3,129 @@ version: "3.9"
 services:
 
   config-service:
-    build: ./config-service
-    container_name: config-service
+    build:
+      context: .
+      dockerfile: config-service/Dockerfile
+    image: myapp/config-service:1.0
+    env_file:
+      - .env
+    environment:
+      JAVA_TOOL_OPTIONS: -Djava.net.preferIPv4Stack=true
+    sysctls:
+      net.ipv6.conf.all.disable_ipv6: 1
     ports:
       - "5050:5050"
     healthcheck:
       test: ["CMD", "curl", "-f", "http://localhost:5050/actuator/health"]
       interval: 10s
       retries: 5
+    networks:
+      - microservices-net
 
   eureka-service:
-    build: ./eureka-service
-    container_name: eureka-service
+    build:
+      context: .
+      dockerfile: eureka-service/Dockerfile
+    image: myapp/eureka-service:1.0
+    env_file:
+      - .env
     ports:
       - "8761:8761"
     depends_on:
       config-service:
         condition: service_healthy
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8761/actuator/health"]
+      interval: 10s
+      retries: 5
+    networks:
+      - microservices-net
 
   api-gateway:
-    build: ./api-gateway
-    container_name: api-gateway
+    build:
+      context: .
+      dockerfile: api-gateway/Dockerfile
+    image: myapp/api-gateway:1.0
+    env_file:
+      - .env
     ports:
       - "9090:9090"
     depends_on:
-      - config-service
-      - eureka-service
+      config-service:
+        condition: service_healthy
+      eureka-service:
+        condition: service_healthy
+    networks:
+      - microservices-net
 
   auth-service:
-    build: ./auth-service
-    container_name: auth-service
+    build:
+      context: .
+      dockerfile: auth-service/Dockerfile
+    image: myapp/auth-service:1.0
+    env_file:
+      - .env
     ports:
       - "8080:8080"
     depends_on:
-      - config-service
-      - eureka-service
+      config-service:
+        condition: service_healthy
+      eureka-service:
+        condition: service_healthy
+    networks:
+      - microservices-net
 
   booking-service:
-    build: ./booking-service
-    container_name: booking-service
+    build:
+      context: .
+      dockerfile: booking-service/Dockerfile
+    image: myapp/booking-service:1.0
+    env_file:
+      - .env
     ports:
       - "7070:7070"
     depends_on:
-      - config-service
-      - eureka-service
+      config-service:
+        condition: service_healthy
+      eureka-service:
+        condition: service_healthy
+    networks:
+      - microservices-net
 
   notification-service:
-    build: ./notification-service
-    container_name: notification-service
+    build:
+      context: .
+      dockerfile: notification-service/Dockerfile
+    image: myapp/notification-service:1.0
+    env_file:
+      - .env
     ports:
       - "6060:6060"
     depends_on:
-      - config-service
-      - eureka-service
+      config-service:
+        condition: service_healthy
+      eureka-service:
+        condition: service_healthy
+    networks:
+      - microservices-net
 
   service-management:
-    build: ./service-management
-    container_name: service-management
+    build:
+      context: .
+      dockerfile: service-management/Dockerfile
+    image: myapp/service-management:1.0
+    env_file:
+      - .env
     ports:
       - "4040:4040"
     depends_on:
-      - config-service
-      - eureka-service
+      config-service:
+        condition: service_healthy
+      eureka-service:
+        condition: service_healthy
+    networks:
+      - microservices-net
+
+networks:
+  microservices-net:
+    driver: bridge
