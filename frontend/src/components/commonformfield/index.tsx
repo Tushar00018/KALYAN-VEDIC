@@ -6,7 +6,7 @@ type FormKey = any;
 
 interface CommonFormFieldProps {
     formData: Record<FormKey, FormData>;
-    handleChange: (key: FormKey, value: string) => void;
+    handleChange: (key: FormKey, value: string, isSearch?: boolean) => void;
 }
 
 const CommonFormField: React.FC<CommonFormFieldProps> = ({
@@ -17,7 +17,7 @@ const CommonFormField: React.FC<CommonFormFieldProps> = ({
     const [isFocused, setIsFocused] = useState(false);
 
     const handleOptionClick = (option: string, fieldKey: string) => {
-        handleChange(fieldKey, option);
+        handleChange(fieldKey, option, true);
         setIsFocused(false);
     };
 

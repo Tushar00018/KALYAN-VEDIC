@@ -76,7 +76,7 @@
         display: flex;
         align-items: center;
         justify-content: end;
-        gap: 32%;
+        gap: 25%;
 
         .common-form-field {
           width: 35%;
@@ -84,6 +84,51 @@
 
         .form-fields {
           margin-bottom: 0px;
+        }
+
+        .navbar-right {
+          display: flex;
+          gap: 25px;
+
+          svg {
+            cursor: pointer;
+          }
+
+          .profile-wrapper {
+            position: relative;
+            display: inline-flex;
+            align-items: center;
+          }
+
+          .profile-card {
+            position: absolute;
+            top: calc(100% + 10px);
+            right: 0;
+            background: #fdfdfd;
+            color: black;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+            z-index: 200;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+
+            .card {
+              display: flex;
+              flex-direction: column;
+              align-items: center;
+              gap: 15px;
+              padding: 30px;
+            }
+
+            .logout {
+              width: 100%;
+              border-top: 1px solid black;
+              text-align: center;
+              padding: 10px;
+              cursor: pointer;
+            }
+          }
         }
       }
     }

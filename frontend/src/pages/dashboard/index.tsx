@@ -31,7 +31,7 @@ const Dashboard: React.FC = () => {
     return (
         <div className="dashboard" >
             <div className="dashboard-cards" >
-                {allServices?.map((service: Service) => (
+                {(allServices as Service[])?.map((service: Service) => (
                     <ServiceCard
                         key={service.id}
                         service={service}
