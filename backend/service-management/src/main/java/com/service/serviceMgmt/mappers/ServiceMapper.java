@@ -18,6 +18,10 @@ public class ServiceMapper {
         serviceDocument.setMinCapacity(serviceDAO.getMinCapacity());
         serviceDocument.setMaxCapacity(serviceDAO.getMaxCapacity());
         serviceDocument.setStatus(serviceDAO.getStatus());
+        serviceDocument.setAddress(serviceDAO.getAddress());
+        serviceDocument.setLatitude(serviceDAO.getLatitude());
+        serviceDocument.setLongitude(serviceDAO.getLongitude());
+        serviceDocument.setPrice(serviceDAO.getPrice());
         return serviceDocument;
     }
 
@@ -43,6 +47,10 @@ public class ServiceMapper {
         serviceIndex.setMinCapacity(serviceCreateRequest.getMinCapacity());
         serviceIndex.setMaxCapacity(serviceCreateRequest.getMaxCapacity());
         serviceIndex.setStatus(serviceCreateRequest.getStatus());
+        serviceIndex.setAddress(serviceCreateRequest.getAddress());
+        serviceIndex.setLatitude(serviceCreateRequest.getLatitude());
+        serviceIndex.setLongitude(serviceCreateRequest.getLongitude());
+        serviceIndex.setPrice(serviceCreateRequest.getPrice());
         return serviceIndex;
     }
 }
