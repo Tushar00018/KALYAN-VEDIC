@@ -17,6 +17,7 @@ public class Cors {
         corsConfig.setAllowedOriginPatterns(
                 List.of(
                         "http://localhost:3000",
+                        "http://localhost:3001",
                         "https://kalyan-vedic.vercel.app"
                 )
         );

@@ -15,6 +15,7 @@ public class ServiceProducer {
     public static final String SERVICE_TOPIC = "SERVICE-TOPIC";
 
     public void publishServiceDocumentEvent(ServiceDocument serviceDocument) {
+        log.info("Publishing Serving document : {}", serviceDocument);
         kafkaTemplate.send(SERVICE_TOPIC, serviceDocument);
     }
 }

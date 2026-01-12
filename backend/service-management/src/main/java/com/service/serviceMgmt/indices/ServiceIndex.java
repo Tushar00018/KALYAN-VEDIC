@@ -24,9 +24,9 @@ public class ServiceIndex {
 
     @Id
     private String id;
-    @Field(type = FieldType.Text, analyzer = "autocomplete", searchAnalyzer = "autocomplete_search")
+    @Field(type = FieldType.Text, analyzer = "autocomplete_analyzer", searchAnalyzer = "autocomplete_search_analyzer")
     private String serviceName;
-    @Field(type = FieldType.Keyword)
+    @Field(type = FieldType.Text)
     private ServiceType serviceType;
     @Field(type = FieldType.Keyword)
     private Status status;
