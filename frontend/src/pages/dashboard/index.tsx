@@ -1,45 +1,40 @@
-import ServiceCard from "@components/card";
-import { useDispatch } from "react-redux";
-import { useNavigate } from "react-router-dom";
-import { useGetServices } from "src/queries/useGetServices";
-import { useLogout } from "src/queries/useLogout";
-import { updateCommonDataAction } from "src/store/actions/commonData";
-import './dashboard.scss';
-import { Service } from "src/typing/responses";
+import ServiceCard from '@components/card'
+import { useGetServices } from 'src/queries/useGetServices'
+import { useGetRecentViewed } from 'src/queries/useGetRecentViewed'
+import { Service } from 'src/typing/responses'
+import Loading from '@components/loading/Index'
+import './dashboard.scss'
 
 const Dashboard: React.FC = () => {
+  const { data: allServices, isLoading } = useGetServices()
+  const { data: recentViewedServices } = useGetRecentViewed()
 
-    const navigate = useNavigate();
-    const dispatch = useDispatch();
+  if (isLoading) {
+    return <Loading isForCards />
+  }
 
-    const { mutateAsync } = useLogout();
-    const { data: allServices, isLoading } = useGetServices();
-
-    const handleClick = async () => {
-        try {
-            await mutateAsync();
-        } finally {
-            dispatch(updateCommonDataAction('isLogged', false));
-            navigate('/login');
-        }
-    };
-
-    if (isLoading) {
-        return <h1>Loading...</h1>
-    }
-
-    return (
-        <div className="dashboard" >
-            <div className="dashboard-cards" >
-                {allServices?.map((service: Service) => (
-                    <ServiceCard
-                        key={service.id}
-                        service={service}
-                    />
-                ))}
-            </div>
+  return (
+    <div className="dashboard">
+      {(recentViewedServices as Service[])?.length > 0 && (
+        <section className="recent-services">
+          <h3 className="section-title">Recently Viewed</h3>
+          <div className="dashboard-cards horizontal-scroll">
+            {(recentViewedServices as Service[]).map((service) => (
+              <ServiceCard key={service.id} service={service} />
+            ))}
+          </div>
+        </section>
+      )}
+      <section className="all-services">
+        <h3 className="section-title">All Services</h3>
+        <div className="dashboard-cards grid-view">
+          {(allServices as Service[]).map((service) => (
+            <ServiceCard key={service.id} service={service} />
+          ))}
         </div>
-    )
+      </section>
+    </div>
+  )
 }
 
 export default Dashboard;

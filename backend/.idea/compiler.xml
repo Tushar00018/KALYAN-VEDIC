@@ -12,26 +12,6 @@
         <module name="auth-service" />
         <module name="config-service" />
       </profile>
-      <profile name="Annotation profile for serviceManagement" enabled="true">
-        <sourceOutputDir name="target/generated-sources/annotations" />
-        <sourceTestOutputDir name="target/generated-test-sources/test-annotations" />
-        <outputRelativeToContentRoot value="true" />
-        <processorPath useClasspath="false">
-          <entry name="$MAVEN_REPOSITORY$/org/projectlombok/lombok/1.18.42/lombok-1.18.42.jar" />
-          <entry name="$MAVEN_REPOSITORY$/org/projectlombok/lombok/1.18.42/lombok-1.18.42.jar" />
-        </processorPath>
-        <module name="notification-service" />
-        <module name="booking-service" />
-      </profile>
-      <profile name="Annotation profile for common-module" enabled="true">
-        <sourceOutputDir name="target/generated-sources/annotations" />
-        <sourceTestOutputDir name="target/generated-test-sources/test-annotations" />
-        <outputRelativeToContentRoot value="true" />
-        <processorPath useClasspath="false">
-          <entry name="$MAVEN_REPOSITORY$/org/projectlombok/lombok/1.18.42/lombok-1.18.42.jar" />
-        </processorPath>
-        <module name="common-module" />
-      </profile>
       <profile name="Annotation profile for servicemanagement" enabled="true">
         <sourceOutputDir name="target/generated-sources/annotations" />
         <sourceTestOutputDir name="target/generated-test-sources/test-annotations" />
@@ -41,13 +21,31 @@
         </processorPath>
         <module name="servicemanagement" />
       </profile>
+      <profile name="Annotation profile for kalyan-vedica" enabled="true">
+        <sourceOutputDir name="target/generated-sources/annotations" />
+        <sourceTestOutputDir name="target/generated-test-sources/test-annotations" />
+        <outputRelativeToContentRoot value="true" />
+        <processorPath useClasspath="false">
+          <entry name="$MAVEN_REPOSITORY$/org/projectlombok/lombok/unknown/lombok-unknown.jar" />
+        </processorPath>
+        <module name="notification-service" />
+        <module name="booking-service" />
+      </profile>
+      <profile name="Annotation profile for service-management" enabled="true">
+        <sourceOutputDir name="target/generated-sources/annotations" />
+        <sourceTestOutputDir name="target/generated-test-sources/test-annotations" />
+        <outputRelativeToContentRoot value="true" />
+        <processorPath useClasspath="false">
+          <entry name="$MAVEN_REPOSITORY$/org/projectlombok/lombok/1.18.30/lombok-1.18.30.jar" />
+        </processorPath>
+        <module name="service-management" />
+      </profile>
     </annotationProcessing>
     <bytecodeTargetLevel>
       <module name="application" target="1.5" />
       <module name="backend" target="1.5" />
       <module name="common_module" target="21" />
       <module name="e-kalyan-vedica" target="1.5" />
-      <module name="service-management" target="21" />
     </bytecodeTargetLevel>
   </component>
   <component name="JavacSettings">

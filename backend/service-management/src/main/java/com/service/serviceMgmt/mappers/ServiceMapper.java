@@ -1,7 +1,9 @@
 package com.service.serviceMgmt.mappers;
 
 import com.service.serviceMgmt.dao.ServiceDAO;
+import com.service.serviceMgmt.indices.AuditIndex;
 import com.service.serviceMgmt.indices.ServiceIndex;
+import com.service.serviceMgmt.model.Audit;
 import com.service.serviceMgmt.model.ServiceDocument;
 import com.service.serviceMgmt.model.ServiceResource;
 
@@ -18,6 +20,10 @@ public class ServiceMapper {
         serviceDocument.setMinCapacity(serviceDAO.getMinCapacity());
         serviceDocument.setMaxCapacity(serviceDAO.getMaxCapacity());
         serviceDocument.setStatus(serviceDAO.getStatus());
+        serviceDocument.setAddress(serviceDAO.getAddress());
+        serviceDocument.setLatitude(serviceDAO.getLatitude());
+        serviceDocument.setLongitude(serviceDAO.getLongitude());
+        serviceDocument.setPrice(serviceDAO.getPrice());
         return serviceDocument;
     }
 
@@ -43,6 +49,25 @@ public class ServiceMapper {
         serviceIndex.setMinCapacity(serviceCreateRequest.getMinCapacity());
         serviceIndex.setMaxCapacity(serviceCreateRequest.getMaxCapacity());
         serviceIndex.setStatus(serviceCreateRequest.getStatus());
+        serviceIndex.setAddress(serviceCreateRequest.getAddress());
+        serviceIndex.setLatitude(serviceCreateRequest.getLatitude());
+        serviceIndex.setLongitude(serviceCreateRequest.getLongitude());
+        serviceIndex.setPrice(serviceCreateRequest.getPrice());
+        serviceIndex.setCreatedAt(serviceCreateRequest.getCreatedAt());
+        serviceIndex.setUpdatedAt(serviceCreateRequest.getUpdatedAt());
+        serviceIndex.setData(serviceCreateRequest.getData());
+        serviceIndex.setReview(serviceCreateRequest.getReview());
         return serviceIndex;
+    }
+
+    public static AuditIndex auditDocToIndex(Audit audit) {
+        AuditIndex auditIndex = new AuditIndex();
+        auditIndex.setId(audit.getId());
+        auditIndex.setUserId(audit.getUserId());
+        auditIndex.setMappedData(audit.getMappedData());
+        auditIndex.setType(audit.getType());
+        auditIndex.setCreatedAt(audit.getCreatedDate());
+        auditIndex.setUpdatedAt(audit.getUpdatedDate());
+        return auditIndex;
     }
 }

@@ -3,10 +3,17 @@ server:
   servlet:
     context-path: /serviceMgmt
 
+cloudinary:
+  name: ${CLOUDINARY_NAME}
+  key: ${CLOUDINARY_KEY}
+  secret: ${CLOUDINARY_SECRET}
+
 spring:
   application:
     name: service-management
   kafka:
+    listener:
+      ack-mode: manual
     bootstrap-servers: localhost:9092
     producer:
       client-id: producer-group
@@ -17,6 +24,7 @@ spring:
 
     consumer:
       group-id: consumer-group
+      enable-auto-commit: false
       key-deserializer: org.springframework.kafka.support.serializer.ErrorHandlingDeserializer
       value-deserializer: org.springframework.kafka.support.serializer.ErrorHandlingDeserializer
       properties:

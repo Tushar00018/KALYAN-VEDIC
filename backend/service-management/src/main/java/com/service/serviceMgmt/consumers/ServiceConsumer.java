@@ -25,7 +25,7 @@ import java.util.Optional;
 @RequiredArgsConstructor
 public class ServiceConsumer {
 
-    private static final String GROUP_ID = "service-index-consumer-v1";
+    private static final String GROUP_ID = "consumer-group";
 
     private final ResourceRepo resourceRepo;
     private final ServiceElasticRepo serviceElasticRepo;
@@ -72,8 +72,8 @@ public class ServiceConsumer {
             );
             ack.acknowledge();
         } catch (IllegalStateException e) {
+            log.error("Non-retractable, non-DLT error. Skipping message: {}", e.getMessage());
             ack.acknowledge();
-            throw e;
 
         } catch (Exception e) {
             log.error(

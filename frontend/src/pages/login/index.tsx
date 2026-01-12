@@ -13,12 +13,12 @@ import { updateCommonDataAction } from "src/store/actions/commonData";
 import { RootState } from "src/store/store";
 import { updateToInitialState } from "src/store/reducer/common";
 
-export type FormKey = 'email' | 'password';
+export type LoginKey = 'email' | 'password';
 
-const data: Record<FormKey, FormData> = {
+const data: Record<LoginKey, FormData> = {
     email: {
         key: "email",
-        value: "",
+        value: "ganesh@kalyanvedic.com",
         label: "Email",
         isRequired: true,
         error: "",
@@ -26,7 +26,7 @@ const data: Record<FormKey, FormData> = {
     },
     password: {
         key: "password",
-        value: "",
+        value: "Ganesh@1234",
         label: "Password",
         isRequired: true,
         error: "",
@@ -37,9 +37,9 @@ const Login = () => {
     const navigate = useNavigate();
     const { mutate, isPending } = useLogin();
     const dispatch = useDispatch();
-    const [formData, setFormData] = useState<Record<FormKey, FormData>>(data);
+    const [formData, setFormData] = useState<Record<LoginKey, FormData>>(data);
     const isLoggedIn = useSelector((state: RootState) => state.commonDataReducer.isLogged);
-    const userStatus = useSelector((state: RootState) => state.commonDataReducer.userStatus);
+    const userStatus = useSelector((state: RootState) => state.commonDataReducer.metaData.userStatus);
 
     useEffect(() => {
         const navigations = {
@@ -55,7 +55,7 @@ const Login = () => {
         }
     }, [isLoggedIn])
 
-    const handleChange = (key: FormKey, value: string) => {
+    const handleChange = (key: LoginKey, value: string) => {
         setFormData((prev) => ({
             ...prev,
             [key]: {
@@ -69,7 +69,7 @@ const Login = () => {
     const handleSubmit = () => {
         const emailRegex = /^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$/;
         let shouldProceed = true;
-        (Object.keys(formData) as FormKey[]).forEach((key) => {
+        (Object.keys(formData) as LoginKey[]).forEach((key) => {
             const { isRequired, value } = formData[key];
             let errorMessage: string;
             if (isRequired) {
@@ -99,7 +99,7 @@ const Login = () => {
         mutate(loginPayload, {
             onSuccess: (response) => {
                 toast.success('LoggedIn successfully, Navigating...');
-                const { status, type } = response.data;
+                const { status, type, firstName, lastName, id, email, mobile, profile } = response.data;
                 const routeMapping = {
                     USER: userRoutes,
                     ADMIN: adminRoutes,
@@ -110,10 +110,19 @@ const Login = () => {
                     DELETED: deletedRoutes,
                     ACTIVE: routeMapping[type]
                 }
+                const metaData = {
+                    id,
+                    email,
+                    mobile,
+                    userStatus: status,
+                    userType: type,
+                    userName: `${firstName} ${lastName}`,
+                    profile: profile ? profile : 'https://res.cloudinary.com/dt6osnwe3/image/upload/v1767380077/117964202-abstract-sign-avatar-men-icon-male-profile-white-symbol-on-gray-circle-background-vector_ggjlyn.avif',
+                }
+                console.log(metaData)
                 dispatch(updateCommonDataAction('routes', statusMappedRoutes[status]));
                 dispatch(updateCommonDataAction('isLogged', true));
-                dispatch(updateCommonDataAction('userType', type));
-                dispatch(updateCommonDataAction('userStatus', status));
+                dispatch(updateCommonDataAction('metaData', metaData));
                 const navigationRout = {
                     BLOCKED: '/blocked',
                     DELETED: '/deleted',
