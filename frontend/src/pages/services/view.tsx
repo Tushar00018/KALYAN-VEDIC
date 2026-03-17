@@ -1,13 +1,19 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import './Services.scss'
 import { useLocation } from 'react-router-dom'
 import { Service } from 'src/typing/responses'
+import { useBreadCrumb } from 'src/hooks/useBreadCrumb'
 
 const ServiceView: React.FC = () => {
   const { state } = useLocation()
   const serviceData: Service = state
   const images = serviceData.resource.images.slice(0, 5)
   const [activeImage, setActiveImage] = useState(images[0])
+  const { truncateLastBread } = useBreadCrumb();
+
+  useEffect(() => {
+    return () => truncateLastBread();
+  }, []);
 
   return (
     <div className="service-view">

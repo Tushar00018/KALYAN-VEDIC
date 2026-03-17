@@ -10,7 +10,6 @@ import { ToastContainer } from 'react-toastify';
 const queryClient = new QueryClient();
 
 createRoot(document.getElementById('root')!).render(
-  <StrictMode>
     <QueryClientProvider client={queryClient}>
       <Provider store={store} >
         <PersistGate loading={null} persistor={persistor} >
@@ -19,5 +18,4 @@ createRoot(document.getElementById('root')!).render(
         </PersistGate>
       </Provider>
     </QueryClientProvider>
-  </StrictMode>
 )

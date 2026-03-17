@@ -1,7 +1,7 @@
 import React, { lazy } from 'react'
 import { Routes } from 'src/typing/common'
 
-export const openRoutes: Routes[] = [
+export const authenticationRoutes: Routes[] = [
   {
     path: '/login',
     key: 'login',
@@ -19,7 +19,10 @@ export const openRoutes: Routes[] = [
     key: 'logout',
     isProtected: false,
     isAllowed: true,
-  },
+  }
+]
+
+export const openRoutes: Routes[] = [
   {
     path: '/unauthorized',
     key: 'unauthorized',
@@ -49,7 +52,7 @@ export const openRoutes: Routes[] = [
 export const adminRoutes: Routes[] = [
   {
     path: '/admin/dashboard',
-    key: 'dashboard',
+    key: 'adminDashboard',
     isProtected: false,
     isAllowed: true,
   },
@@ -58,7 +61,7 @@ export const adminRoutes: Routes[] = [
 export const providerRoutes: Routes[] = [
   {
     path: '/provider/dashboard',
-    key: 'dashboard',
+    key: 'providerDashboard',
     isProtected: false,
     isAllowed: true,
   },
@@ -103,15 +106,13 @@ export const deletedRoutes: Routes[] = [
   },
 ]
 
-export const getLazyLoadedComponent = (path: string) => {
-  return React.lazy(() => import(path))
-}
-
 export const componentMapping = {
   login: lazy(() => import('../pages/login/index')),
   logout: lazy(() => import('../pages/logout/index')),
   registration: lazy(() => import('../pages/registration/index')),
-  dashboard: lazy(() => import('../pages/dashboard/index')),
+  dashboard: lazy(() => import('../pages/dashboard/user/index')),
+  providerDashboard: lazy(() => import('../pages/dashboard/provider/index')),
+  adminDashboard: lazy(() => import('../pages/dashboard/admin/index')),
   unauthorized: lazy(() => import('../pages/unauthorized/index')),
   notFound: lazy(() => import('../pages/notFound/index')),
   blocked: lazy(() => import('../pages/blocked/index')),
