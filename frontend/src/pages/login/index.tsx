@@ -8,31 +8,12 @@ import CommonFormField from "@components/commonformfield";
 import { FaGreaterThan } from "react-icons/fa6";
 import { toast } from "react-toastify";
 import { useDispatch, useSelector } from "react-redux";
-import { adminRoutes, blockedRoutes, deletedRoutes, providerRoutes, userRoutes } from "src/routes";
+import { blockedRoutes, deletedRoutes } from "src/routes";
 import { updateCommonDataAction } from "src/store/actions/commonData";
 import { RootState } from "src/store/store";
 import { updateToInitialState } from "src/store/reducer/common";
+import { data, LoginKey, navigationRoute, routeMapping } from "./constants";
 
-export type LoginKey = 'email' | 'password';
-
-const data: Record<LoginKey, FormData> = {
-    email: {
-        key: "email",
-        value: "ganesh@kalyanvedic.com",
-        label: "Email",
-        isRequired: true,
-        error: "",
-        type: "text"
-    },
-    password: {
-        key: "password",
-        value: "Ganesh@1234",
-        label: "Password",
-        isRequired: true,
-        error: "",
-        type: "text"
-    }
-};
 const Login = () => {
     const navigate = useNavigate();
     const { mutate, isPending } = useLogin();
@@ -42,16 +23,8 @@ const Login = () => {
     const userStatus = useSelector((state: RootState) => state.commonDataReducer.metaData.userStatus);
 
     useEffect(() => {
-        const navigations = {
-            ACTIVE: '/dashboard',
-            BLOCKED: '/logout',
-            DELETED: '/logout'
-        }
         if (!isLoggedIn) {
             dispatch(updateToInitialState());
-        }
-        if (isLoggedIn && userStatus !== null) {
-            navigate(navigations[userStatus]);
         }
     }, [isLoggedIn])
 
@@ -100,11 +73,6 @@ const Login = () => {
             onSuccess: (response) => {
                 toast.success('LoggedIn successfully, Navigating...');
                 const { status, type, firstName, lastName, id, email, mobile, profile } = response.data;
-                const routeMapping = {
-                    USER: userRoutes,
-                    ADMIN: adminRoutes,
-                    PROVIDER: providerRoutes
-                }
                 const statusMappedRoutes = {
                     BLOCKED: blockedRoutes,
                     DELETED: deletedRoutes,
@@ -117,18 +85,13 @@ const Login = () => {
                     userStatus: status,
                     userType: type,
                     userName: `${firstName} ${lastName}`,
-                    profile: profile ? profile : 'https://res.cloudinary.com/dt6osnwe3/image/upload/v1767380077/117964202-abstract-sign-avatar-men-icon-male-profile-white-symbol-on-gray-circle-background-vector_ggjlyn.avif',
+                    profile: profile || 'https://res.cloudinary.com/dt6osnwe3/image/upload/v1767380077/117964202-abstract-sign-avatar-men-icon-male-profile-white-symbol-on-gray-circle-background-vector_ggjlyn.avif',
                 }
-                console.log(metaData)
                 dispatch(updateCommonDataAction('routes', statusMappedRoutes[status]));
                 dispatch(updateCommonDataAction('isLogged', true));
                 dispatch(updateCommonDataAction('metaData', metaData));
-                const navigationRout = {
-                    BLOCKED: '/blocked',
-                    DELETED: '/deleted',
-                    ACTIVE: '/dashboard'
-                }
-                navigate(navigationRout[status]);
+                const route = status === 'ACTIVE' ? navigationRoute[status][type] : navigationRoute[status];
+                navigate(route, { replace: true });
                 setFormData(data);
             },
             onError: (error: any) => {

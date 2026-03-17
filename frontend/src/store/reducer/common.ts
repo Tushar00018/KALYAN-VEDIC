@@ -1,6 +1,13 @@
 import { createSlice, PayloadAction } from "@reduxjs/toolkit";
 import { Routes, UserStatus, UserType } from "src/typing/common";
 
+export interface BreadCrumb {
+    key: string;
+    title: string;
+    path: string;
+    state: any;
+}
+
 export interface CommonData {
     routes: Routes[],
     theme: 'dark' | 'light';
@@ -13,12 +20,13 @@ export interface CommonData {
         userType: UserType | null;
         userStatus: UserStatus | null;
         profile: string;
-    }
+    },
+    breadCrumb: BreadCrumb[];
 }
 
 const initialState: CommonData = {
     routes: [],
-    theme: 'dark',
+    theme: 'light',
     isLogged: false,
     metaData: {
         id: '',
@@ -28,7 +36,8 @@ const initialState: CommonData = {
         userType: null,
         userStatus: null,
         profile: ''
-    }
+    },
+    breadCrumb: [],
 }
 
 const commonData = createSlice({
@@ -44,9 +53,20 @@ const commonData = createSlice({
         ) => {
             state[action.payload.key] = action.payload.value;
         },
+        addBreadCrumb: (state, action) => {
+            if (!Array.isArray(state.breadCrumb)) {
+                state.breadCrumb = [];
+            }
+            if (Object.keys(action.payload).length > 0) {
+                state.breadCrumb.push(action.payload);
+            }
+        },
+        clearBreadCrum: (state) => {
+            state.breadCrumb = [];
+        },
         updateToInitialState: () => initialState,
     }
 })
 
-export const { updateRoutes, updateCommonData, updateToInitialState } = commonData.actions;
+export const { updateRoutes, updateCommonData, addBreadCrumb, clearBreadCrum, updateToInitialState } = commonData.actions;
 export const commonDataReducer = commonData.reducer; 

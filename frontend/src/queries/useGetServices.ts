@@ -13,7 +13,7 @@ export const getServices = async ({ searchKey }: GetServicesParams): Promise<Ser
     if (searchKey) {
         return response.data.data;
     }
-    return response.data.data.content;
+    return response.data.data;
 };
 
 export const useGetServices = (searchKey?: string) => {

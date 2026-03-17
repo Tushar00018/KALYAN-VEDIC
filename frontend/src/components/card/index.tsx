@@ -10,12 +10,14 @@ import { useAuditMutation } from 'src/queries/useAuditMutations'
 import { useSelector } from 'react-redux'
 import { RootState } from 'src/store/store'
 import { useNavigate } from 'react-router-dom'
+import { useBreadCrumb } from 'src/hooks/useBreadCrumb'
 
 interface ServiceCard {
-  service: Service
+  service: Service;
+  isMiniCard?: boolean;
 }
 
-const ServiceCard: React.FC<ServiceCard> = ({ service }) => {
+const ServiceCard: React.FC<ServiceCard> = ({ service, isMiniCard }) => {
   const [index, setIndex] = useState(0)
   const [fade, setFade] = useState(true)
   const navigate = useNavigate()
@@ -25,7 +27,8 @@ const ServiceCard: React.FC<ServiceCard> = ({ service }) => {
     description,
     resource: { images },
   } = service
-  const { mutate } = useAuditMutation()
+  const { mutate } = useAuditMutation();
+  const { updateCrumbs } = useBreadCrumb();
 
   useEffect(() => {
     if (!images || images.length <= 1) return
@@ -49,8 +52,15 @@ const ServiceCard: React.FC<ServiceCard> = ({ service }) => {
         serviceId: service.id,
       },
     }
-    mutate(payload)
-    navigate(`/service/${service.id}`, { state: service })
+    const breadCrumb = {
+      key: 'service',
+      title: service.serviceName,
+      path: `/service/${service.id}`,
+      state: service,
+    };
+    mutate(payload);
+    updateCrumbs(breadCrumb);
+    navigate(`/service/${service.id}`, { state: service });
   }
 
   return (
@@ -64,17 +74,13 @@ const ServiceCard: React.FC<ServiceCard> = ({ service }) => {
         />
       </div>
       <CardContent>
-        <Typography gutterBottom variant="h5">
-          {serviceName}
-        </Typography>
-        <Typography variant="body2" sx={{ color: 'text.secondary' }}>
-          {description}
-        </Typography>
+        <h3>{serviceName}</h3>
+        {!isMiniCard && <span className='description'>{description}</span>}
       </CardContent>
 
-      <CardActions>
+      {!isMiniCard && <CardActions>
         <Button size="small">Learn More</Button>
-      </CardActions>
+      </CardActions>}
     </Card>
   )
 }

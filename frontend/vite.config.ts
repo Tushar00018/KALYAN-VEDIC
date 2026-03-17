@@ -9,6 +9,6 @@ export default defineConfig({
     typescript: true,
   })],
   server: {
-    port: 3000,
+    port: 3001,
   }
 })
