@@ -7,3 +7,11 @@ spring:
       enabled: true
       uri: ${CONFIG_SERVER}
       fail-fast: true
+      retry:
+        max-attempts: 5
+        initial-interval: 2000
+
+jwt:
+  secret: ${SECRET_KEY}
+  expirationTime: ${EXPIRATION_TIME}
+  refreshTime: ${REFRESH_TOKEN_EXPIRATION_TIME}

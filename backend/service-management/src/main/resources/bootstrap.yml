@@ -4,19 +4,24 @@ server:
     context-path: /serviceMgmt
 
 cloudinary:
-  name: ${CLOUDINARY_NAME}
-  key: ${CLOUDINARY_KEY}
-  secret: ${CLOUDINARY_SECRET}
+  name: dt6osnwe3
+  key: 591974653978787
+  secret: NrH90G8YSDAP5cbrVhPFlf_n900
 
 spring:
   application:
     name: service-management
+  redis:
+    host: localhost
+    port: 6379
+  cache:
+    type: redis
   kafka:
     listener:
       ack-mode: manual
     bootstrap-servers: localhost:9092
     producer:
-      client-id: producer-group
+      client-id: service-producer
       key-serializer: org.apache.kafka.common.serialization.StringSerializer
       value-serializer: org.springframework.kafka.support.serializer.JsonSerializer
       properties:

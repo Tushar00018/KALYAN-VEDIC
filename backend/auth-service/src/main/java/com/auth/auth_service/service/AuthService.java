@@ -9,6 +9,8 @@ import com.common.common_module.model.UserDto;
 import com.common.common_module.response.ApiResponse;
 import com.common.common_module.utility.Constants;
 import com.common.common_module.utility.JwtUtil;
+import jakarta.servlet.http.Cookie;
+import jakarta.servlet.http.HttpServletRequest;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.modelmapper.ModelMapper;
@@ -66,7 +68,7 @@ public class AuthService {
                 .message("Logged-in successfully")
                 .data(userDto)
                 .build();
-
+        log.info("{} : Logged-In Successfully", user.getEmail());
         return ResponseEntity.status(HttpStatus.OK)
                 .header(HttpHeaders.SET_COOKIE, responseCookie.toString())
                 .header(HttpHeaders.SET_COOKIE, responseRefreshToken.toString())
@@ -118,7 +120,15 @@ public class AuthService {
         return ResponseEntity.status(HttpStatus.ACCEPTED).body(response);
     }
 
-    public ResponseEntity<ApiResponse<Void>> logout() {
+    public ResponseEntity<ApiResponse<Void>> logout(HttpServletRequest request) {
+
+        String email = "";
+        Cookie[] accessToken = request.getCookies();
+        for(Cookie cookie : accessToken) {
+            if(cookie.getName().equalsIgnoreCase(Constants.ACCESS_TOKEN)) {
+                email = jwt.extractSubject(cookie.getValue());
+            }
+        }
 
         ResponseCookie accessCookies = ResponseCookie.from(Constants.ACCESS_TOKEN, "")
                 .httpOnly(Boolean.TRUE)
@@ -135,7 +145,7 @@ public class AuthService {
                 .sameSite("None")
                 .maxAge(0)
                 .build();
-
+        log.info("{}: Logged-out successfully", email);
         ApiResponse<Void> response = ApiResponse.<Void>
                 builder()
                 .success(Boolean.TRUE)

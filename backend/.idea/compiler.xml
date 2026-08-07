@@ -57,6 +57,7 @@
       <module name="common_module" options="-parameters" />
       <module name="config-service" options="-parameters" />
       <module name="eureka-service" options="-parameters" />
+      <module name="kalyan-vedica" options="-parameters" />
       <module name="notification-service" options="-parameters" />
       <module name="service-management" options="-parameters" />
       <module name="servicemanagement" options="-parameters" />

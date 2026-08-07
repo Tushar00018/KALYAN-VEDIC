@@ -60,6 +60,27 @@ public class ServiceMapper {
         return serviceIndex;
     }
 
+    public static ServiceDocument toServiceIndexToDoc(ServiceIndex serviceIndex) {
+        ServiceDocument serviceDocument = new ServiceDocument();
+        serviceDocument.setId(serviceIndex.getId());
+        serviceDocument.setServiceName(serviceIndex.getServiceName());
+        serviceDocument.setServiceType(serviceIndex.getServiceType());
+        serviceDocument.setDescription(serviceIndex.getDescription());
+        serviceDocument.setResource(serviceIndex.getResource());
+        serviceDocument.setMinCapacity(serviceIndex.getMinCapacity());
+        serviceDocument.setMaxCapacity(serviceIndex.getMaxCapacity());
+        serviceDocument.setStatus(serviceIndex.getStatus());
+        serviceDocument.setAddress(serviceIndex.getAddress());
+        serviceDocument.setLatitude(serviceIndex.getLatitude());
+        serviceDocument.setLongitude(serviceIndex.getLongitude());
+        serviceDocument.setPrice(serviceIndex.getPrice());
+        serviceDocument.setCreatedAt(serviceIndex.getCreatedAt());
+        serviceDocument.setUpdatedAt(serviceIndex.getUpdatedAt());
+        serviceDocument.setData(serviceIndex.getData());
+        serviceDocument.setReview(serviceIndex.getReview());
+        return serviceDocument;
+    }
+
     public static AuditIndex auditDocToIndex(Audit audit) {
         AuditIndex auditIndex = new AuditIndex();
         auditIndex.setId(audit.getId());

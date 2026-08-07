@@ -6,5 +6,5 @@ import org.springframework.stereotype.Repository;
 
 @Repository
 public interface AuditElasticRepo extends ElasticsearchRepository<AuditIndex, String> {
-    Iterable<AuditIndex> findTop10ByTypeOrderByCreatedAtDesc(String type);
+    Iterable<AuditIndex> findTop10ByUserIdAndTypeOrderByCreatedAtDesc(String userId, String type);
 }
