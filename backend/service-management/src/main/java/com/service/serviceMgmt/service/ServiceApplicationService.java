@@ -16,6 +16,8 @@ import com.service.serviceMgmt.producers.ServiceProducer;
 import com.service.serviceMgmt.repository.*;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.cache.annotation.CacheEvict;
+import org.springframework.cache.annotation.Cacheable;
 import org.springframework.data.elasticsearch.ResourceNotFoundException;
 import org.springframework.data.elasticsearch.client.elc.NativeQuery;
 import org.springframework.data.elasticsearch.core.ElasticsearchOperations;
@@ -25,10 +27,12 @@ import org.springframework.stereotype.Service;
 import org.springframework.web.multipart.MultipartFile;
 
 import java.io.IOException;
-import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 import java.util.Objects;
 import java.util.Optional;
+import java.util.function.Function;
+import java.util.stream.Collectors;
 import java.util.stream.StreamSupport;
 
 @Slf4j
@@ -45,6 +49,7 @@ public class ServiceApplicationService {
     private final ServiceElasticRepo serviceElasticRepo;
     private final ElasticsearchOperations elasticsearchOperations;
 
+    @CacheEvict(value = "services", key = "'all'")
     public ResponseEntity<ApiResponse<ServiceDTO>> createService(ServiceDAO service) {
         ServiceDocument serviceDocument = serviceRepo.save(ServiceMapper.toServiceDaoToDoc(service));
         serviceProducer.publishServiceDocumentEvent(serviceDocument);
@@ -102,14 +107,14 @@ public class ServiceApplicationService {
         return ResponseEntity.status(HttpStatus.CREATED).body(response);
     }
 
-    public ResponseEntity<ApiResponse<Iterable<ServiceIndex>>> getServices() {
-        Iterable<ServiceIndex> services = serviceElasticRepo.findAll();
-        ApiResponse<Iterable<ServiceIndex>> response = ApiResponse.<Iterable<ServiceIndex>>builder()
-                .success(Boolean.TRUE)
-                .message("Fetched all services successfully")
-                .data(services)
-                .build();
-        return ResponseEntity.status(HttpStatus.OK).body(response);
+    @Cacheable(value = "services", key = "'all'")
+    public List<ServiceDTO> getServices() {
+        return StreamSupport
+                .stream(serviceElasticRepo.findAll().spliterator(), false)
+                .map(serviceIndex ->
+                        ServiceDTO.toServiceDocToDto(
+                                ServiceMapper.toServiceIndexToDoc(serviceIndex)))
+                .toList();
     }
 
     public ResponseEntity<ApiResponse<List<String>>> getServicesBySearchText(String search) {
@@ -149,6 +154,7 @@ public class ServiceApplicationService {
         return ResponseEntity.status(HttpStatus.OK).body(response);
     }
 
+    @CacheEvict(value = "audits", key = "#audit.userId")
     public ResponseEntity<ApiResponse<Audit>> insertAuditLogs(Audit audit) {
         Audit insertedAudit = auditRepo.save(audit);
         auditElasticRepo.save(ServiceMapper.auditDocToIndex(insertedAudit));
@@ -186,22 +192,18 @@ public class ServiceApplicationService {
         auditElasticRepo.saveAll(auditIndices);
     }
 
-    public ResponseEntity<ApiResponse<List<ServiceIndex>>> searchServiceByName(String serviceName) {
-        List<ServiceIndex> serviceList = serviceElasticRepo.findByServiceName(serviceName);
-
-        ApiResponse<List<ServiceIndex>> response = ApiResponse.<List<ServiceIndex>>builder()
-                .success(Boolean.FALSE)
-                .message("List of services for Service name: " + serviceName)
-                .data(serviceList)
-                .build();
-        log.info("List of services for Service name: {} ", serviceName);
-        return ResponseEntity.status(HttpStatus.OK).body(response);
+    @Cacheable(value = "service", key = "#serviceName")
+    public List<ServiceDTO> searchServiceByName(String serviceName) {
+        return serviceElasticRepo.findByServiceName(serviceName).stream()
+                .map(serviceIndex -> ServiceDTO.toServiceDocToDto(ServiceMapper.toServiceIndexToDoc(serviceIndex)))
+                .toList();
     }
 
-    public ResponseEntity<ApiResponse<List<ServiceIndex>>> getAllAudits() {
+    @Cacheable(value = "audits", key = "#userId")
+    public List<ServiceDTO> getAllAudits(String userId) {
         List<String> serviceIds = StreamSupport
                 .stream(auditElasticRepo
-                        .findTop10ByTypeOrderByCreatedAtDesc("SERVICE_VIEW")
+                        .findTop10ByUserIdAndTypeOrderByCreatedAtDesc(userId,"SERVICE_VIEW")
                         .spliterator(), false)
                 .map(audit -> audit.getMappedData().get("serviceId"))
                 .filter(Objects::nonNull)
@@ -209,17 +211,15 @@ public class ServiceApplicationService {
                 .distinct()
                 .toList();
 
-        List<ServiceIndex> viewedServices = StreamSupport
-                .stream(serviceElasticRepo.findAllById(serviceIds).spliterator(),false)
-                .toList();
+        Map<String, ServiceIndex> servicesMap = StreamSupport
+                .stream(serviceElasticRepo.findAllById(serviceIds).spliterator(), false)
+                .collect(Collectors.toMap(ServiceIndex::getId, Function.identity()));
 
-        ApiResponse<List<ServiceIndex>> response = ApiResponse.<List<ServiceIndex>>builder()
-                .success(true)
-                .message("Recently viewed Services")
-                .data(viewedServices)
-                .build();
-        log.info("Recently viewed Services : {}", viewedServices);
-        return ResponseEntity.ok(response);
+        return serviceIds.stream()
+                .map(servicesMap::get)
+                .filter(Objects::nonNull)
+                .map(serviceIndex -> ServiceDTO.toServiceDocToDto(ServiceMapper.toServiceIndexToDoc(serviceIndex)))
+                .toList();
     }
 
 }

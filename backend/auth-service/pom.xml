@@ -93,7 +93,6 @@
 		<dependency>
 			<groupId>com.common</groupId>
 			<artifactId>common-module</artifactId>
-			<version>0.0.4-SNAPSHOT</version>
 		</dependency>
 
 		<dependency>

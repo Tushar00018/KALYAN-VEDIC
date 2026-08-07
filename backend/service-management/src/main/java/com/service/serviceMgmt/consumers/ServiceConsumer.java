@@ -1,6 +1,7 @@
 package com.service.serviceMgmt.consumers;
 
 import com.service.serviceMgmt.indices.ServiceIndex;
+import com.service.serviceMgmt.kafkaTopicConfig.KafkaTopicConfig;
 import com.service.serviceMgmt.mappers.ServiceMapper;
 import com.service.serviceMgmt.model.ServiceDocument;
 import com.service.serviceMgmt.model.ServiceResource;
@@ -38,7 +39,7 @@ public class ServiceConsumer {
             exclude = { IllegalStateException.class }
     )
     @KafkaListener(
-            topics = ServiceProducer.SERVICE_TOPIC,
+            topics = KafkaTopicConfig.SERVICE_TOPIC,
             groupId = GROUP_ID,
             containerFactory = "kafkaListenerContainerFactory"
     )
@@ -88,17 +89,18 @@ public class ServiceConsumer {
     }
 
     @KafkaListener(
-            topics = ServiceProducer.SERVICE_TOPIC + "-DLT"
+            topics = KafkaTopicConfig.SERVICE_TOPIC + "-DLT",
+            groupId = GROUP_ID
     )
     public void consumeDLTofServiceDocumentEvent(
             ServiceDocument serviceDocument,
             @Header(KafkaHeaders.DLT_EXCEPTION_MESSAGE) String exception,
             @Header(KafkaHeaders.ORIGINAL_TOPIC) String topicName,
             @Header(KafkaHeaders.ORIGINAL_PARTITION) String partition,
-            @Header(KafkaHeaders.ORIGINAL_OFFSET) String offest
+            @Header(KafkaHeaders.ORIGINAL_OFFSET) String offset
     ) {
-        log.info("SERVICE-TOPIC-DLT topic received message: Payload: {}, Error message: {}, Topic name: {}, Partition: {}, Offset: {}",
-                serviceDocument, exception, topicName, partition, offest);
+        log.warn("SERVICE-TOPIC-DLT topic received message: Payload: {}, Error message: {}, Topic name: {}, Partition: {}, Offset: {}",
+                serviceDocument, exception, topicName, partition, offset);
     }
 
     private String extractResourceId(ServiceDocument serviceDocument) {

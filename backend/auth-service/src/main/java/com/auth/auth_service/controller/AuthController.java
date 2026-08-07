@@ -5,6 +5,7 @@ import com.auth.auth_service.dao.ResetPassword;
 import com.auth.auth_service.service.AuthService;
 import com.common.common_module.model.UserDto;
 import com.common.common_module.response.ApiResponse;
+import jakarta.servlet.http.HttpServletRequest;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import com.auth.auth_service.model.User;
@@ -38,8 +39,8 @@ public class AuthController {
     }
 
     @PostMapping("/logout")
-    public ResponseEntity<ApiResponse<Void>> logout() {
-        return authService.logout() ;
+    public ResponseEntity<ApiResponse<Void>> logout(HttpServletRequest request) {
+        return authService.logout(request) ;
     }
 
     @PatchMapping("/reset-password")
