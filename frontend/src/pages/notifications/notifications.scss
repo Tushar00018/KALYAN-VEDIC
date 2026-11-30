@@ -1,0 +1,82 @@
+@import '../../styles/variables';
+
+.kv-notifications-page {
+  padding: 36px 20px 64px;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+
+  &__head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    flex-wrap: wrap;
+    gap: 14px;
+
+    h1 {
+      font-size: clamp(1.7rem, 3vw, 2.2rem);
+      margin-top: 8px;
+    }
+  }
+}
+
+.kv-notif-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.kv-notif-item {
+  padding: 18px 20px;
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  flex-wrap: wrap;
+
+  &.unread {
+    border-color: $accent;
+  }
+
+  &__icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    background: $accentSoft;
+    color: $accent;
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+  }
+
+  &__body {
+    flex: 1;
+    min-width: 220px;
+
+    h3 {
+      font-size: 1.05rem;
+    }
+
+    p {
+      color: $muted;
+      font-size: 0.9rem;
+      margin: 4px 0 6px;
+    }
+
+    small {
+      color: $muted;
+      font-size: 0.78rem;
+    }
+  }
+
+  &__top {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  &__actions {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+  }
+}

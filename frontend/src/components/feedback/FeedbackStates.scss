@@ -1,0 +1,130 @@
+@import '../../styles/variables';
+
+.kv-skeleton-card {
+  overflow: hidden;
+
+  &__img {
+    height: 200px;
+    border-radius: 0;
+  }
+
+  &__body {
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  &__line {
+    height: 14px;
+    width: 100%;
+
+    &--title {
+      height: 20px;
+      width: 72%;
+    }
+
+    &--short {
+      width: 48%;
+    }
+  }
+}
+
+.kv-detail-skeleton {
+  padding: 24px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+
+  &__hero {
+    height: 360px;
+  }
+
+  &__cols {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr;
+    gap: 24px;
+
+    @media (max-width: 900px) {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  &__left,
+  &__right {
+    height: 280px;
+  }
+}
+
+.kv-state-box {
+  padding: 48px 24px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+
+  &__icon {
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background: $accentSoft;
+    color: $accent;
+    display: grid;
+    place-items: center;
+
+    &--error {
+      background: $dangerSoft;
+      color: $danger;
+    }
+  }
+
+  h3 {
+    font-size: 1.25rem;
+  }
+
+  p {
+    color: $muted;
+    max-width: 460px;
+    font-size: 0.94rem;
+  }
+}
+
+.kv-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1200;
+  background: rgba(13, 17, 23, 0.6);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.kv-modal {
+  width: 100%;
+  max-width: 460px;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+
+  &__desc {
+    color: $muted;
+    font-size: 0.94rem;
+  }
+
+  &__body {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  &__actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 6px;
+  }
+}

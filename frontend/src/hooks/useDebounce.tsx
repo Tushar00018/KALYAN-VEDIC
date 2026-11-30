@@ -1,12 +1,12 @@
-import { useEffect, useState } from "react"
+import { useEffect, useState } from 'react'
 
-export const useDebounce = (value: any) => {
-    const [debounceValue, setDebounceValue] = useState(value);
+export const useDebounce = <T,>(value: T, delay = 300): T => {
+  const [debounceValue, setDebounceValue] = useState<T>(value)
 
-    useEffect(() => {
-        const timer = setTimeout(() => setDebounceValue(value), 200);
-        return () => clearTimeout(timer);
-    }, [value])
+  useEffect(() => {
+    const timer = setTimeout(() => setDebounceValue(value), delay)
+    return () => clearTimeout(timer)
+  }, [value, delay])
 
-    return debounceValue;
+  return debounceValue
 }

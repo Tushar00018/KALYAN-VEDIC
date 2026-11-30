@@ -1,0 +1,170 @@
+@import '../../styles/variables';
+
+.kv-venues-page {
+  padding: 36px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+
+  &__header {
+    h1 {
+      font-size: clamp(1.7rem, 3vw, 2.3rem);
+      margin-top: 8px;
+    }
+
+    p {
+      color: $muted;
+      margin-top: 4px;
+    }
+  }
+}
+
+.kv-recent-strip {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+
+  h2 {
+    font-size: 1.35rem;
+  }
+
+  &__row {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 18px;
+  }
+}
+
+.kv-venues-layout {
+  display: grid;
+  grid-template-columns: 290px 1fr;
+  gap: 24px;
+  align-items: start;
+
+  @media (max-width: 960px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.kv-filters-panel {
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  position: sticky;
+  top: 90px;
+
+  @media (max-width: 960px) {
+    position: static;
+  }
+
+  &__head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    h3 {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 1.1rem;
+    }
+  }
+}
+
+.kv-filter-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+
+  span {
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: $muted;
+  }
+
+  input,
+  select {
+    width: 100%;
+    padding: 9px 12px;
+    border-radius: 10px;
+    border: 1px solid $border;
+    background: $bg;
+    color: $color;
+    font-size: 0.9rem;
+  }
+}
+
+.kv-filter-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.kv-chip-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.kv-chip {
+  padding: 5px 11px;
+  border-radius: 999px;
+  border: 1px solid $border;
+  background: transparent;
+  color: $muted;
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+
+  &.active {
+    background: $accentSoft;
+    border-color: $accent;
+    color: $accent;
+  }
+}
+
+.kv-venues-results {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.kv-venues-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+
+  &__count {
+    font-size: 0.92rem;
+    font-weight: 600;
+    color: $muted;
+  }
+
+  &__sort {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.88rem;
+
+    select {
+      padding: 7px 12px;
+      border-radius: 8px;
+      border: 1px solid $border;
+      background: $surface;
+      color: $color;
+    }
+  }
+}
+
+.kv-pagination {
+  margin-top: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  font-size: 0.9rem;
+  font-weight: 600;
+}

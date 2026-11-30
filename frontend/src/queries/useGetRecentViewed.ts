@@ -1,18 +1,12 @@
 import { useQuery } from '@tanstack/react-query'
-import { axiosInstance } from '@utils/ApiClient'
-import { apiEndPoints } from '@utils/endpoints'
-import { AxiosError } from 'axios'
-import { Service } from 'src/typing/responses'
+import { venueService } from 'src/services/venueService'
+import type { ServiceDto } from 'src/types/api'
 
-const getRecentViewedServices = async () => {
-  const response = await axiosInstance.get(apiEndPoints.recentViewed)
-  return response.data.data
-}
-
-export const useGetRecentViewed = () => {
-  return useQuery<Service[] | AxiosError>({
-    queryKey: ['recent-view-services'],
-    queryFn: getRecentViewedServices,
+export const useGetRecentViewed = (userId?: string, enabled = true) => {
+  return useQuery<ServiceDto[]>({
+    queryKey: ['recent-view-services', userId || 'me'],
+    queryFn: ({ signal }) => venueService.getRecentViewed(userId, signal),
     staleTime: 2 * 60 * 1000,
+    enabled,
   })
 }

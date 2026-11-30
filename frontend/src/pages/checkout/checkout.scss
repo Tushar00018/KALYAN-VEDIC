@@ -1,0 +1,281 @@
+@import '../../styles/variables';
+
+.kv-checkout-page {
+  padding: 36px 20px 64px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+
+  &__header h1 {
+    font-size: clamp(1.7rem, 3vw, 2.3rem);
+    margin-top: 8px;
+  }
+}
+
+.kv-conflict-alert {
+  padding: 16px 20px;
+  border-color: $danger;
+  background: $dangerSoft;
+  color: $danger;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+
+  p {
+    font-size: 0.88rem;
+  }
+}
+
+.kv-checkout-grid {
+  display: grid;
+  grid-template-columns: 1.6fr 1fr;
+  gap: 24px;
+  align-items: start;
+
+  @media (max-width: 960px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.kv-checkout-main {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.kv-checkout-section {
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+
+  h2 {
+    font-size: 1.25rem;
+  }
+}
+
+.kv-checkout-hall {
+  h3 {
+    font-size: 1.15rem;
+  }
+
+  p {
+    color: $muted;
+    font-size: 0.9rem;
+    margin-top: 4px;
+  }
+
+  &__tags {
+    margin-top: 10px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+}
+
+.kv-muted-text {
+  color: $muted;
+  font-size: 0.9rem;
+}
+
+.kv-addon-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.kv-addon-row {
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1px solid $border;
+  background: $bg;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+
+  strong {
+    display: block;
+    font-size: 0.94rem;
+  }
+
+  span {
+    font-size: 0.82rem;
+    color: $muted;
+  }
+
+  &__controls {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+}
+
+.kv-qty-btn {
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  border: 1px solid $border;
+  background: $surface;
+  color: $color;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+
+  &--remove {
+    color: $danger;
+    border-color: transparent;
+    background: $dangerSoft;
+  }
+}
+
+.kv-checkout-form-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 14px;
+
+  label {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+
+    span {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: $muted;
+    }
+
+    input {
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid $border;
+      background: $bg;
+      color: $color;
+    }
+  }
+}
+
+.kv-payment-box {
+  &__head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+
+    h2 {
+      margin-top: 8px;
+    }
+  }
+
+  &__meta {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 12px;
+    padding: 14px;
+    border-radius: 12px;
+    background: $bg;
+    border: 1px solid $border;
+
+    small {
+      display: block;
+      font-size: 0.76rem;
+      color: $muted;
+    }
+
+    strong {
+      font-size: 0.9rem;
+      word-break: break-all;
+    }
+  }
+}
+
+.kv-hold-timer {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  background: $accentSoft;
+  color: $accent;
+  font-weight: 700;
+  font-size: 0.86rem;
+
+  &.urgent {
+    background: $dangerSoft;
+    color: $danger;
+  }
+}
+
+.kv-payment-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.kv-payment-failed-banner {
+  padding: 14px;
+  border-radius: 12px;
+  background: $dangerSoft;
+  color: $danger;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.kv-checkout-summary {
+  position: sticky;
+  top: 90px;
+}
+
+.kv-summary-card {
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+
+  h3 {
+    font-size: 1.25rem;
+  }
+}
+
+.kv-summary-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+
+  > div {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.92rem;
+    color: $muted;
+
+    strong {
+      color: $color;
+    }
+  }
+
+  &__total {
+    padding-top: 12px;
+    border-top: 1px solid $border;
+    font-size: 1.08rem !important;
+    color: $color !important;
+    font-weight: 700;
+  }
+}
+
+.kv-summary-trust {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  padding: 12px;
+  border-radius: 12px;
+  background: $emeraldSoft;
+  color: $emerald;
+  font-size: 0.82rem;
+}
