@@ -1,13 +1,30 @@
-import { EndPoint } from 'src/typing/common'
+import type { EndPoint } from 'src/typing/common'
 
 export const apiEndPoints: Record<EndPoint, string> = {
   login: '/authService/session/login',
   user: '/authService/session/user',
+  adminUserStatus: '/authService/session/admin/users',
   logout: '/authService/session/logout',
   register: '/authService/session/register',
   resetPassword: '/authService/session/reset-password',
+  changePassword: '/authService/session/change-password',
+  me: '/authService/session/me',
   services: '/serviceMgmt/service',
+  serviceDiscover: '/serviceMgmt/service/discover',
+  serviceById: '/serviceMgmt/service/id',
   serviceSearch: '/serviceMgmt/service/search',
+  serviceUpload: '/serviceMgmt/service/upload',
+  loadElastic: '/serviceMgmt/service/loadElasticData',
   audit: '/serviceMgmt/service/audit',
   recentViewed: '/serviceMgmt/service/recent-viewed',
+  availability: '/bookingService/api/v1/availability',
+  availabilityCheck: '/bookingService/api/v1/availability/check',
+  bookings: '/bookingService/api/v1/bookings',
+  myBookings: '/bookingService/api/v1/bookings/my',
+  adminBookings: '/bookingService/api/v1/bookings/admin/all',
+  paymentsVerify: '/bookingService/api/v1/payments/verify',
+  paymentsRetry: '/bookingService/api/v1/payments',
+  notifications: '/notificationService/api/v1/notifications',
+  notificationsUnreadCount: '/notificationService/api/v1/notifications/unread-count',
+  notificationsReadAll: '/notificationService/api/v1/notifications/read-all',
 }

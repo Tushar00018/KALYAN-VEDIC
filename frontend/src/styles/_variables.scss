@@ -1,6 +1,17 @@
 @import './theme.scss';
 
 $bg: var(--bg-color);
+$surface: var(--surface);
+$surfaceMuted: var(--surface-muted);
 $color: var(--text-color);
+$muted: var(--text-muted);
 $border: var(--border);
-$navBg: var(--nav-bg)
+$navBg: var(--nav-bg);
+$accent: var(--accent);
+$accentHover: var(--accent-hover);
+$accentContrast: var(--accent-contrast);
+$accentSoft: var(--accent-soft);
+$emerald: var(--emerald);
+$emeraldSoft: var(--emerald-soft);
+$danger: var(--danger);
+$dangerSoft: var(--danger-soft);

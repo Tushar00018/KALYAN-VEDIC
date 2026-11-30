@@ -1,26 +1,21 @@
-import { useMutation, useQuery } from "@tanstack/react-query";
-import { axiosInstance } from "@utils/ApiClient"
-import { apiEndPoints } from "@utils/endpoints"
-
-const logout = async () => {
-    const response = await axiosInstance.post(apiEndPoints.logout, {});
-    return response.data;
-}
+import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
+import { authService } from 'src/services/authService'
+import type { PagedResponseDto, UserDto } from 'src/types/api'
 
 export const useLogout = () => {
-    return useMutation({
-        mutationFn: logout,
-    })
+  const queryClient = useQueryClient()
+  return useMutation({
+    mutationFn: () => authService.logout(),
+    onSettled: () => {
+      queryClient.clear()
+    },
+  })
 }
 
-const getData = async () => {
-    const response = await axiosInstance.get(apiEndPoints.user);
-    return response.data;
-}
-
-export const UseData = () => {
-    return useQuery({
-        queryFn: getData,
-        queryKey: ['user']
-    })
+export const useAdminUsers = (page = 0, size = 20, enabled = true) => {
+  return useQuery<PagedResponseDto<UserDto>>({
+    queryKey: ['admin-users', page, size],
+    queryFn: ({ signal }) => authService.listUsers(page, size, signal),
+    enabled,
+  })
 }

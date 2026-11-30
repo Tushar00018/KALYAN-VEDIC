@@ -1,17 +1,11 @@
 import { useQuery } from '@tanstack/react-query'
-import { axiosInstance } from '@utils/ApiClient'
-import { apiEndPoints } from '@utils/endpoints'
-
-const getSearchServices = async (searchKey: string): Promise<string[]> => {
-  const response = await axiosInstance.get(`${apiEndPoints.serviceSearch}?search=${searchKey}`)
-  return response.data.data
-}
+import { venueService } from 'src/services/venueService'
 
 export const useGetSearchServices = (searchKey: string) => {
-  return useQuery<String[]>({
-    queryKey: [searchKey],
+  return useQuery<string[]>({
+    queryKey: ['service-search', searchKey],
     staleTime: 5 * 60 * 1000,
-    queryFn: () => getSearchServices(searchKey),
-    enabled: searchKey === '' ? false : true,
+    queryFn: ({ signal }) => venueService.searchAutocomplete(searchKey, signal),
+    enabled: searchKey.trim().length > 0,
   })
 }

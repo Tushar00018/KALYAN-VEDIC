@@ -1,0 +1,57 @@
+@import '../../styles/variables';
+
+.kv-profile-page {
+  padding: 36px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+
+  &__header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+
+    h1 {
+      font-size: 2rem;
+      margin-top: 8px;
+    }
+
+    p {
+      color: $muted;
+      font-size: 0.94rem;
+    }
+  }
+
+  &__grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 24px;
+  }
+}
+
+.kv-profile-panel {
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+
+  &__title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: $accent;
+
+    h2 {
+      font-size: 1.25rem;
+      color: $color;
+    }
+  }
+
+  &__form {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+}

@@ -1,247 +1,288 @@
 import React, { useEffect, useRef, useState } from 'react'
-import { Outlet, useNavigate } from 'react-router-dom'
-import { IoMenu, IoCartOutline } from 'react-icons/io5'
-import { IoIosNotificationsOutline } from 'react-icons/io'
-import { CheckCircle, MessageSquare, AlertTriangle } from 'lucide-react'; 
-import Badge from '@mui/material/Badge'
+import { Link, Outlet, useLocation, useNavigate } from 'react-router-dom'
 import { useSelector } from 'react-redux'
-import { sideBars } from '@utils/common'
-import { RootState } from 'src/store/store'
-import { FormData } from 'src/typing/common'
+import {
+  FiBell,
+  FiCalendar,
+  FiGrid,
+  FiHelpCircle,
+  FiHome,
+  FiLogOut,
+  FiMail,
+  FiMenu,
+  FiShoppingBag,
+  FiUser,
+  FiX,
+} from 'react-icons/fi'
 import CommonFormField from '@components/commonformfield'
 import { useDebounce } from 'src/hooks/useDebounce'
 import { useGetSearchServices } from 'src/queries/useGetSearchServices'
-import { useLogout } from 'src/queries/useLogout'
+import { useUnreadNotificationCount } from 'src/queries/useNotifications'
+import type { RootState } from 'src/store/store'
+import type { FormData } from 'src/typing/common'
 import './mainLayout.scss'
-import { BreadCrumb } from 'src/store/reducer/common';
-import { IoIosArrowForward } from "react-icons/io";
 
-export type SearchBarKey = 'search'
+type SearchBarKey = 'search'
 
-const initialFormState: Record<SearchBarKey, FormData> = {
-  search: {
-    key: 'search',
-    value: '',
-    label: 'Search for Services',
-    isRequired: true,
-    error: '',
-    type: 'search',
-    options: [],
-    showLabel: false,
-  },
-}
-
-const userTypeMapping = {
-  ADMIN: 'Admin',
-  USER: 'Customer',
-  PROVIDER: 'Provider',
-}
+const DEFAULT_AVATAR =
+  'https://res.cloudinary.com/dt6osnwe3/image/upload/v1767380077/117964202-abstract-sign-avatar-men-icon-male-profile-white-symbol-on-gray-circle-background-vector_ggjlyn.avif'
 
 const MainLayout: React.FC = () => {
-  const navigate = useNavigate();
-  const profileRef = useRef<HTMLSpanElement | null>(null);
-  const [sidebarOpen, setSidebarOpen] = useState(false);
-  const [showNotifications, setShowNotifications] = useState(false);
-  const [showProfile, setShowProfile] = useState(false);
-  const [formData, setFormData] = useState(initialFormState);
-  const searchValue = formData.search.value;
-  const debouncedSearch = useDebounce(searchValue);
-  const { mutate: logout } = useLogout();
-  const { data, isPending } = useGetSearchServices(debouncedSearch);
-  const { userName, email, mobile, profile, userType } = useSelector((state: RootState) => state.commonDataReducer.metaData);
-  const breadCrumb = useSelector((state: RootState) => state.commonDataReducer.breadCrumb);
+  const navigate = useNavigate()
+  const location = useLocation()
+  const profileRef = useRef<HTMLDivElement | null>(null)
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
+  const [showProfileMenu, setShowProfileMenu] = useState(false)
 
-  useEffect(() => {
-    if (!isPending && data) {
-      setFormData((prev) => ({
-        ...prev,
-        search: { ...prev.search, options: data as string[] },
-      }))
-    }
-  }, [data, isPending])
+  const { isLogged, metaData } = useSelector((state: RootState) => state.commonDataReducer)
+  const draft = useSelector((state: RootState) => state.bookingDraftReducer)
+  const cartCount = (draft.hall ? 1 : 0) + draft.addons.length
+
+  const [formData, setFormData] = useState<Record<SearchBarKey, FormData>>({
+    search: {
+      key: 'search',
+      value: '',
+      label: 'Search halls, catering, decor...',
+      isRequired: false,
+      error: '',
+      type: 'search',
+      options: [],
+      showLabel: false,
+    },
+  })
+
+  const debouncedQuery = useDebounce(formData.search.value, 350)
+  const { data: suggestions } = useGetSearchServices(debouncedQuery)
+  const { data: unreadCount = 0 } = useUnreadNotificationCount(isLogged)
+
+  const searchFormData: Record<SearchBarKey, FormData> = {
+    search: {
+      ...formData.search,
+      options: suggestions || [],
+    },
+  }
 
   useEffect(() => {
     const handleClickOutside = (event: MouseEvent) => {
       if (profileRef.current && !profileRef.current.contains(event.target as Node)) {
-        setShowProfile(false);
-        setShowNotifications(false);
+        setShowProfileMenu(false)
       }
     }
-
     document.addEventListener('mousedown', handleClickOutside)
     return () => document.removeEventListener('mousedown', handleClickOutside)
   }, [])
 
-  const toggleSidebar = () => setSidebarOpen((prev) => !prev);
-
-  const toggleProfile = () => {
-    setShowProfile((prev) => !prev);
-    setShowNotifications(false);
-  };
-
-  const toggleNotification = () => {
-    setShowProfile(false);
-    setShowNotifications((prev) => !prev);
-  };
-
-  const handleSidebarClick = (path: string) => {
-    navigate(path)
-    setSidebarOpen(false)
+  const closeMenus = () => {
+    setMobileMenuOpen(false)
+    setShowProfileMenu(false)
   }
 
-  const handleChange = (key: SearchBarKey, value: string, isSearch?: boolean) => {
+  const handleSearchChange = (key: SearchBarKey, value: string, isSearch?: boolean) => {
     setFormData((prev) => ({
       ...prev,
       [key]: { ...prev[key], value },
     }))
-
-    if (isSearch) {
-      navigate('/services', { state: { value } })
+    if (isSearch && value.trim()) {
+      closeMenus()
+      navigate(`/venues?search=${encodeURIComponent(value.trim())}`)
     }
   }
 
-  const handleLogout = () => {
-    logout()
-    navigate('/logout')
-  }
-
-  const handleBreadCrumbClick = (bread: BreadCrumb) => {
-    navigate(bread.path, { state: bread.state});
-  }
-  
-  const notifications = [
-    { title: 'Booking Confirmed!',type: 'success',  desc: 'Grand Azure Hall confirmed your date.', time: '10 min ago', icon: CheckCircle, color: 'text-emerald-500', bg: 'bg-emerald-50' },
-    { title: 'New Message', type: 'alert', desc: 'Lumina Photography sent you a quote.', time: '1 hour ago', icon: MessageSquare, color: 'text-indigo-500', bg: 'bg-indigo-50' },
-    { title: 'Payment Reminder',type: 'message', desc: '50% deposit due for your upcoming event.', time: 'Yesterday', icon: AlertTriangle, color: 'text-amber-500', bg: 'bg-amber-50' },
-    { title: 'Booking Confirmed!',type: 'success',  desc: 'Grand Azure Hall confirmed your date.', time: '10 min ago', icon: CheckCircle, color: 'text-emerald-500', bg: 'bg-emerald-50' },
-    { title: 'New Message', type: 'alert', desc: 'Lumina Photography sent you a quote.', time: '1 hour ago', icon: MessageSquare, color: 'text-indigo-500', bg: 'bg-indigo-50' },
-    { title: 'Payment Reminder',type: 'message', desc: '50% deposit due for your upcoming event.', time: 'Yesterday', icon: AlertTriangle, color: 'text-amber-500', bg: 'bg-amber-50' },
-    { title: 'Booking Confirmed!',type: 'success',  desc: 'Grand Azure Hall confirmed your date.', time: '10 min ago', icon: CheckCircle, color: 'text-emerald-500', bg: 'bg-emerald-50' },
-    { title: 'New Message', type: 'alert', desc: 'Lumina Photography sent you a quote.', time: '1 hour ago', icon: MessageSquare, color: 'text-indigo-500', bg: 'bg-indigo-50' },
-    { title: 'Payment Reminder',type: 'message', desc: '50% deposit due for your upcoming event.', time: 'Yesterday', icon: AlertTriangle, color: 'text-amber-500', bg: 'bg-amber-50' },
-  ];
-
-  const notificationIcons: Record<typeof notifications[number]['type'] , any> = {
-    success: CheckCircle,
-    alert: AlertTriangle,
-    message: MessageSquare,
-  }
+  const navLinks = [
+    { to: '/', label: 'Home', icon: FiHome },
+    { to: '/venues', label: 'Explore Halls & Services', icon: FiGrid },
+    ...(isLogged ? [{ to: '/bookings', label: 'My Bookings', icon: FiCalendar }] : []),
+    ...(isLogged && metaData.userType === 'PROVIDER'
+      ? [{ to: '/provider/dashboard', label: 'Provider Studio', icon: FiGrid }]
+      : []),
+    ...(isLogged && metaData.userType === 'ADMIN'
+      ? [{ to: '/admin/dashboard', label: 'Admin Console', icon: FiGrid }]
+      : []),
+    { to: '/faq', label: 'FAQ', icon: FiHelpCircle },
+    { to: '/contact', label: 'Support', icon: FiMail },
+  ]
 
   return (
-    <div className={`main-layout ${sidebarOpen ? 'sidebar-open' : 'sidebar-close'}`}>
-      <aside className="sidebar">
-        {sidebarOpen && (
-          <>
-            <span className="logo" onClick={() => navigate('/dashboard')}>
-              KALYAN-VEDIC
-            </span>
-
-            <span className="sidebar-icons">
-              {sideBars.map(({ label, icon: Icon, path }, index) => (
-                <h4 key={index} className="sidebar-content" onClick={() => handleSidebarClick(path)}>
-                  <Icon size={24} />
-                  <span>{label}</span>
-                </h4>
-              ))}
-            </span>
-          </>
-        )}
-      </aside>
-      {sidebarOpen && <div className="overlay" onClick={() => setSidebarOpen(false)} />}
-      <div className="page">
-        <header className="navbar">
-          <span className="toggle-btn">
-            {!sidebarOpen && <IoMenu size={24} color="#317cc8" onClick={toggleSidebar} />}
-          </span>
-          <span className="navbar-content">
-            <CommonFormField formData={formData} handleChange={handleChange} />
-            <span className="navbar-right">
-              <Badge badgeContent={4} color="info">
-                <IoCartOutline size={34} />
-              </Badge>
-
-              <span className="notification-wrapper" ref={profileRef}>
-                <Badge max={5} badgeContent={notifications.length} color="error">
-                  <IoIosNotificationsOutline size={34} onClick={toggleNotification} />
-                </Badge>
-
-                {showNotifications && (notifications.length > 0 ?
-                  <div className="notification-dropdown">
-                    <div className="notification-header">
-                      <p className="title">Notifications</p>
-                      <p className="mark-as-read" onClick={() => {}} >Mark all read</p>
-                    </div>
-                    {notifications.slice(0, 3).map((notification: any, i) => {
-                      const Icon = notificationIcons[notification.type];
-                      return (
-                        <div key={i} className="notification-item">
-                          <div className={`notification-icon ${notification.type}`}>
-                            <Icon size={18} />
-                          </div>
-                          <div className="notification-content">
-                            <p className="title">{notification.title}</p>
-                            <p className="desc">{notification.desc}</p>
-                            <p className="time">{notification.time}</p>
-                          </div>
-                        </div>
-                      );
-                    })}
-                    <div className="notification-item">
-                      <div className="notification-content">
-                        <p className="title">View all</p>
-                      </div>
-                    </div>
-                  </div>
-                : <div className="notification-dropdown">
-                  <div className="notification-header">No open Notifications</div>
-                </div>)}
+    <div className="kv-shell">
+      <header className="kv-navbar">
+        <div className="kv-container kv-navbar__inner">
+          <div className="kv-navbar__left">
+            <button
+              type="button"
+              className="kv-navbar__menu-btn"
+              onClick={() => setMobileMenuOpen((p) => !p)}
+              aria-label="Toggle navigation menu"
+            >
+              {mobileMenuOpen ? <FiX size={22} /> : <FiMenu size={22} />}
+            </button>
+            <Link to="/" className="kv-navbar__brand">
+              <span className="kv-navbar__brand-mark">KV</span>
+              <span className="kv-navbar__brand-text">
+                <strong>Kalyan Vedic</strong>
+                <small>Venues & Ceremonies</small>
               </span>
-
-              <span className="profile-wrapper" ref={profileRef}>
-                <span style={{marginRight: '10px', textAlign: 'end'}} >
-                  <span style={{fontWeight: '600'}} >{userName}</span><br />
-                  <span style={{fontSize: '12px', color: '#484646'}} >{userType && userTypeMapping[userType]}</span>
-                </span>
-                <img src={profile} alt="Profile" width={38} height={38} style={{borderRadius: '50%'}} loading="lazy" onClick={toggleProfile} />
-
-                {showProfile && (
-                  <div className="profile-card">
-                    <div className="card">
-                      <img src={profile} alt="Profile" width={80} height={80} loading="lazy" />
-                      <p>{userName}</p>
-                      <p>{email}</p>
-                      <p>{mobile}</p>
-                    </div>
-
-                    <h3 className="logout" onClick={handleLogout}>
-                      Logout
-                    </h3>
-                  </div>
-                )}
-              </span>
-            </span>
-          </span>
-        </header>
-
-        <main className="content">
-          <div className="breadcrumb">
-            {breadCrumb.length > 0 && breadCrumb.map((bread: BreadCrumb, i) => {
-              const isActiveBread = i < breadCrumb.length - 1;
-              return (
-                <span key={bread.path} className="bread-child">
-                  <p className={`${isActiveBread && 'activeBread'}`} onClick={() => isActiveBread ? handleBreadCrumbClick(bread) : {}} >{bread.title}</p>
-                  {isActiveBread && <IoIosArrowForward />}
-                </span>
-              )
-            })}
+            </Link>
           </div>
-          <Outlet />
-        </main>
 
-        <footer className="footer">
-          <h1>Footer</h1>
-        </footer>
-      </div>
+          <nav className="kv-navbar__links" aria-label="Main navigation">
+            {navLinks.slice(0, 4).map((link) => (
+              <Link
+                key={link.to}
+                to={link.to}
+                className={`kv-navbar__link ${location.pathname === link.to ? 'active' : ''}`}
+              >
+                {link.label}
+              </Link>
+            ))}
+          </nav>
+
+          <div className="kv-navbar__search">
+            <CommonFormField formData={searchFormData} handleChange={handleSearchChange} />
+          </div>
+
+          <div className="kv-navbar__actions">
+            <button
+              type="button"
+              className="kv-icon-btn"
+              onClick={() => navigate('/checkout')}
+              aria-label={`Event checkout (${cartCount} items)`}
+              title="Event Builder & Checkout"
+            >
+              <FiShoppingBag size={20} />
+              {cartCount > 0 && <span className="kv-icon-btn__badge">{cartCount}</span>}
+            </button>
+
+            {isLogged ? (
+              <>
+                <button
+                  type="button"
+                  className="kv-icon-btn"
+                  onClick={() => navigate('/notifications')}
+                  aria-label={`Notifications (${unreadCount} unread)`}
+                  title="Notifications"
+                >
+                  <FiBell size={20} />
+                  {unreadCount > 0 && <span className="kv-icon-btn__badge">{unreadCount}</span>}
+                </button>
+
+                <div className="kv-profile-menu" ref={profileRef}>
+                  <button
+                    type="button"
+                    className="kv-profile-trigger"
+                    onClick={() => setShowProfileMenu((prev) => !prev)}
+                    aria-expanded={showProfileMenu}
+                    aria-label="Open account menu"
+                  >
+                    <img src={metaData.profile || DEFAULT_AVATAR} alt={metaData.userName || 'User'} />
+                    <span className="kv-profile-trigger__name">{metaData.userName || 'Account'}</span>
+                  </button>
+
+                  {showProfileMenu && (
+                    <div className="kv-card kv-profile-dropdown">
+                      <div className="kv-profile-dropdown__header">
+                        <strong>{metaData.userName}</strong>
+                        <span>{metaData.email}</span>
+                        <span className="kv-badge kv-badge--gold">{metaData.userType}</span>
+                      </div>
+                      <Link to="/profile" className="kv-profile-dropdown__item" onClick={closeMenus}>
+                        <FiUser size={15} /> My Profile & Security
+                      </Link>
+                      <Link to="/bookings" className="kv-profile-dropdown__item" onClick={closeMenus}>
+                        <FiCalendar size={15} /> My Bookings
+                      </Link>
+                      {metaData.userType === 'PROVIDER' && (
+                        <Link to="/provider/dashboard" className="kv-profile-dropdown__item" onClick={closeMenus}>
+                          <FiGrid size={15} /> Provider Studio
+                        </Link>
+                      )}
+                      {metaData.userType === 'ADMIN' && (
+                        <Link to="/admin/dashboard" className="kv-profile-dropdown__item" onClick={closeMenus}>
+                          <FiGrid size={15} /> Admin Console
+                        </Link>
+                      )}
+                      <button
+                        type="button"
+                        className="kv-profile-dropdown__item kv-profile-dropdown__item--danger"
+                        onClick={() => {
+                          closeMenus()
+                          navigate('/logout')
+                        }}
+                      >
+                        <FiLogOut size={15} /> Sign Out
+                      </button>
+                    </div>
+                  )}
+                </div>
+              </>
+            ) : (
+              <div className="kv-auth-buttons">
+                <Link to="/login" className="kv-btn kv-btn--ghost">
+                  Sign In
+                </Link>
+                <Link to="/registration" className="kv-btn kv-btn--primary">
+                  Get Started
+                </Link>
+              </div>
+            )}
+          </div>
+        </div>
+
+        {mobileMenuOpen && (
+          <div className="kv-mobile-drawer">
+            <div className="kv-mobile-drawer__search">
+              <CommonFormField formData={searchFormData} handleChange={handleSearchChange} />
+            </div>
+            {navLinks.map(({ to, label, icon: Icon }) => (
+              <Link key={to} to={to} className="kv-mobile-drawer__link" onClick={closeMenus}>
+                <Icon size={17} /> {label}
+              </Link>
+            ))}
+          </div>
+        )}
+      </header>
+
+      <main className="kv-main">
+        <Outlet />
+      </main>
+
+      <footer className="kv-footer">
+        <div className="kv-container kv-footer__grid">
+          <div>
+            <div className="kv-navbar__brand">
+              <span className="kv-navbar__brand-mark">KV</span>
+              <span className="kv-navbar__brand-text">
+                <strong>Kalyan Vedic</strong>
+                <small>Sacred Celebrations, Seamless Booking</small>
+              </span>
+            </div>
+            <p className="kv-footer__about">
+              Curated convention halls, mandapams, sattvic catering, floral decor, and live music
+              with real-time hourly slot locking and transparent refunds.
+            </p>
+          </div>
+          <div>
+            <h4>Discover</h4>
+            <ul>
+              <li><Link to="/venues">Convention Halls</Link></li>
+              <li><Link to="/venues?category=FOOD">Catering Services</Link></li>
+              <li><Link to="/venues?category=DECOR">Event Decoration</Link></li>
+              <li><Link to="/venues?category=MEDIA">Photography</Link></li>
+            </ul>
+          </div>
+          <div>
+            <h4>Support</h4>
+            <ul>
+              <li><Link to="/faq">FAQs & Policies</Link></li>
+              <li><Link to="/contact">Contact Us</Link></li>
+              <li><Link to="/bookings">Manage Bookings</Link></li>
+            </ul>
+          </div>
+        </div>
+        <div className="kv-container kv-footer__bottom">
+          <span>© {new Date().getFullYear()} Kalyan Vedic Platform. All rights reserved.</span>
+          <span>Secure payments • Instant slot lock • 24/7 support</span>
+        </div>
+      </footer>
     </div>
   )
 }

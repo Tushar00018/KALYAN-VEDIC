@@ -1,23 +1,9 @@
-import { useMutation } from "@tanstack/react-query";
-import { axiosInstance } from "@utils/ApiClient";
-import { apiEndPoints } from "@utils/endpoints";
-
-interface RegistrationPayload {
-    email: string;
-    firstName: string;
-    lastName: string;
-    mobile: string;
-    type: string;
-    password: string;
-}
-
-const register = async (payload: RegistrationPayload) => {
-    const response = await axiosInstance.post(apiEndPoints.register, payload);
-    return response.data;
-}
+import { useMutation } from '@tanstack/react-query'
+import { authService } from 'src/services/authService'
+import type { ApiResponseDto, RegisterPayload, UserDto } from 'src/types/api'
 
 export const useRegister = () => {
-    return useMutation({
-        mutationFn: register
-    })
+  return useMutation<ApiResponseDto<UserDto>, Error, RegisterPayload>({
+    mutationFn: (payload) => authService.register(payload),
+  })
 }

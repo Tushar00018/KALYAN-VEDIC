@@ -1,14 +1,9 @@
 import { useMutation } from '@tanstack/react-query'
-import { axiosInstance } from '@utils/ApiClient'
-import { apiEndPoints } from '@utils/endpoints'
-
-const addAudits = async (payload: Audit) => {
-  const response = await axiosInstance.post(apiEndPoints.audit, payload)
-  return response.data
-}
+import { venueService } from 'src/services/venueService'
+import type { AuditPayload } from 'src/typing/payload'
 
 export const useAuditMutation = () => {
   return useMutation({
-    mutationFn: addAudits,
+    mutationFn: (payload: AuditPayload) => venueService.recordAudit(payload),
   })
 }

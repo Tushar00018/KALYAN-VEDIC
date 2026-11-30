@@ -1,0 +1,179 @@
+@import '../../styles/variables';
+
+.kv-bookings-page {
+  padding: 36px 20px 64px;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+
+  &__header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    flex-wrap: wrap;
+    gap: 16px;
+
+    h1 {
+      font-size: clamp(1.7rem, 3vw, 2.2rem);
+      margin-top: 8px;
+    }
+
+    p {
+      color: $muted;
+    }
+  }
+}
+
+.kv-status-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.kv-booking-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.kv-booking-item {
+  padding: 20px 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 18px;
+
+  &__top {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 6px;
+  }
+
+  &__ref {
+    font-family: monospace;
+    font-size: 0.84rem;
+    font-weight: 700;
+    color: $accent;
+  }
+
+  h3 {
+    font-size: 1.2rem;
+  }
+
+  &__meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-top: 8px;
+    font-size: 0.88rem;
+    color: $muted;
+
+    span {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+  }
+
+  &__right {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+  }
+
+  &__price {
+    text-align: right;
+
+    small {
+      display: block;
+      font-size: 0.76rem;
+      color: $muted;
+    }
+
+    strong {
+      font-size: 1.15rem;
+    }
+  }
+}
+
+.kv-booking-detail-card {
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+
+  &__head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 14px;
+
+    h1 {
+      font-size: clamp(1.5rem, 3vw, 2.1rem);
+      margin-top: 6px;
+    }
+  }
+}
+
+.kv-confirmed-banner {
+  padding: 14px 18px;
+  border-radius: 12px;
+  background: $emeraldSoft;
+  color: $emerald;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+
+  p {
+    font-size: 0.88rem;
+    margin-top: 2px;
+  }
+}
+
+.kv-booking-detail-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 14px;
+}
+
+.kv-detail-kv {
+  padding: 14px;
+  border-radius: 12px;
+  background: $bg;
+  border: 1px solid $border;
+
+  small {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    color: $muted;
+    font-size: 0.78rem;
+    margin-bottom: 4px;
+  }
+}
+
+.kv-booking-section {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+
+  h3 {
+    font-size: 1.15rem;
+  }
+}
+
+.kv-price-summary-box {
+  padding: 18px;
+  border-radius: 12px;
+  background: $bg;
+  border: 1px solid $border;
+}
+
+.kv-booking-detail-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
