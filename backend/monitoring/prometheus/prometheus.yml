@@ -1,0 +1,86 @@
+global:
+  scrape_interval: 15s
+  evaluation_interval: 15s
+  scrape_timeout: 10s
+
+rule_files:
+  - "/etc/prometheus/alert_rules.yml"
+
+alerting:
+  alertmanagers:
+    - static_configs:
+        - targets:
+            - "alertmanager:9093"
+
+scrape_configs:
+  # Prometheus Self-Monitoring
+  - job_name: "prometheus"
+    static_configs:
+      - targets: ["localhost:9090"]
+
+  # Microservices Scraping (Host Resolution for local development via host.docker.internal)
+  - job_name: "spring-boot-microservices"
+    metrics_path: "/actuator/prometheus"
+    scrape_interval: 5s
+    scrape_timeout: 4s
+    static_configs:
+      - targets: ["host.docker.internal:9090"]
+        labels:
+          application: "api-gateway"
+          environment: "local"
+
+      - targets: ["host.docker.internal:8080"]
+        labels:
+          application: "auth-service"
+          environment: "local"
+
+      - targets: ["host.docker.internal:7070"]
+        labels:
+          application: "booking-service"
+          environment: "local"
+
+      - targets: ["host.docker.internal:6060"]
+        labels:
+          application: "notification-service"
+          environment: "local"
+
+      - targets: ["host.docker.internal:8761"]
+        labels:
+          application: "eureka-service"
+          environment: "local"
+
+      - targets: ["host.docker.internal:5050"]
+        labels:
+          application: "config-service"
+          environment: "local"
+
+  # Service Management (has server.servlet.context-path: /serviceMgmt)
+  - job_name: "service-management"
+    metrics_path: "/serviceMgmt/actuator/prometheus"
+    scrape_interval: 5s
+    scrape_timeout: 4s
+    static_configs:
+      - targets: ["host.docker.internal:4040"]
+        labels:
+          application: "service-management"
+          environment: "local"
+
+  # Eureka Dynamic Discovery Job (For dynamically scaled replicas)
+  - job_name: "eureka-dynamic-discovery"
+    eureka_sd_configs:
+      - server: "http://eureka-service:8761/eureka"
+    metrics_path: "/actuator/prometheus"
+    scrape_interval: 10s
+    relabel_configs:
+      # Use the Eureka application name as application label (lowercase)
+      - source_labels: [__meta_eureka_app_name]
+        target_label: application
+        regex: (.*)
+        replacement: ${1}
+      # Set instance label
+      - source_labels: [__meta_eureka_app_instance_id]
+        target_label: instance
+      # Filter only services with status UP
+      - source_labels: [__meta_eureka_app_instance_status]
+        regex: UP
+        action: keep

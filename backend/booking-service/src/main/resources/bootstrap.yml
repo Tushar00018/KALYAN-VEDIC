@@ -1,9 +1,40 @@
 spring:
   application:
     name: booking-service
+  datasource:
+    url: ${BOOKING_DB_URL:jdbc:postgresql://localhost:5432/kalyan_vedic_bookings}
+    username: ${BOOKING_DB_USER:postgres}
+    password: ${BOOKING_DB_PASSWORD:postgres}
+    driver-class-name: org.postgresql.Driver
+    hikari:
+      pool-name: BookingHikariPool
+      maximum-pool-size: ${BOOKING_DB_POOL_MAX:20}
+      minimum-idle: ${BOOKING_DB_POOL_MIN:5}
+      connection-timeout: 5000
+      idle-timeout: 300000
+      max-lifetime: 1200000
+      leak-detection-threshold: 10000
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: ${BOOKING_DDL_AUTO:update}
+    properties:
+      hibernate:
+        jdbc:
+          time_zone: UTC
+  kafka:
+    bootstrap-servers: ${KAFKA_BOOTSTRAP_SERVERS:192.168.1.3:9092}
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.springframework.kafka.support.serializer.JsonSerializer
+      acks: all
+      retries: 3
+      properties:
+        enable.idempotence: true
+        spring.json.add.type.headers: false
 
   cloud:
     config:
-      enabled: true
-      uri: ${CONFIG_SERVER}
-      fail-fast: true
+      enabled: ${CONFIG_ENABLED:true}
+      uri: ${CONFIG_SERVER:http://localhost:5050}
+      fail-fast: ${CONFIG_FAIL_FAST:true}

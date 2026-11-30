@@ -4,6 +4,6 @@ spring:
 
   cloud:
     config:
-      enabled: true
-      uri: ${CONFIG_SERVER}
-      fail-fast: true
+      enabled: ${CONFIG_ENABLED:true}
+      uri: ${CONFIG_SERVER:http://localhost:5050}
+      fail-fast: ${CONFIG_FAIL_FAST:true}

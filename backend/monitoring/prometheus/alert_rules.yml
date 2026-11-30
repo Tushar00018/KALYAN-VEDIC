@@ -1,0 +1,79 @@
+groups:
+  - name: spring-boot-alerts
+    rules:
+      # 1. Microservice Down Alert
+      - alert: ServiceInstanceDown
+        expr: up{job=~"spring-boot-microservices|eureka-dynamic-discovery"} == 0
+        for: 1m
+        labels:
+          severity: critical
+        annotations:
+          summary: "Microservice {{ $labels.application }} is DOWN"
+          description: "Instance {{ $labels.instance }} has been unreachable for more than 1 minute."
+
+      # 2. High HTTP 5xx Error Rate
+      - alert: HighHttp5xxErrorRate
+        expr: >
+          (sum(rate(http_server_requests_seconds_count{status=~"5.."}[5m])) by (application)
+          /
+          sum(rate(http_server_requests_seconds_count[5m])) by (application)) * 100 > 5
+        for: 2m
+        labels:
+          severity: critical
+        annotations:
+          summary: "High 5xx error rate in {{ $labels.application }}"
+          description: "HTTP 5xx error rate is currently {{ $value | printf \"%.2f\" }}% (> 5%) over the last 5 minutes."
+
+      # 3. High Latency (P99 > 2 seconds)
+      - alert: HighResponseTimeP99
+        expr: >
+          histogram_quantile(0.99, sum(rate(http_server_requests_seconds_bucket[5m])) by (le, application)) > 2
+        for: 3m
+        labels:
+          severity: warning
+        annotations:
+          summary: "High P99 latency in {{ $labels.application }}"
+          description: "99% of requests in {{ $labels.application }} are taking longer than {{ $value | printf \"%.2f\" }}s."
+
+      # 4. JVM Heap Memory Usage > 85%
+      - alert: JvmHeapUsageHigh
+        expr: >
+          (sum(jvm_memory_used_bytes{area="heap"}) by (application, instance)
+          /
+          sum(jvm_memory_max_bytes{area="heap"}) by (application, instance)) * 100 > 85
+        for: 3m
+        labels:
+          severity: warning
+        annotations:
+          summary: "High JVM Heap usage in {{ $labels.application }}"
+          description: "Heap memory usage is at {{ $value | printf \"%.2f\" }}% on instance {{ $labels.instance }}."
+
+      # 5. Process CPU Usage > 85%
+      - alert: ProcessCpuUsageHigh
+        expr: process_cpu_usage * 100 > 85
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: "High Process CPU usage on {{ $labels.application }}"
+          description: "CPU usage has exceeded 85% for 5 minutes on {{ $labels.instance }}."
+
+      # 6. High Garbage Collection Pause Duration
+      - alert: HighGarbageCollectionPause
+        expr: rate(jvm_gc_pause_seconds_sum[1m]) > 0.5
+        for: 2m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Excessive GC pause time on {{ $labels.application }}"
+          description: "GC pause time is spending over 50% of wall time on instance {{ $labels.instance }}."
+
+      # 7. HikariCP Connection Pool Exhaustion (if SQL datasource used)
+      - alert: HikariPoolExhaustion
+        expr: hikaricp_connections_pending > 0
+        for: 1m
+        labels:
+          severity: critical
+        annotations:
+          summary: "HikariCP thread pool saturated on {{ $labels.application }}"
+          description: "Client requests are blocked waiting for database connections on {{ $labels.instance }}."

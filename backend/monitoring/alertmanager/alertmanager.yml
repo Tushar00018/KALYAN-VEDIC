@@ -1,0 +1,25 @@
+global:
+  resolve_timeout: 5m
+
+route:
+  group_by: ['alertname', 'application', 'severity']
+  group_wait: 10s
+  group_interval: 2m
+  repeat_interval: 4h
+  receiver: 'default-receiver'
+  routes:
+    - match:
+        severity: critical
+      receiver: 'critical-receiver'
+      continue: true
+
+receivers:
+  - name: 'default-receiver'
+    # Ready for Slack / Email / PagerDuty / Webhook
+    # webhook_configs:
+    #   - url: 'http://notification-service:6060/api/alerts/webhook'
+
+  - name: 'critical-receiver'
+    # Ready for high-priority notification channels
+    # webhook_configs:
+    #   - url: 'http://notification-service:6060/api/alerts/critical'

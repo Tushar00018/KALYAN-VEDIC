@@ -1,0 +1,10 @@
+spring:
+  cloud:
+    bootstrap:
+      enabled: false
+    config:
+      enabled: false
+eureka:
+  client:
+    register-with-eureka: false
+    fetch-registry: false

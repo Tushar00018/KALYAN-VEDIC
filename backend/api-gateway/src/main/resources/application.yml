@@ -1,0 +1,32 @@
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,prometheus,metrics
+  endpoint:
+    health:
+      show-details: always
+      probes:
+        enabled: true
+    prometheus:
+      access: unrestricted
+  metrics:
+    distribution:
+      percentiles-histogram:
+        http.server.requests: true
+        spring.cloud.gateway.requests: true
+      percentiles:
+        http.server.requests: 0.5, 0.95, 0.99
+    tags:
+      application: ${spring.application.name}
+
+app:
+  cookie:
+    secure: ${COOKIE_SECURE:false}
+    same-site: ${COOKIE_SAME_SITE:Lax}
+  rate-limit:
+    enabled: ${RATE_LIMIT_ENABLED:true}
+    general-capacity: ${RATE_LIMIT_GENERAL_CAPACITY:120}
+    general-refill-per-second: ${RATE_LIMIT_GENERAL_REFILL:2.0}
+    auth-capacity: ${RATE_LIMIT_AUTH_CAPACITY:25}
+    auth-refill-per-second: ${RATE_LIMIT_AUTH_REFILL:0.5}

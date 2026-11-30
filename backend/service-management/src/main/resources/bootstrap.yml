@@ -4,22 +4,45 @@ server:
     context-path: /serviceMgmt
 
 cloudinary:
-  name: dt6osnwe3
-  key: 591974653978787
-  secret: NrH90G8YSDAP5cbrVhPFlf_n900
+  name: ${CLOUDINARY_CLOUD_NAME:}
+  key: ${CLOUDINARY_API_KEY:}
+  secret: ${CLOUDINARY_API_SECRET:}
+
+# ─── Elasticsearch ────────────────────────────────────────────────────────────
+# Set ELASTIC_ENABLED=true to enable Elasticsearch-backed search and audit
+# indexing. When false (the default), all ES beans are skipped at startup and
+# every search / audit operation falls back to MongoDB automatically.
+# The application starts cleanly even if the Elastic Cloud subscription has
+# lapsed or the cluster is unreachable.
+elastic:
+  enabled: ${ELASTIC_ENABLED:false}
+  uri: ${ELASTIC_URI:http://localhost:9200}
+  token: ${ELASTIC_TOKEN:}
+  username: ${ELASTIC_USERNAME:elastic}
+  password: ${ELASTIC_PASSWORD:}
 
 spring:
   application:
     name: service-management
-  redis:
-    host: localhost
-    port: 6379
-  cache:
-    type: redis
+  data:
+    redis:
+      host: ${REDIS_HOST:192.168.1.3}
+      port: ${REDIS_PORT:6379}
+      password: ${REDIS_PASSWORD:}
+      connect-timeout: 5s
+      timeout: 5s
+    cache:
+      type: redis
+    elasticsearch:
+      # Repositories are only registered when elastic.enabled=true;
+      # disabling them here prevents Spring from trying to contact
+      # Elasticsearch during the bean-creation phase at startup.
+      repositories:
+        enabled: ${ELASTIC_ENABLED:false}
   kafka:
     listener:
       ack-mode: manual
-    bootstrap-servers: localhost:9092
+    bootstrap-servers: ${KAFKA_BOOTSTRAP_SERVERS:192.168.1.3:9092}
     producer:
       client-id: service-producer
       key-serializer: org.apache.kafka.common.serialization.StringSerializer
@@ -41,6 +64,6 @@ spring:
 
   cloud:
     config:
-      enabled: true
-      uri: ${CONFIG_SERVER}
-      fail-fast: true
+      enabled: ${CONFIG_ENABLED:true}
+      uri: ${CONFIG_SERVER:http://localhost:5050}
+      fail-fast: ${CONFIG_FAIL_FAST:true}

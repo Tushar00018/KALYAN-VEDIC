@@ -5,7 +5,6 @@ import com.service.serviceMgmt.kafkaTopicConfig.KafkaTopicConfig;
 import com.service.serviceMgmt.mappers.ServiceMapper;
 import com.service.serviceMgmt.model.ServiceDocument;
 import com.service.serviceMgmt.model.ServiceResource;
-import com.service.serviceMgmt.producers.ServiceProducer;
 import com.service.serviceMgmt.repository.ResourceRepo;
 import com.service.serviceMgmt.repository.ServiceElasticRepo;
 import lombok.RequiredArgsConstructor;
@@ -41,6 +40,7 @@ public class ServiceConsumer {
     @KafkaListener(
             topics = KafkaTopicConfig.SERVICE_TOPIC,
             groupId = GROUP_ID,
+            concurrency = "3",
             containerFactory = "kafkaListenerContainerFactory"
     )
     public void consumeServiceDocumentEvent(
@@ -50,6 +50,21 @@ public class ServiceConsumer {
         ServiceDocument serviceDocument = record.value();
 
         try {
+            if (serviceDocument == null || serviceDocument.getId() == null) {
+                throw new IllegalStateException("Invalid ServiceDocument: missing service ID");
+            }
+
+            // Idempotency & out-of-order protection: skip if Elastic already holds a newer snapshot
+            Optional<ServiceIndex> existingOpt = serviceElasticRepo.findById(serviceDocument.getId());
+            if (existingOpt.isPresent()
+                    && existingOpt.get().getUpdatedAt() != null
+                    && serviceDocument.getUpdatedAt() != null
+                    && existingOpt.get().getUpdatedAt().isAfter(serviceDocument.getUpdatedAt())) {
+                log.info("Skipping stale Kafka event for serviceId={}", serviceDocument.getId());
+                ack.acknowledge();
+                return;
+            }
+
             String resourceId = extractResourceId(serviceDocument);
             Optional<ServiceResource> resourceOpt = resourceRepo.findById(resourceId);
 
@@ -58,7 +73,6 @@ public class ServiceConsumer {
                         "Skipping message: resource not found [resourceId={}, topic={}, partition={}, offset={}]",
                         resourceId, record.topic(), record.partition(), record.offset()
                 );
-
                 ack.acknowledge();
                 return;
             }
@@ -73,9 +87,8 @@ public class ServiceConsumer {
             );
             ack.acknowledge();
         } catch (IllegalStateException e) {
-            log.error("Non-retractable, non-DLT error. Skipping message: {}", e.getMessage());
+            log.error("Non-retryable error. Skipping message: {}", e.getMessage());
             ack.acknowledge();
-
         } catch (Exception e) {
             log.error(
                     "Transient failure processing message [topic={}, partition={}, offset={}]",
@@ -99,14 +112,12 @@ public class ServiceConsumer {
             @Header(KafkaHeaders.ORIGINAL_PARTITION) String partition,
             @Header(KafkaHeaders.ORIGINAL_OFFSET) String offset
     ) {
-        log.warn("SERVICE-TOPIC-DLT topic received message: Payload: {}, Error message: {}, Topic name: {}, Partition: {}, Offset: {}",
+        log.warn("SERVICE-TOPIC-DLT received message: Payload={}, Error={}, Topic={}, Partition={}, Offset={}",
                 serviceDocument, exception, topicName, partition, offset);
     }
 
     private String extractResourceId(ServiceDocument serviceDocument) {
-        if (serviceDocument == null ||
-                serviceDocument.getResource() == null ||
-                serviceDocument.getResource().getId() == null) {
+        if (serviceDocument.getResource() == null || serviceDocument.getResource().getId() == null) {
             log.error("Invalid ServiceDocument: missing resource ID");
             throw new IllegalStateException("Invalid ServiceDocument: missing resource ID");
         }

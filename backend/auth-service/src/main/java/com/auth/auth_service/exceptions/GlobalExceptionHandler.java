@@ -8,13 +8,14 @@ import com.mongodb.MongoWriteException;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.validation.ConstraintViolationException;
 import lombok.extern.slf4j.Slf4j;
+import org.slf4j.MDC;
 import org.springframework.core.NestedExceptionUtils;
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.MethodArgumentNotValidException;
-import org.springframework.web.bind.annotation.ControllerAdvice;
 import org.springframework.web.bind.annotation.ExceptionHandler;
+import org.springframework.web.bind.annotation.RestControllerAdvice;
 
 import java.time.Instant;
 import java.util.HashMap;
@@ -22,13 +23,18 @@ import java.util.Map;
 import java.util.stream.Collectors;
 
 @Slf4j
-@ControllerAdvice
+@RestControllerAdvice(basePackages = "com.auth.auth_service.controller")
 public class GlobalExceptionHandler {
 
     @ExceptionHandler(BusinessException.class)
-    public ResponseEntity<?> handleBusinessException(
+    public ResponseEntity<ApiResponse<Void>> handleBusinessException(
             BusinessException ex,
             HttpServletRequest request) {
+
+        HttpStatus status = HttpStatus.resolve(ex.getHttpStatus());
+        if (status == null) {
+            status = HttpStatus.BAD_REQUEST;
+        }
 
         ErrorResponse error = ErrorResponse.builder()
                 .code(ex.getCode())
@@ -37,17 +43,18 @@ public class GlobalExceptionHandler {
                 .timestamp(Instant.now().toString())
                 .build();
 
-        ApiResponse<?> response = ApiResponse.builder()
+        ApiResponse<Void> response = ApiResponse.<Void>builder()
                 .success(false)
+                .correlationId(MDC.get("correlationId"))
                 .error(error)
                 .build();
 
-        log.error(ex.getMessage());
-        return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(response);
+        log.warn("Business exception [code={}, status={}]: {}", ex.getCode(), status.value(), ex.getMessage());
+        return ResponseEntity.status(status).body(response);
     }
 
     @ExceptionHandler(Exception.class)
-    public ResponseEntity<?> handleGenericException(
+    public ResponseEntity<ApiResponse<Void>> handleGenericException(
             Exception ex,
             HttpServletRequest request) {
 
@@ -58,17 +65,18 @@ public class GlobalExceptionHandler {
                 .timestamp(Instant.now().toString())
                 .build();
 
-        ApiResponse<?> response = ApiResponse.builder()
+        ApiResponse<Void> response = ApiResponse.<Void>builder()
                 .success(false)
+                .correlationId(MDC.get("correlationId"))
                 .error(error)
                 .build();
 
-        log.error(ex.getMessage());
+        log.error("Unhandled exception on path={}", request.getRequestURI(), ex);
         return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body(response);
     }
 
     @ExceptionHandler(ConstraintViolationException.class)
-    public ResponseEntity<?> handleConstraintViolation(
+    public ResponseEntity<ApiResponse<Void>> handleConstraintViolation(
             ConstraintViolationException ex,
             HttpServletRequest request) {
 
@@ -82,32 +90,33 @@ public class GlobalExceptionHandler {
                 .timestamp(Instant.now().toString())
                 .build();
 
-        ApiResponse<?> response = ApiResponse.builder()
+        ApiResponse<Void> response = ApiResponse.<Void>builder()
                 .success(false)
+                .correlationId(MDC.get("correlationId"))
                 .error(error)
                 .build();
 
-        log.error(ex.getMessage());
         return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(response);
     }
 
     @ExceptionHandler(DataIntegrityViolationException.class)
-    public ResponseEntity<?> handleDataIntegrityViolation(
+    public ResponseEntity<ApiResponse<Void>> handleDataIntegrityViolation(
             DataIntegrityViolationException ex,
             HttpServletRequest request) {
 
         Throwable root = NestedExceptionUtils.getMostSpecificCause(ex);
 
         String message = "Data integrity violation";
+        HttpStatus status = HttpStatus.BAD_REQUEST;
         if (root instanceof MongoWriteException mongoEx
                 && mongoEx.getError().getCode() == 11000) {
 
+            status = HttpStatus.CONFLICT;
             String rawMessage = mongoEx.getError().getMessage();
             String field = UtilityMethods.extractMongoDuplicateField(rawMessage);
 
             if (field != null) {
-                message = field.substring(0, 1).toUpperCase() + field.substring(1)
-                        + " already exists";
+                message = field.substring(0, 1).toUpperCase() + field.substring(1) + " already exists";
             } else {
                 message = "Duplicate value already exists";
             }
@@ -119,17 +128,17 @@ public class GlobalExceptionHandler {
                 .timestamp(Instant.now().toString())
                 .build();
 
-        ApiResponse<?> response = ApiResponse.builder()
+        ApiResponse<Void> response = ApiResponse.<Void>builder()
                 .success(false)
+                .correlationId(MDC.get("correlationId"))
                 .error(error)
                 .build();
 
-        log.error(ex.getMessage());
-        return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(response);
+        return ResponseEntity.status(status).body(response);
     }
 
     @ExceptionHandler(MethodArgumentNotValidException.class)
-    public ResponseEntity<?> handleValidationErrors(
+    public ResponseEntity<ApiResponse<Void>> handleValidationErrors(
             MethodArgumentNotValidException ex,
             HttpServletRequest request) {
         Map<String, String> errors = new HashMap<>();
@@ -144,18 +153,18 @@ public class GlobalExceptionHandler {
 
         ErrorResponse errorResponse = ErrorResponse.builder()
                 .code("ARGUMENT_VIOLATION")
+                .message("Validation failed")
                 .failedValidations(errors)
                 .path(request.getRequestURI())
                 .timestamp(Instant.now().toString())
                 .build();
 
-        ApiResponse<?> response = ApiResponse.builder()
+        ApiResponse<Void> response = ApiResponse.<Void>builder()
                 .success(Boolean.FALSE)
+                .correlationId(MDC.get("correlationId"))
                 .error(errorResponse)
                 .build();
 
-        log.error(ex.getMessage());
         return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(response);
     }
 }
-

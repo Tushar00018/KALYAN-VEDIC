@@ -1,0 +1,21 @@
+spring:
+  cloud:
+    config:
+      enabled: false
+    discovery:
+      enabled: false
+    gateway:
+      server:
+        webflux:
+          discovery:
+            locator:
+              enabled: false
+eureka:
+  client:
+    enabled: false
+    register-with-eureka: false
+    fetch-registry: false
+
+SECRET_KEY: testSuperSecretKeyForJwt1092387456
+EXPIRATION_TIME: 180000
+REFRESH_TOKEN_EXPIRATION_TIME: 604800000

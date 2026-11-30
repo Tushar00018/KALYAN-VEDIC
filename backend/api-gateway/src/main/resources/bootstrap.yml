@@ -4,14 +4,14 @@ spring:
 
   cloud:
     config:
-      enabled: true
-      uri: ${CONFIG_SERVER}
-      fail-fast: true
+      enabled: ${CONFIG_ENABLED:true}
+      uri: ${CONFIG_SERVER:http://localhost:5050}
+      fail-fast: ${CONFIG_FAIL_FAST:true}
       retry:
         max-attempts: 5
         initial-interval: 2000
 
 jwt:
-  secret: ${SECRET_KEY}
-  expirationTime: ${EXPIRATION_TIME}
-  refreshTime: ${REFRESH_TOKEN_EXPIRATION_TIME}
+  secret: ${SECRET_KEY:mySuperSecretKeyForJwt1092387456}
+  expirationTime: ${EXPIRATION_TIME:180000}
+  refreshTime: ${REFRESH_TOKEN_EXPIRATION_TIME:604800000}

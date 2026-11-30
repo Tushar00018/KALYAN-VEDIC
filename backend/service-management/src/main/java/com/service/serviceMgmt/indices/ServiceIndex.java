@@ -8,11 +8,7 @@ import lombok.Data;
 import org.springframework.data.annotation.CreatedDate;
 import org.springframework.data.annotation.Id;
 import org.springframework.data.annotation.LastModifiedDate;
-import org.springframework.data.elasticsearch.annotations.DateFormat;
-import org.springframework.data.elasticsearch.annotations.Document;
-import org.springframework.data.elasticsearch.annotations.Field;
-import org.springframework.data.elasticsearch.annotations.FieldType;
-import org.springframework.data.mongodb.core.mapping.DocumentReference;
+import org.springframework.data.elasticsearch.annotations.*;
 
 import java.time.Instant;
 import java.util.List;
@@ -20,10 +16,13 @@ import java.util.Map;
 
 @Data
 @Document(indexName = "services")
+@Setting(settingPath = "/elasticsearch/elasticsearch.json")
 public class ServiceIndex {
 
     @Id
     private String id;
+    @Field(type = FieldType.Keyword)
+    private String ownerId;
     @Field(type = FieldType.Text, analyzer = "autocomplete_analyzer", searchAnalyzer = "autocomplete_search_analyzer")
     private String serviceName;
     @Field(type = FieldType.Text)
@@ -38,12 +37,22 @@ public class ServiceIndex {
     private String description;
     @Field(type = FieldType.Float)
     private float price;
+    @Field(type = FieldType.Keyword)
+    private String priceUnit;
     @Field(type = FieldType.Text)
     private String address;
+    @Field(type = FieldType.Keyword)
+    private String city;
     @Field(type = FieldType.Float)
     private float latitude;
     @Field(type = FieldType.Float)
     private float longitude;
+    @Field(type = FieldType.Keyword)
+    private List<String> facilities;
+    @Field(type = FieldType.Double)
+    private double averageRating;
+    @Field(type = FieldType.Integer)
+    private int reviewCount;
     @Field(type = FieldType.Object, enabled = false)
     private List<Review> review;
     @Field(type = FieldType.Object, enabled = false)

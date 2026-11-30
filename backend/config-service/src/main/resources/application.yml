@@ -12,6 +12,21 @@ spring:
       server:
         git:
           uri: ${GIT_URI}
-          clone-on-start: true
-          username: ${GIT_USERNAME}
-          password: ${GIT_TOKEN}
+          default-label: main
+          clone-on-start: ${CONFIG_CLONE_ON_START:true}
+          username: Tushar00018
+          password: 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
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,prometheus,metrics
+  endpoint:
+    health:
+      show-details: always
+    prometheus:
+      access: unrestricted
+  metrics:
+    tags:
+      application: ${spring.application.name}

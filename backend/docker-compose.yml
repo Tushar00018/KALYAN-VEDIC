@@ -1,131 +1,238 @@
-version: "3.9"
-
 services:
 
-  config-service:
-    build:
-      context: .
-      dockerfile: config-service/Dockerfile
-    image: myapp/config-service:1.0
-    env_file:
-      - .env
+#  postgres-booking:
+#    image: postgres:16-alpine
+#    container_name: postgres-booking
+#    restart: unless-stopped
+#    environment:
+#      POSTGRES_DB: kalyan_vedic_bookings
+#      POSTGRES_USER: ${BOOKING_DB_USER:-postgres}
+#      POSTGRES_PASSWORD: ${BOOKING_DB_PASSWORD:-postgres}
+#    ports:
+#      - "5432:5432"
+#    volumes:
+#      - postgres_booking_data:/var/lib/postgresql/data
+#    healthcheck:
+#      test: ["CMD-SHELL", "pg_isready -U ${BOOKING_DB_USER:-postgres} -d kalyan_vedic_bookings"]
+#      interval: 10s
+#      retries: 5
+#    networks:
+#      - microservices-net
+#
+#  config-service:
+#    build:
+#      context: .
+#      dockerfile: config-service/Dockerfile
+#    image: myapp/config-service:1.0
+#    env_file:
+#      - .env
+#    environment:
+#      JAVA_TOOL_OPTIONS: -Djava.net.preferIPv4Stack=true
+#    sysctls:
+#      net.ipv6.conf.all.disable_ipv6: 1
+#    ports:
+#      - "5050:5050"
+#    healthcheck:
+#      test: ["CMD", "curl", "-f", "http://localhost:5050/actuator/health"]
+#      interval: 10s
+#      retries: 5
+#    networks:
+#      - microservices-net
+#
+#  eureka-service:
+#    build:
+#      context: .
+#      dockerfile: eureka-service/Dockerfile
+#    image: myapp/eureka-service:1.0
+#    env_file:
+#      - .env
+#    ports:
+#      - "8761:8761"
+#    depends_on:
+#      config-service:
+#        condition: service_healthy
+#    healthcheck:
+#      test: ["CMD", "curl", "-f", "http://localhost:8761/actuator/health"]
+#      interval: 10s
+#      retries: 5
+#    networks:
+#      - microservices-net
+#
+#  api-gateway:
+#    build:
+#      context: .
+#      dockerfile: api-gateway/Dockerfile
+#    image: myapp/api-gateway:1.0
+#    env_file:
+#      - .env
+#    ports:
+#      - "9090:9090"
+#    depends_on:
+#      config-service:
+#        condition: service_healthy
+#      eureka-service:
+#        condition: service_healthy
+#    healthcheck:
+#      test: ["CMD", "curl", "-f", "http://localhost:9090/actuator/health"]
+#      interval: 15s
+#      retries: 5
+#    networks:
+#      - microservices-net
+#
+#  auth-service:
+#    build:
+#      context: .
+#      dockerfile: auth-service/Dockerfile
+#    image: myapp/auth-service:1.0
+#    env_file:
+#      - .env
+#    ports:
+#      - "8080:8080"
+#    depends_on:
+#      config-service:
+#        condition: service_healthy
+#      eureka-service:
+#        condition: service_healthy
+#    healthcheck:
+#      test: ["CMD", "curl", "-f", "http://localhost:8080/actuator/health"]
+#      interval: 15s
+#      retries: 5
+#    networks:
+#      - microservices-net
+#
+#  booking-service:
+#    build:
+#      context: .
+#      dockerfile: booking-service/Dockerfile
+#    image: myapp/booking-service:1.0
+#    env_file:
+#      - .env
+#    environment:
+#      BOOKING_DB_URL: jdbc:postgresql://postgres-booking:5432/kalyan_vedic_bookings
+#    ports:
+#      - "7070:7070"
+#    depends_on:
+#      postgres-booking:
+#        condition: service_healthy
+#      config-service:
+#        condition: service_healthy
+#      eureka-service:
+#        condition: service_healthy
+#    healthcheck:
+#      test: ["CMD", "curl", "-f", "http://localhost:7070/actuator/health"]
+#      interval: 15s
+#      retries: 5
+#    networks:
+#      - microservices-net
+#
+#  notification-service:
+#    build:
+#      context: .
+#      dockerfile: notification-service/Dockerfile
+#    image: myapp/notification-service:1.0
+#    env_file:
+#      - .env
+#    ports:
+#      - "6060:6060"
+#    depends_on:
+#      config-service:
+#        condition: service_healthy
+#      eureka-service:
+#        condition: service_healthy
+#    healthcheck:
+#      test: ["CMD", "curl", "-f", "http://localhost:6060/actuator/health"]
+#      interval: 15s
+#      retries: 5
+#    networks:
+#      - microservices-net
+#
+#  service-management:
+#    build:
+#      context: .
+#      dockerfile: service-management/Dockerfile
+#    image: myapp/service-management:1.0
+#    env_file:
+#      - .env
+#    ports:
+#      - "4040:4040"
+#    depends_on:
+#      config-service:
+#        condition: service_healthy
+#      eureka-service:
+#        condition: service_healthy
+#    healthcheck:
+#      test: ["CMD", "curl", "-f", "http://localhost:4040/serviceMgmt/actuator/health"]
+#      interval: 15s
+#      retries: 5
+#    networks:
+#      - microservices-net
+
+  # ==========================================
+  # Monitoring & Observability Stack
+  # ==========================================
+  prometheus:
+    image: prom/prometheus:v2.54.1
+    container_name: prometheus
+    restart: unless-stopped
+    command:
+      - '--config.file=/etc/prometheus/prometheus.yml'
+      - '--storage.tsdb.path=/prometheus'
+      - '--storage.tsdb.retention.time=15d'
+      - '--web.enable-lifecycle'
+    volumes:
+      - ./monitoring/prometheus:/etc/prometheus
+      - prometheus_data:/prometheus
+    ports:
+      - "9095:9090"
+    healthcheck:
+      test: ["CMD", "wget", "-q", "--spider", "http://localhost:9090/-/healthy"]
+      interval: 10s
+      retries: 5
+    networks:
+      - microservices-net
+
+  alertmanager:
+    image: prom/alertmanager:v0.27.0
+    container_name: alertmanager
+    restart: unless-stopped
+    volumes:
+      - ./monitoring/alertmanager:/etc/alertmanager
+    ports:
+      - "9093:9093"
+    networks:
+      - microservices-net
+
+  grafana:
+    image: grafana/grafana:11.2.0
+    container_name: grafana
+    restart: unless-stopped
     environment:
-      JAVA_TOOL_OPTIONS: -Djava.net.preferIPv4Stack=true
-    sysctls:
-      net.ipv6.conf.all.disable_ipv6: 1
+      - GF_SECURITY_ADMIN_USER=admin
+      - GF_SECURITY_ADMIN_PASSWORD=admin
+      - GF_USERS_ALLOW_SIGN_UP=false
+    volumes:
+      - ./monitoring/grafana/provisioning:/etc/grafana/provisioning
+      - ./monitoring/grafana/dashboards:/var/lib/grafana/dashboards
+      - grafana_data:/var/lib/grafana
     ports:
-      - "5050:5050"
+      - "3001:3000"
+    depends_on:
+      - prometheus
     healthcheck:
-      test: ["CMD", "curl", "-f", "http://localhost:5050/actuator/health"]
+      test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://localhost:3000/api/health || exit 1"]
       interval: 10s
       retries: 5
-    networks:
-      - microservices-net
-
-  eureka-service:
-    build:
-      context: .
-      dockerfile: eureka-service/Dockerfile
-    image: myapp/eureka-service:1.0
-    env_file:
-      - .env
-    ports:
-      - "8761:8761"
-    depends_on:
-      config-service:
-        condition: service_healthy
-    healthcheck:
-      test: ["CMD", "curl", "-f", "http://localhost:8761/actuator/health"]
-      interval: 10s
-      retries: 5
-    networks:
-      - microservices-net
-
-  api-gateway:
-    build:
-      context: .
-      dockerfile: api-gateway/Dockerfile
-    image: myapp/api-gateway:1.0
-    env_file:
-      - .env
-    ports:
-      - "9090:9090"
-    depends_on:
-      config-service:
-        condition: service_healthy
-      eureka-service:
-        condition: service_healthy
-    networks:
-      - microservices-net
-
-  auth-service:
-    build:
-      context: .
-      dockerfile: auth-service/Dockerfile
-    image: myapp/auth-service:1.0
-    env_file:
-      - .env
-    ports:
-      - "8080:8080"
-    depends_on:
-      config-service:
-        condition: service_healthy
-      eureka-service:
-        condition: service_healthy
-    networks:
-      - microservices-net
-
-  booking-service:
-    build:
-      context: .
-      dockerfile: booking-service/Dockerfile
-    image: myapp/booking-service:1.0
-    env_file:
-      - .env
-    ports:
-      - "7070:7070"
-    depends_on:
-      config-service:
-        condition: service_healthy
-      eureka-service:
-        condition: service_healthy
-    networks:
-      - microservices-net
-
-  notification-service:
-    build:
-      context: .
-      dockerfile: notification-service/Dockerfile
-    image: myapp/notification-service:1.0
-    env_file:
-      - .env
-    ports:
-      - "6060:6060"
-    depends_on:
-      config-service:
-        condition: service_healthy
-      eureka-service:
-        condition: service_healthy
-    networks:
-      - microservices-net
-
-  service-management:
-    build:
-      context: .
-      dockerfile: service-management/Dockerfile
-    image: myapp/service-management:1.0
-    env_file:
-      - .env
-    ports:
-      - "4040:4040"
-    depends_on:
-      config-service:
-        condition: service_healthy
-      eureka-service:
-        condition: service_healthy
     networks:
       - microservices-net
 
 networks:
   microservices-net:
     driver: bridge
+
+volumes:
+#  postgres_booking_data:
+#    driver: local
+  prometheus_data:
+    driver: local
+  grafana_data:
+    driver: local

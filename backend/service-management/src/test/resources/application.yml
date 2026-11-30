@@ -1,0 +1,13 @@
+cloudinary:
+  name: ${CLOUDINARY_CLOUD_NAME:test-cloud}
+  key: ${CLOUDINARY_API_KEY:test-key}
+  secret: ${CLOUDINARY_API_SECRET:test-secret}
+
+elastic:
+  enabled: false
+
+spring:
+  data:
+    elasticsearch:
+      repositories:
+        enabled: false
