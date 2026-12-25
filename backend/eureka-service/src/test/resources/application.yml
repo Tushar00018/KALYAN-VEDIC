@@ -1,0 +1,5 @@
+management:
+  otlp:
+    tracing:
+      export:
+        enabled: false

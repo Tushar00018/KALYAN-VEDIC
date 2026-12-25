@@ -1,0 +1,236 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2130 1385" width="2130" height="1385" font-family="Inter,'Segoe UI',Helvetica,Arial,sans-serif" xmlns:c2pa="http://c2pa.org/manifest">
+<defs>
+<filter id="sh" x="-5%" y="-5%" width="110%" height="120%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0f172a" flood-opacity="0.10"/></filter>
+<marker id="ar-blue" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L10,4 L0,8 z" fill="#2563eb"/></marker>
+<marker id="as-blue" markerWidth="10" markerHeight="8" refX="1" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M10,0 L0,4 L10,8 z" fill="#2563eb"/></marker>
+<marker id="ar-slate" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L10,4 L0,8 z" fill="#475569"/></marker>
+<marker id="as-slate" markerWidth="10" markerHeight="8" refX="1" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M10,0 L0,4 L10,8 z" fill="#475569"/></marker>
+<marker id="ar-teal" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L10,4 L0,8 z" fill="#0d9488"/></marker>
+<marker id="as-teal" markerWidth="10" markerHeight="8" refX="1" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M10,0 L0,4 L10,8 z" fill="#0d9488"/></marker>
+<marker id="ar-red" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L10,4 L0,8 z" fill="#dc2626"/></marker>
+<marker id="as-red" markerWidth="10" markerHeight="8" refX="1" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M10,0 L0,4 L10,8 z" fill="#dc2626"/></marker>
+<marker id="ar-orange" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L10,4 L0,8 z" fill="#d97706"/></marker>
+<marker id="as-orange" markerWidth="10" markerHeight="8" refX="1" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M10,0 L0,4 L10,8 z" fill="#d97706"/></marker>
+<marker id="ar-purple" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L10,4 L0,8 z" fill="#7c3aed"/></marker>
+<marker id="as-purple" markerWidth="10" markerHeight="8" refX="1" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M10,0 L0,4 L10,8 z" fill="#7c3aed"/></marker>
+<marker id="ar-green" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L10,4 L0,8 z" fill="#059669"/></marker>
+<marker id="as-green" markerWidth="10" markerHeight="8" refX="1" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M10,0 L0,4 L10,8 z" fill="#059669"/></marker>
+<marker id="ar-indigo" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L10,4 L0,8 z" fill="#4f46e5"/></marker>
+<marker id="as-indigo" markerWidth="10" markerHeight="8" refX="1" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M10,0 L0,4 L10,8 z" fill="#4f46e5"/></marker>
+<marker id="ar-sky" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L10,4 L0,8 z" fill="#0284c7"/></marker>
+<marker id="as-sky" markerWidth="10" markerHeight="8" refX="1" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M10,0 L0,4 L10,8 z" fill="#0284c7"/></marker>
+</defs>
+<rect width="2130" height="1385" fill="#ffffff"/>
+<text x="30" y="42" font-size="28" font-weight="700" fill="#0f172a">High-Level Design: Microservices Platform</text>
+<text x="30" y="68" font-size="14" fill="#64748b">Request flow runs top to bottom: Client → Gateway → Services → Data. Side panels show supporting infrastructure.</text>
+<g transform="translate(0,80)">
+<rect x="490" y="235" width="1120" height="560" rx="18" fill="none" stroke="#7c3aed" stroke-width="1.6" stroke-dasharray="7 6" opacity="0.8"/>
+<rect x="510" y="40" width="1080" height="150" rx="14" fill="#eef2ff" stroke="#4f46e5" stroke-width="1.5"/>
+<text x="526" y="62" font-size="12.5" font-weight="700" letter-spacing="0.8" fill="#4f46e5">CLIENT LAYER (FRONTEND)</text>
+<rect x="510" y="262" width="1080" height="190" rx="14" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.5"/>
+<text x="526" y="284" font-size="12.5" font-weight="700" letter-spacing="0.8" fill="#0284c7">EDGE / INGRESS LAYER</text>
+<rect x="510" y="540" width="1080" height="235" rx="14" fill="#ecfdf5" stroke="#059669" stroke-width="1.5"/>
+<text x="662" y="562" font-size="11.5" font-weight="700" letter-spacing="0.4" fill="#059669">MICROSERVICES APPLICATION TIER</text>
+<rect x="510" y="940" width="1080" height="155" rx="14" fill="#f1f5f9" stroke="#475569" stroke-width="1.5"/>
+<text x="526" y="962" font-size="12.5" font-weight="700" letter-spacing="0.8" fill="#475569">DATA &amp; PERSISTENCE LAYER</text>
+<rect x="30" y="40" width="320" height="430" rx="14" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.5"/>
+<text x="46" y="62" font-size="12.5" font-weight="700" letter-spacing="0.8" fill="#7c3aed">OBSERVABILITY &amp; MONITORING STACK</text>
+<rect x="30" y="540" width="320" height="235" rx="14" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.5"/>
+<text x="46" y="562" font-size="12.5" font-weight="700" letter-spacing="0.8" fill="#0d9488">CONFIGURATION &amp; SERVICE MESH</text>
+<rect x="1640" y="540" width="450" height="555" rx="14" fill="#fef2f2" stroke="#dc2626" stroke-width="1.5"/>
+<text x="1656" y="562" font-size="12.5" font-weight="700" letter-spacing="0.8" fill="#dc2626">CACHING &amp; ASYNCHRONOUS MESSAGING LAYER</text>
+<rect x="880" y="224" width="300" height="22" rx="11" fill="#fff" stroke="#7c3aed" stroke-width="1.2"/><text x="1030" y="239" text-anchor="middle" font-size="11" font-weight="600" fill="#7c3aed">Scraped by Prometheus via /actuator/prometheus</text>
+<rect x="560" y="80" width="400" height="90" rx="10" fill="#fff" stroke="#4f46e5" stroke-width="1.5" filter="url(#sh)"/>
+<path d="M570,80 H950 a10,10 0 0 1 10,10 V86 H560 V90 a10,10 0 0 1 10,-10 z" fill="#4f46e5"/>
+<text x="576" y="110" font-size="15" font-weight="700" fill="#0f172a">React 19 SPA</text>
+<text x="576" y="132" font-size="12" fill="#64748b">Vite + TailwindCSS</text>
+<rect x="1140" y="80" width="400" height="90" rx="10" fill="#fff" stroke="#4f46e5" stroke-width="1.5" filter="url(#sh)"/>
+<path d="M1150,80 H1530 a10,10 0 0 1 10,10 V86 H1140 V90 a10,10 0 0 1 10,-10 z" fill="#4f46e5"/>
+<text x="1156" y="110" font-size="15" font-weight="700" fill="#0f172a">Admin &amp; Vendor Dashboard</text>
+<text x="1156" y="132" font-size="12" fill="#64748b">Back-office web portal</text>
+<rect x="530" y="300" width="1040" height="130" rx="10" fill="#fff" stroke="#0284c7" stroke-width="1.5" filter="url(#sh)"/>
+<path d="M540,300 H1560 a10,10 0 0 1 10,10 V306 H530 V310 a10,10 0 0 1 10,-10 z" fill="#0284c7"/>
+<text x="546" y="330" font-size="16" font-weight="700" fill="#0f172a">Spring Cloud API Gateway  (:9090)</text>
+<rect x="555" y="342" width="470" height="32" rx="8" fill="#f0f9ff" stroke="#bae6fd"/><circle cx="571" cy="358" r="4" fill="#0284c7"/><text x="585" y="362" font-size="13.5" font-weight="500" fill="#0c4a6e">JWT Authentication &amp; RBAC</text>
+<rect x="1055" y="342" width="470" height="32" rx="8" fill="#f0f9ff" stroke="#bae6fd"/><circle cx="1071" cy="358" r="4" fill="#0284c7"/><text x="1085" y="362" font-size="13.5" font-weight="500" fill="#0c4a6e">Rate Limiting (Token Bucket)</text>
+<rect x="555" y="382" width="470" height="32" rx="8" fill="#f0f9ff" stroke="#bae6fd"/><circle cx="571" cy="398" r="4" fill="#0284c7"/><text x="585" y="402" font-size="13.5" font-weight="500" fill="#0c4a6e">Correlation ID Injection</text>
+<rect x="1055" y="382" width="470" height="32" rx="8" fill="#f0f9ff" stroke="#bae6fd"/><circle cx="1071" cy="398" r="4" fill="#0284c7"/><text x="1085" y="402" font-size="13.5" font-weight="500" fill="#0c4a6e">Resilience4j Circuit Breakers</text>
+<rect x="530" y="582" width="230" height="175" rx="10" fill="#fff" stroke="#059669" stroke-width="1.5" filter="url(#sh)"/>
+<path d="M540,582 H750 a10,10 0 0 1 10,10 V588 H530 V592 a10,10 0 0 1 10,-10 z" fill="#059669"/>
+<text x="546" y="612" font-size="14" font-weight="700" fill="#0f172a">Auth Service  (:8080)</text>
+<circle cx="550" cy="632" r="2.6" fill="#059669"/><text x="560" y="636" font-size="12.5" fill="#334155">User auth &amp; JWT issuance</text>
+<circle cx="550" cy="652" r="2.6" fill="#059669"/><text x="560" y="656" font-size="12.5" fill="#334155">Refresh tokens, password hashing</text>
+<rect x="800" y="582" width="230" height="175" rx="10" fill="#fff" stroke="#059669" stroke-width="1.5" filter="url(#sh)"/>
+<path d="M810,582 H1020 a10,10 0 0 1 10,10 V588 H800 V592 a10,10 0 0 1 10,-10 z" fill="#059669"/>
+<text x="816" y="612" font-size="14" font-weight="700" fill="#0f172a">Service Management  (:4040)</text>
+<circle cx="820" cy="632" r="2.6" fill="#059669"/><text x="830" y="636" font-size="12.5" fill="#334155">Venue discovery &amp; catalog</text>
+<circle cx="820" cy="652" r="2.6" fill="#059669"/><text x="830" y="656" font-size="12.5" fill="#334155">Dynamic filtering &amp; reviews</text>
+<circle cx="820" cy="672" r="2.6" fill="#059669"/><text x="830" y="676" font-size="12.5" fill="#334155">Cloudinary media ingestion</text>
+<rect x="1070" y="582" width="230" height="175" rx="10" fill="#fff" stroke="#059669" stroke-width="1.5" filter="url(#sh)"/>
+<path d="M1080,582 H1290 a10,10 0 0 1 10,10 V588 H1070 V592 a10,10 0 0 1 10,-10 z" fill="#059669"/>
+<text x="1086" y="612" font-size="14" font-weight="700" fill="#0f172a">Booking Service  (:7070)</text>
+<circle cx="1090" cy="632" r="2.6" fill="#059669"/><text x="1100" y="636" font-size="12.5" fill="#334155">ACID transactions &amp; slot locking</text>
+<circle cx="1090" cy="652" r="2.6" fill="#059669"/><text x="1100" y="656" font-size="12.5" fill="#334155">Payment reconciliation</text>
+<circle cx="1090" cy="672" r="2.6" fill="#059669"/><text x="1100" y="676" font-size="12.5" fill="#334155">Transactional Outbox pattern</text>
+<rect x="1340" y="582" width="230" height="175" rx="10" fill="#fff" stroke="#059669" stroke-width="1.5" filter="url(#sh)"/>
+<path d="M1350,582 H1560 a10,10 0 0 1 10,10 V588 H1340 V592 a10,10 0 0 1 10,-10 z" fill="#059669"/>
+<text x="1356" y="612" font-size="14" font-weight="700" fill="#0f172a">Notification Service  (:6060)</text>
+<circle cx="1360" cy="632" r="2.6" fill="#059669"/><text x="1370" y="636" font-size="12.5" fill="#334155">Realtime in-app SSE / polling</text>
+<circle cx="1360" cy="652" r="2.6" fill="#059669"/><text x="1370" y="656" font-size="12.5" fill="#334155">Email &amp; event notifications</text>
+<rect x="535" y="985" width="190" height="95" rx="10" fill="#fff" stroke="#475569" stroke-width="1.5" filter="url(#sh)"/>
+<path d="M545,985 H715 a10,10 0 0 1 10,10 V991 H535 V995 a10,10 0 0 1 10,-10 z" fill="#475569"/>
+<text x="551" y="1015" font-size="14" font-weight="700" fill="#0f172a">MongoDB</text>
+<text x="551" y="1037" font-size="12" fill="#64748b">User DB</text>
+<rect x="745" y="985" width="190" height="95" rx="10" fill="#fff" stroke="#475569" stroke-width="1.5" filter="url(#sh)"/>
+<path d="M755,985 H925 a10,10 0 0 1 10,10 V991 H745 V995 a10,10 0 0 1 10,-10 z" fill="#475569"/>
+<text x="761" y="1015" font-size="14" font-weight="700" fill="#0f172a">MongoDB</text>
+<text x="761" y="1037" font-size="12" fill="#64748b">Service Catalog</text>
+<rect x="955" y="985" width="190" height="95" rx="10" fill="#fff" stroke="#475569" stroke-width="1.5" filter="url(#sh)"/>
+<path d="M965,985 H1135 a10,10 0 0 1 10,10 V991 H955 V995 a10,10 0 0 1 10,-10 z" fill="#475569"/>
+<text x="971" y="1015" font-size="14" font-weight="700" fill="#0f172a">Elasticsearch 8.x</text>
+<text x="971" y="1037" font-size="12" fill="#64748b">Faceted discovery</text>
+<text x="971" y="1055" font-size="12" fill="#64748b">&amp; geospatial</text>
+<rect x="1165" y="985" width="190" height="95" rx="10" fill="#fff" stroke="#475569" stroke-width="1.5" filter="url(#sh)"/>
+<path d="M1175,985 H1345 a10,10 0 0 1 10,10 V991 H1165 V995 a10,10 0 0 1 10,-10 z" fill="#475569"/>
+<text x="1181" y="1015" font-size="14" font-weight="700" fill="#0f172a">PostgreSQL 16</text>
+<text x="1181" y="1037" font-size="12" fill="#64748b">Booking DB</text>
+<text x="1181" y="1055" font-size="12" fill="#64748b">ACID isolation &amp; row locks</text>
+<rect x="1375" y="985" width="190" height="95" rx="10" fill="#fff" stroke="#475569" stroke-width="1.5" filter="url(#sh)"/>
+<path d="M1385,985 H1555 a10,10 0 0 1 10,10 V991 H1375 V995 a10,10 0 0 1 10,-10 z" fill="#475569"/>
+<text x="1391" y="1015" font-size="14" font-weight="700" fill="#0f172a">MongoDB</text>
+<text x="1391" y="1037" font-size="12" fill="#64748b">Notification DB</text>
+<rect x="55" y="585" width="270" height="70" rx="10" fill="#fff" stroke="#0d9488" stroke-width="1.5" filter="url(#sh)"/>
+<path d="M65,585 H315 a10,10 0 0 1 10,10 V591 H55 V595 a10,10 0 0 1 10,-10 z" fill="#0d9488"/>
+<text x="71" y="615" font-size="13.5" font-weight="700" fill="#0f172a">Netflix Eureka Server  (:8761)</text>
+<text x="71" y="637" font-size="12" fill="#64748b">Service registry &amp; heartbeats</text>
+<rect x="55" y="672" width="270" height="70" rx="10" fill="#fff" stroke="#0d9488" stroke-width="1.5" filter="url(#sh)"/>
+<path d="M65,672 H315 a10,10 0 0 1 10,10 V678 H55 V682 a10,10 0 0 1 10,-10 z" fill="#0d9488"/>
+<text x="71" y="702" font-size="13.5" font-weight="700" fill="#0f172a">Spring Cloud Config  (:5050)</text>
+<text x="71" y="724" font-size="12" fill="#64748b">Git-backed centralized properties</text>
+<rect x="55" y="85" width="270" height="80" rx="10" fill="#fff" stroke="#7c3aed" stroke-width="1.5" filter="url(#sh)"/>
+<path d="M65,85 H315 a10,10 0 0 1 10,10 V91 H55 V95 a10,10 0 0 1 10,-10 z" fill="#7c3aed"/>
+<text x="71" y="115" font-size="14" font-weight="700" fill="#0f172a">Grafana  (:3000 / :3001)</text>
+<text x="71" y="137" font-size="12" fill="#64748b">SLA, p95/p99 latency, RPS</text>
+<rect x="55" y="230" width="270" height="90" rx="10" fill="#fff" stroke="#7c3aed" stroke-width="1.5" filter="url(#sh)"/>
+<path d="M65,230 H315 a10,10 0 0 1 10,10 V236 H55 V240 a10,10 0 0 1 10,-10 z" fill="#7c3aed"/>
+<text x="71" y="260" font-size="14" font-weight="700" fill="#0f172a">Prometheus TSDB  (:9095)</text>
+<text x="71" y="282" font-size="12" fill="#64748b">Pulls /actuator/prometheus</text>
+<rect x="55" y="380" width="270" height="60" rx="10" fill="#fff" stroke="#7c3aed" stroke-width="1.5" filter="url(#sh)"/>
+<path d="M65,380 H315 a10,10 0 0 1 10,10 V386 H55 V390 a10,10 0 0 1 10,-10 z" fill="#7c3aed"/>
+<text x="71" y="410" font-size="14" font-weight="700" fill="#0f172a">Alertmanager  (:9093)</text>
+<rect x="1665" y="580" width="400" height="180" rx="10" fill="#fff" stroke="#dc2626" stroke-width="1.5" filter="url(#sh)"/>
+<path d="M1675,580 H2055 a10,10 0 0 1 10,10 V586 H1665 V590 a10,10 0 0 1 10,-10 z" fill="#dc2626"/>
+<text x="1681" y="610" font-size="15" font-weight="700" fill="#0f172a">Redis 7.x  Cache &amp; Locks</text>
+<circle cx="1685" cy="630" r="2.6" fill="#dc2626"/><text x="1695" y="634" font-size="12.5" fill="#334155">TTL caching</text>
+<circle cx="1685" cy="650" r="2.6" fill="#dc2626"/><text x="1695" y="654" font-size="12.5" fill="#334155">Distributed idempotency locks</text>
+<circle cx="1685" cy="670" r="2.6" fill="#dc2626"/><text x="1695" y="674" font-size="12.5" fill="#334155">Gateway rate limiter</text>
+<rect x="1665" y="830" width="400" height="235" rx="10" fill="#fff" stroke="#d97706" stroke-width="1.5" filter="url(#sh)"/>
+<path d="M1675,830 H2055 a10,10 0 0 1 10,10 V836 H1665 V840 a10,10 0 0 1 10,-10 z" fill="#d97706"/>
+<text x="1681" y="860" font-size="15" font-weight="700" fill="#0f172a">Apache Kafka  Message Broker</text>
+<rect x="1690" y="895" width="350" height="36" rx="8" fill="#fffbeb" stroke="#fcd34d"/><text x="1706" y="911" font-size="10.5" font-weight="600" letter-spacing="0.6" fill="#92400e">TOPIC</text><text x="1706" y="925" font-size="13" font-weight="600" fill="#78350f">booking-events</text>
+<rect x="1690" y="945" width="350" height="36" rx="8" fill="#fffbeb" stroke="#fcd34d"/><text x="1706" y="961" font-size="10.5" font-weight="600" letter-spacing="0.6" fill="#92400e">TOPIC</text><text x="1706" y="975" font-size="13" font-weight="600" fill="#78350f">payment-events</text>
+<text x="1690" y="1003" font-size="10.5" font-weight="600" letter-spacing="0.6" fill="#92400e">CONSUMER GROUPS</text>
+<text x="1690" y="1021" font-size="12.5" fill="#78350f">booking-group → Notification Service</text>
+<text x="1690" y="1040" font-size="12.5" fill="#78350f">analytics-group → Service Management</text>
+<polyline points="760,170 760,300" fill="none" stroke="#fff" stroke-width="6.7" stroke-linejoin="round"/>
+<polyline points="760,170 760,300" fill="none" stroke="#2563eb" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#ar-blue)"/>
+<rect x="719.5" y="204.0" width="81.0" height="22" rx="10" fill="#fff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="760" y="218.0" text-anchor="middle" font-size="11" font-weight="600" fill="#2563eb">HTTPS REST</text>
+<polyline points="1340,170 1340,300" fill="none" stroke="#fff" stroke-width="6.7" stroke-linejoin="round"/>
+<polyline points="1340,170 1340,300" fill="none" stroke="#2563eb" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#ar-blue)"/>
+<rect x="1299.5" y="204.0" width="81.0" height="22" rx="10" fill="#fff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="1340" y="218.0" text-anchor="middle" font-size="11" font-weight="600" fill="#2563eb">HTTPS REST</text>
+<polyline points="645,452 645,582" fill="none" stroke="#fff" stroke-width="6.7" stroke-linejoin="round"/>
+<polyline points="645,452 645,582" fill="none" stroke="#2563eb" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#ar-blue)"/>
+<rect x="582.45" y="500.0" width="125.1" height="22" rx="10" fill="#fff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="645" y="514.0" text-anchor="middle" font-size="11" font-weight="600" fill="#2563eb">JWT Authenticated</text>
+<polyline points="915,452 915,582" fill="none" stroke="#fff" stroke-width="6.7" stroke-linejoin="round"/>
+<polyline points="915,452 915,582" fill="none" stroke="#2563eb" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#ar-blue)"/>
+<rect x="849.3" y="500.0" width="131.39999999999998" height="22" rx="10" fill="#fff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="915" y="514.0" text-anchor="middle" font-size="11" font-weight="600" fill="#2563eb">Read/Write Catalog</text>
+<polyline points="1185,452 1185,582" fill="none" stroke="#fff" stroke-width="6.7" stroke-linejoin="round"/>
+<polyline points="1185,452 1185,582" fill="none" stroke="#2563eb" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#ar-blue)"/>
+<rect x="1116.15" y="500.0" width="137.7" height="22" rx="10" fill="#fff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="1185" y="514.0" text-anchor="middle" font-size="11" font-weight="600" fill="#2563eb">Transactional Calls</text>
+<polyline points="1455,452 1455,582" fill="none" stroke="#fff" stroke-width="6.7" stroke-linejoin="round"/>
+<polyline points="1455,452 1455,582" fill="none" stroke="#2563eb" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#ar-blue)"/>
+<rect x="1389.3" y="500.0" width="131.39999999999998" height="22" rx="10" fill="#fff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="1455" y="514.0" text-anchor="middle" font-size="11" font-weight="600" fill="#2563eb">Read Notifications</text>
+<polyline points="640,757 640,985" fill="none" stroke="#fff" stroke-width="6.7" stroke-linejoin="round"/>
+<polyline points="640,757 640,985" fill="none" stroke="#475569" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#ar-slate)"/>
+<polyline points="825,757 825,985" fill="none" stroke="#fff" stroke-width="6.7" stroke-linejoin="round"/>
+<polyline points="825,757 825,985" fill="none" stroke="#475569" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#ar-slate)"/>
+<polyline points="990,757 990,985" fill="none" stroke="#fff" stroke-width="6.7" stroke-linejoin="round"/>
+<polyline points="990,757 990,985" fill="none" stroke="#475569" stroke-width="2.2" stroke-dasharray="6 5" stroke-linejoin="round" marker-end="url(#ar-slate)"/>
+<rect x="892.8" y="914.0" width="194.4" height="22" rx="10" fill="#fff" stroke="#475569" stroke-width="1.2"/>
+<text x="990" y="928.0" text-anchor="middle" font-size="11" font-weight="600" fill="#475569">Search Fallback / Dual Index</text>
+<polyline points="1230,757 1230,985" fill="none" stroke="#fff" stroke-width="6.7" stroke-linejoin="round"/>
+<polyline points="1230,757 1230,985" fill="none" stroke="#475569" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#ar-slate)"/>
+<polyline points="1500,757 1500,985" fill="none" stroke="#fff" stroke-width="6.7" stroke-linejoin="round"/>
+<polyline points="1500,757 1500,985" fill="none" stroke="#475569" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#ar-slate)"/>
+<polyline points="510,620 325,620" fill="none" stroke="#fff" stroke-width="6.7" stroke-linejoin="round"/>
+<polyline points="510,620 325,620" fill="none" stroke="#0d9488" stroke-width="2.2" stroke-dasharray="2 5" stroke-linejoin="round" marker-end="url(#ar-teal)"/>
+<rect x="358.6" y="594.0" width="118.8" height="52" rx="10" fill="#fff" stroke="#0d9488" stroke-width="1.2"/>
+<text x="418" y="608.0" text-anchor="middle" font-size="11" font-weight="600" fill="#0d9488">Register &amp;</text>
+<text x="418" y="623.0" text-anchor="middle" font-size="11" font-weight="600" fill="#0d9488">heartbeat</text>
+<text x="418" y="638.0" text-anchor="middle" font-size="11" font-weight="600" fill="#0d9488">(all 4 services)</text>
+<polyline points="510,707 325,707" fill="none" stroke="#fff" stroke-width="6.7" stroke-linejoin="round"/>
+<polyline points="510,707 325,707" fill="none" stroke="#0d9488" stroke-width="2.2" stroke-dasharray="2 5" stroke-linejoin="round" marker-end="url(#ar-teal)"/>
+<rect x="361.75" y="681.0" width="112.5" height="52" rx="10" fill="#fff" stroke="#0d9488" stroke-width="1.2"/>
+<text x="418" y="695.0" text-anchor="middle" font-size="11" font-weight="600" fill="#0d9488">Fetch config</text>
+<text x="418" y="710.0" text-anchor="middle" font-size="11" font-weight="600" fill="#0d9488">(Auth, Catalog,</text>
+<text x="418" y="725.0" text-anchor="middle" font-size="11" font-weight="600" fill="#0d9488">Booking)</text>
+<polyline points="190,165 190,230" fill="none" stroke="#fff" stroke-width="6.7" stroke-linejoin="round"/>
+<polyline points="190,165 190,230" fill="none" stroke="#7c3aed" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#ar-purple)"/>
+<rect x="136.9" y="187.0" width="106.2" height="22" rx="10" fill="#fff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="190" y="201.0" text-anchor="middle" font-size="11" font-weight="600" fill="#7c3aed">PromQL Queries</text>
+<polyline points="190,320 190,380" fill="none" stroke="#fff" stroke-width="6.7" stroke-linejoin="round"/>
+<polyline points="190,320 190,380" fill="none" stroke="#7c3aed" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#ar-purple)"/>
+<rect x="146.35" y="339.0" width="87.3" height="22" rx="10" fill="#fff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="190" y="353.0" text-anchor="middle" font-size="11" font-weight="600" fill="#7c3aed">Fire Alerts</text>
+<polyline points="325,275 490,275" fill="none" stroke="#fff" stroke-width="6.7" stroke-linejoin="round"/>
+<polyline points="325,275 490,275" fill="none" stroke="#7c3aed" stroke-width="2.2" stroke-dasharray="6 5" stroke-linejoin="round" marker-end="url(#ar-purple)"/>
+<rect x="351.75" y="227.5" width="112.5" height="37" rx="10" fill="#fff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="408" y="241.5" text-anchor="middle" font-size="11" font-weight="600" fill="#7c3aed">Scrape Actuator</text>
+<text x="408" y="256.5" text-anchor="middle" font-size="11" font-weight="600" fill="#7c3aed">Metrics</text>
+<polyline points="1570,380 2040,380 2040,580" fill="none" stroke="#fff" stroke-width="6.7" stroke-linejoin="round"/>
+<polyline points="1570,380 2040,380 2040,580" fill="none" stroke="#dc2626" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#ar-red)" marker-start="url(#as-red)"/>
+<rect x="1705.95" y="369.0" width="188.1" height="22" rx="10" fill="#fff" stroke="#dc2626" stroke-width="1.2"/>
+<text x="1800" y="383.0" text-anchor="middle" font-size="11" font-weight="600" fill="#dc2626">Sliding Window Token Bucket</text>
+<polyline points="1150,757 1150,815 1625,815 1625,700 1665,700" fill="none" stroke="#fff" stroke-width="6.7" stroke-linejoin="round"/>
+<polyline points="1150,757 1150,815 1625,815 1625,700 1665,700" fill="none" stroke="#dc2626" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#ar-red)" marker-start="url(#as-red)"/>
+<circle cx="1625" cy="735" r="11" fill="#dc2626" stroke="#fff" stroke-width="2"/><text x="1625" y="739.3" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">2</text>
+<polyline points="870,757 870,830 1645,830 1645,735 1665,735" fill="none" stroke="#fff" stroke-width="6.7" stroke-linejoin="round"/>
+<polyline points="870,757 870,830 1645,830 1645,735 1665,735" fill="none" stroke="#dc2626" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#ar-red)" marker-start="url(#as-red)"/>
+<circle cx="1645" cy="808" r="11" fill="#dc2626" stroke="#fff" stroke-width="2"/><text x="1645" y="812.3" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">1</text>
+<polyline points="1100,757 1100,875 1665,875" fill="none" stroke="#fff" stroke-width="6.7" stroke-linejoin="round"/>
+<polyline points="1100,757 1100,875 1665,875" fill="none" stroke="#d97706" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#ar-orange)"/>
+<circle cx="1320" cy="875" r="11" fill="#d97706" stroke="#fff" stroke-width="2"/><text x="1320" y="879.3" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">3</text>
+<polyline points="1665,855 1380,855 1380,757" fill="none" stroke="#fff" stroke-width="6.7" stroke-linejoin="round"/>
+<polyline points="1665,855 1380,855 1380,757" fill="none" stroke="#d97706" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#ar-orange)"/>
+<circle cx="1590" cy="855" r="11" fill="#d97706" stroke="#fff" stroke-width="2"/><text x="1590" y="859.3" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">4</text>
+<polyline points="1665,895 925,895 925,757" fill="none" stroke="#fff" stroke-width="6.7" stroke-linejoin="round"/>
+<polyline points="1665,895 925,895 925,757" fill="none" stroke="#d97706" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#ar-orange)"/>
+<circle cx="1590" cy="895" r="11" fill="#d97706" stroke="#fff" stroke-width="2"/><text x="1590" y="899.3" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">5</text>
+</g>
+<rect x="30" y="1205" width="2060" height="150" rx="14" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="50" y="1231" font-size="12.5" font-weight="700" letter-spacing="0.8" fill="#475569">LEGEND</text>
+<line x1="50" y1="1257" x2="94" y2="1257" stroke="#2563eb" stroke-width="2.4" marker-end="url(#ar-blue)"/><text x="106" y="1261" font-size="12.5" fill="#334155">Synchronous request (HTTPS / REST)</text>
+<line x1="342" y1="1257" x2="386" y2="1257" stroke="#475569" stroke-width="2.4" marker-end="url(#ar-slate)"/><text x="398" y="1261" font-size="12.5" fill="#334155">Read / write to datastore</text>
+<line x1="634" y1="1257" x2="678" y2="1257" stroke="#475569" stroke-width="2.4" stroke-dasharray="6 5" marker-end="url(#ar-slate)"/><text x="690" y="1261" font-size="12.5" fill="#334155">Search index (dual index)</text>
+<line x1="926" y1="1257" x2="970" y2="1257" stroke="#0d9488" stroke-width="2.4" stroke-dasharray="2 5" marker-end="url(#ar-teal)"/><text x="982" y="1261" font-size="12.5" fill="#334155">Service discovery &amp; config</text>
+<line x1="1218" y1="1257" x2="1262" y2="1257" stroke="#dc2626" stroke-width="2.4" marker-end="url(#ar-red)"/><text x="1274" y="1261" font-size="12.5" fill="#334155">Cache / lock (two-way)</text>
+<line x1="1510" y1="1257" x2="1554" y2="1257" stroke="#d97706" stroke-width="2.4" marker-end="url(#ar-orange)"/><text x="1566" y="1261" font-size="12.5" fill="#334155">Async events (Kafka)</text>
+<line x1="1802" y1="1257" x2="1846" y2="1257" stroke="#7c3aed" stroke-width="2.4" stroke-dasharray="6 5" marker-end="url(#ar-purple)"/><text x="1858" y="1261" font-size="12.5" fill="#334155">Metrics &amp; monitoring</text>
+<text x="50" y="1293" font-size="12.5" font-weight="700" letter-spacing="0.8" fill="#475569">NUMBERED FLOWS</text>
+<circle cx="61" cy="1325" r="11" fill="#dc2626" stroke="#fff" stroke-width="2"/><text x="61" y="1329.3" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">1</text>
+<text x="80" y="1329.5" font-size="12.5" fill="#334155">Service Mgmt ↔ Redis: Cache-Aside (TTL 1h)</text>
+<circle cx="466" cy="1325" r="11" fill="#dc2626" stroke="#fff" stroke-width="2"/><text x="466" y="1329.3" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">2</text>
+<text x="485" y="1329.5" font-size="12.5" fill="#334155">Booking ↔ Redis: Distributed lock / idempotency</text>
+<circle cx="871" cy="1325" r="11" fill="#d97706" stroke="#fff" stroke-width="2"/><text x="871" y="1329.3" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">3</text>
+<text x="890" y="1329.5" font-size="12.5" fill="#334155">Booking → Kafka: Transactional Outbox publisher</text>
+<circle cx="1276" cy="1325" r="11" fill="#d97706" stroke="#fff" stroke-width="2"/><text x="1276" y="1329.3" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">4</text>
+<text x="1295" y="1329.5" font-size="12.5" fill="#334155">Kafka → Notification: consumer 'booking-group'</text>
+<circle cx="1681" cy="1325" r="11" fill="#d97706" stroke="#fff" stroke-width="2"/><text x="1681" y="1329.3" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">5</text>
+<text x="1700" y="1329.5" font-size="12.5" fill="#334155">Kafka → Service Mgmt: consumer 'analytics-group'</text>
+<metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYTo2YzVhMjkzYi03NzE0LTQ3YjMtYmNmOS1kNDNkNjRlZmQzMmMAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaE50nGK2vwqTnvP7glFRcR4AAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDowNTE2MzhiZi1iZTgzLTQ3ZDYtOWRjOS1iYTExOTlmYTE3ZGVscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNoPAsKdmpdwWIKEireKHZNigAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFggEJQaGL4Dc8RifjIxG0qgDy33Rz+DU9Ug7K6nhylJImKkZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaM9g+gw7ce/G3ZAPj8+y0JgAAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYIAMbQyG+s7FG/gp7mdodiz0vZ7i/w2V4uLwzKJxINSO7ZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GXXjZmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOjZjNWEyOTNiLTc3MTQtNDdiMy1iY2Y5LWQ0M2Q2NGVmZDMyYy9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOjU1YjJlNWZlLWJmNzUtNGMwYi1hMjVjLTQxYzVhODU0NzNkMHJjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCAQlBoYvgNzxGJ+MjEbSqAPLfdHP4NT1SDsrqeHKUkiYqJjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFggc609ucths+ESaNx4sU+zU2xGX/z3EChUCIWJTPDvTJuiY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFgg0WPmy8e445JD29izw6zxRQzsqYa92SiGG1Z7QfG5/t90Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQNyYz8aFNRi09l0kqK73jO02KHz0errDYF8K1qrJSysl1Hm6UGr8TRi/lw0GaT1lTcvm9BJISMnWo2sF1GjplL4=</c2pa:manifest></metadata></svg>

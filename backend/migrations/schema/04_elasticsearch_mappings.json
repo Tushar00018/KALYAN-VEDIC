@@ -1,0 +1,88 @@
+{
+  "services": {
+    "settings": {
+      "number_of_shards": 2,
+      "number_of_replicas": 0,
+      "analysis": {
+        "filter": {
+          "autocomplete_filter": {
+            "type": "edge_ngram",
+            "min_gram": 2,
+            "max_gram": 20
+          }
+        },
+        "analyzer": {
+          "autocomplete_analyzer": {
+            "type": "custom",
+            "tokenizer": "standard",
+            "filter": ["lowercase", "autocomplete_filter"]
+          },
+          "autocomplete_search_analyzer": {
+            "type": "custom",
+            "tokenizer": "standard",
+            "filter": ["lowercase"]
+          }
+        }
+      }
+    },
+    "mappings": {
+      "properties": {
+        "ownerId": { "type": "keyword" },
+        "serviceName": {
+          "type": "text",
+          "analyzer": "autocomplete_analyzer",
+          "search_analyzer": "autocomplete_search_analyzer"
+        },
+        "serviceType": {
+          "type": "text",
+          "fields": {
+            "keyword": { "type": "keyword" },
+            "autocomplete": {
+              "type": "text",
+              "analyzer": "autocomplete_analyzer",
+              "search_analyzer": "autocomplete_search_analyzer"
+            }
+          }
+        },
+        "status": {
+          "type": "keyword",
+          "fields": {
+            "keyword": { "type": "keyword" }
+          }
+        },
+        "minCapacity": { "type": "integer" },
+        "maxCapacity": { "type": "integer" },
+        "description": { "type": "text" },
+        "price": { "type": "float" },
+        "priceUnit": { "type": "keyword" },
+        "address": { "type": "text" },
+        "city": { "type": "keyword" },
+        "latitude": { "type": "float" },
+        "longitude": { "type": "float" },
+        "facilities": { "type": "keyword" },
+        "averageRating": { "type": "double" },
+        "reviewCount": { "type": "integer" },
+        "review": { "type": "object", "enabled": false },
+        "resource": { "type": "object", "enabled": false },
+        "data": { "type": "object", "enabled": false },
+        "createdAt": { "type": "date", "format": "date_time" },
+        "updatedAt": { "type": "date", "format": "date_time" }
+      }
+    }
+  },
+  "audit": {
+    "settings": {
+      "number_of_shards": 2,
+      "number_of_replicas": 0
+    },
+    "mappings": {
+      "properties": {
+        "userId": { "type": "keyword" },
+        "mappedData": { "type": "flattened" },
+        "type": { "type": "keyword" },
+        "createdAt": { "type": "date", "format": "date_time" },
+        "updatedAt": { "type": "date", "format": "date_time" }
+      }
+    }
+  }
+}
