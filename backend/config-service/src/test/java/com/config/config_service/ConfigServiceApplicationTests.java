@@ -7,7 +7,8 @@ import org.springframework.boot.test.context.SpringBootTest;
         "GIT_URI=https://github.com/Tushar00018/config-server.git",
         "GIT_USERNAME=test",
         "GIT_TOKEN=test",
-        "CONFIG_CLONE_ON_START=false"
+        "CONFIG_CLONE_ON_START=false",
+        "management.otlp.tracing.export.enabled=false"
 })
 class ConfigServiceApplicationTests {
 

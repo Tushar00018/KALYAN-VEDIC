@@ -10,6 +10,7 @@ import com.auth.auth_service.dto.UserStatusUpdateRequest;
 import com.auth.auth_service.filter.RequestIdentityResolver;
 import com.auth.auth_service.service.AuthService;
 import com.common.common_module.model.UserDto;
+import com.common.common_module.resilience.CircuitBreakerExecutor;
 import com.common.common_module.response.ApiResponse;
 import com.common.common_module.response.PagedResponse;
 import io.swagger.v3.oas.annotations.Operation;
@@ -17,6 +18,7 @@ import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
@@ -28,6 +30,7 @@ public class AuthController {
 
     private final AuthService authService;
     private final RequestIdentityResolver identityResolver;
+    private final CircuitBreakerExecutor circuitBreakerExecutor;
 
     @Operation(summary = "List users (Admin only)")
     @GetMapping("/user")
@@ -42,7 +45,14 @@ public class AuthController {
     @Operation(summary = "Authenticate user and set HttpOnly session cookies")
     @PostMapping("/login")
     public ResponseEntity<ApiResponse<UserDto>> login(@Valid @RequestBody LoginUser loginUser) {
-        return authService.login(loginUser);
+        return circuitBreakerExecutor.execute(
+                "authLogin",
+                () -> authService.login(loginUser),
+                ex -> ResponseEntity.status(HttpStatus.SERVICE_UNAVAILABLE).body(ApiResponse.<UserDto>builder()
+                        .success(false)
+                        .message("Authentication service is temporarily unavailable. Please try again shortly.")
+                        .build())
+        );
     }
 
     @Operation(summary = "Register a new USER or PROVIDER account")

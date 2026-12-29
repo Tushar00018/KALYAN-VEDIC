@@ -1,5 +1,6 @@
 package com.notification.notification_service.controller;
 
+import com.common.common_module.resilience.CircuitBreakerExecutor;
 import com.common.common_module.response.ApiResponse;
 import com.common.common_module.response.PagedResponse;
 import com.notification.notification_service.filter.RequestIdentityResolver;
@@ -9,9 +10,11 @@ import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.servlet.http.HttpServletRequest;
 import lombok.RequiredArgsConstructor;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.List;
 import java.util.Map;
 
 @RestController
@@ -22,6 +25,7 @@ public class NotificationController {
 
     private final NotificationService notificationService;
     private final RequestIdentityResolver identityResolver;
+    private final CircuitBreakerExecutor circuitBreakerExecutor;
 
     @Operation(summary = "Get paginated notifications for current authenticated user")
     @GetMapping
@@ -31,11 +35,26 @@ public class NotificationController {
             @RequestParam(defaultValue = "15") int size
     ) {
         var identity = identityResolver.requireAuthenticated(request);
-        return ResponseEntity.ok(ApiResponse.<PagedResponse<Notification>>builder()
-                .success(true)
-                .message("Notifications fetched successfully")
-                .data(notificationService.getUserNotifications(identity.userId(), page, size))
-                .build());
+        return circuitBreakerExecutor.execute(
+                "notificationFeed",
+                () -> ResponseEntity.ok(ApiResponse.<PagedResponse<Notification>>builder()
+                        .success(true)
+                        .message("Notifications fetched successfully")
+                        .data(notificationService.getUserNotifications(identity.userId(), page, size))
+                        .build()),
+                ex -> ResponseEntity.status(HttpStatus.SERVICE_UNAVAILABLE).body(ApiResponse.<PagedResponse<Notification>>builder()
+                        .success(false)
+                        .message("Notification service is temporarily unavailable. Please try again shortly.")
+                        .data(PagedResponse.<Notification>builder()
+                                .content(List.of())
+                                .page(page)
+                                .size(size)
+                                .totalElements(0)
+                                .totalPages(0)
+                                .last(true)
+                                .build())
+                        .build())
+        );
     }
 
     @Operation(summary = "Get unread notification count for current authenticated user")

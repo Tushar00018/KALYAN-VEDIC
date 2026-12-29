@@ -35,6 +35,12 @@ public class OutboxEvent {
     @Column(nullable = false)
     private String payload;
 
+    @Column(name = "trace_parent", length = 128)
+    private String traceParent;
+
+    @Column(name = "correlation_id", length = 64)
+    private String correlationId;
+
     @Enumerated(EnumType.STRING)
     @Column(nullable = false, length = 20)
     private OutboxStatus status;

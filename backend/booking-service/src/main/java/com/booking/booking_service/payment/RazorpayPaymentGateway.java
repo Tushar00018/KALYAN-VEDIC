@@ -5,6 +5,8 @@ import com.common.common_module.exception.BusinessException;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.beans.factory.ObjectProvider;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.MediaType;
 import org.springframework.http.client.SimpleClientHttpRequestFactory;
@@ -18,7 +20,8 @@ import java.util.Base64;
 import java.util.Map;
 
 /**
- * Razorpay Test-Mode / Standard REST Adapter using Java's RestClient with bounded timeouts
+ * Razorpay Test-Mode / Standard REST Adapter using Spring's auto-configured RestClient.Builder
+ * (preserving Micrometer Observation / OpenTelemetry client spans) with bounded timeouts
  * and standard HMAC-SHA256 signature verification.
  */
 @Slf4j
@@ -32,11 +35,23 @@ public class RazorpayPaymentGateway implements PaymentGatewayStrategy {
     private final ObjectMapper objectMapper;
 
     public RazorpayPaymentGateway(
+            String keyId,
+            String keySecret,
+            String webhookSecret,
+            String baseUrl,
+            ObjectMapper objectMapper
+    ) {
+        this(keyId, keySecret, webhookSecret, baseUrl, objectMapper, null);
+    }
+
+    @Autowired
+    public RazorpayPaymentGateway(
             @Value("${app.payment.razorpay.key-id:}") String keyId,
             @Value("${app.payment.razorpay.key-secret:}") String keySecret,
             @Value("${app.payment.razorpay.webhook-secret:}") String webhookSecret,
             @Value("${app.payment.razorpay.base-url:https://api.razorpay.com/v1}") String baseUrl,
-            ObjectMapper objectMapper
+            ObjectMapper objectMapper,
+            ObjectProvider<RestClient.Builder> restClientBuilderProvider
     ) {
         this.keyId = keyId;
         this.keySecret = keySecret;
@@ -46,7 +61,10 @@ public class RazorpayPaymentGateway implements PaymentGatewayStrategy {
         SimpleClientHttpRequestFactory requestFactory = new SimpleClientHttpRequestFactory();
         requestFactory.setConnectTimeout(5000);
         requestFactory.setReadTimeout(8000);
-        this.restClient = RestClient.builder()
+        RestClient.Builder builder = (restClientBuilderProvider != null)
+                ? restClientBuilderProvider.getIfAvailable(RestClient::builder)
+                : RestClient.builder();
+        this.restClient = builder
                 .baseUrl(baseUrl)
                 .requestFactory(requestFactory)
                 .build();

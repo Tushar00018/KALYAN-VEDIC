@@ -14,10 +14,19 @@ public final class Constants {
     public static final String REFRESH_TOKEN = "refresh_token";
 
     public static final String HEADER_CORRELATION_ID = "X-Correlation-Id";
+    public static final String HEADER_TRACE_ID = "X-Trace-Id";
+    public static final String HEADER_SPAN_ID = "X-Span-Id";
+    public static final String HEADER_TRACEPARENT = "traceparent";
+    public static final String HEADER_TRACESTATE = "tracestate";
     public static final String HEADER_USER_ID = "X-User-Id";
     public static final String HEADER_USER_EMAIL = "X-User-Email";
     public static final String HEADER_USER_ROLE = "X-User-Role";
     public static final String HEADER_IDEMPOTENCY_KEY = "Idempotency-Key";
+
+    public static final String MDC_CORRELATION_ID = "correlationId";
+    public static final String MDC_USER_ID = "userId";
+    public static final String MDC_TRACE_ID = "traceId";
+    public static final String MDC_SPAN_ID = "spanId";
 
     public static final String BOOKING_EVENTS_TOPIC = "booking-events";
 

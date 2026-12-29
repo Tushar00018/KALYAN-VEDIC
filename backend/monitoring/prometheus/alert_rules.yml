@@ -3,7 +3,7 @@ groups:
     rules:
       # 1. Microservice Down Alert
       - alert: ServiceInstanceDown
-        expr: up{job=~"spring-boot-microservices|eureka-dynamic-discovery"} == 0
+        expr: up{job=~"spring-boot-microservices|service-management|eureka-dynamic-discovery"} == 0
         for: 1m
         labels:
           severity: critical
@@ -77,3 +77,25 @@ groups:
         annotations:
           summary: "HikariCP thread pool saturated on {{ $labels.application }}"
           description: "Client requests are blocked waiting for database connections on {{ $labels.instance }}."
+
+  - name: distributed-tracing-alerts
+    rules:
+      # 8. Grafana Tempo Down Alert
+      - alert: TempoDown
+        expr: up{job="tempo"} == 0
+        for: 1m
+        labels:
+          severity: critical
+        annotations:
+          summary: "Grafana Tempo distributed tracing backend is DOWN"
+          description: "Tempo instance {{ $labels.instance }} has been unreachable for more than 1 minute."
+
+      # 9. Tempo Discarded Spans Alert
+      - alert: TempoDiscardedSpans
+        expr: rate(tempo_discarded_spans_total[5m]) > 0
+        for: 2m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Tempo is discarding incoming spans"
+          description: "Tempo is dropping {{ $value | printf \"%.2f\" }} spans/sec (reason: {{ $labels.reason }})."

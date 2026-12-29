@@ -8,3 +8,33 @@ app:
     general-refill-per-second: ${RATE_LIMIT_GENERAL_REFILL:2.0}
     auth-capacity: ${RATE_LIMIT_AUTH_CAPACITY:25}
     auth-refill-per-second: ${RATE_LIMIT_AUTH_REFILL:0.5}
+
+spring:
+  reactor:
+    context-propagation: auto
+
+management:
+  tracing:
+    enabled: ${TRACING_ENABLED:true}
+    sampling:
+      probability: ${TRACING_SAMPLING_PROBABILITY:1.0}
+    propagation:
+      type: w3c
+    opentelemetry:
+      export:
+        schedule-delay: 2s
+  otlp:
+    tracing:
+      export:
+        enabled: ${OTEL_TRACING_EXPORT_ENABLED:true}
+      endpoint: ${OTEL_EXPORTER_OTLP_ENDPOINT:http://localhost:4318/v1/traces}
+      connect-timeout: 3s
+      timeout: 5s
+  metrics:
+    distribution:
+      percentiles-histogram:
+        http.server.requests: true
+
+logging:
+  pattern:
+    level: "%5p [${spring.application.name:},%X{traceId:-},%X{spanId:-},%X{correlationId:-}]"

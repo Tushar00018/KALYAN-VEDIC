@@ -1,5 +1,6 @@
 package com.service.serviceMgmt.consumers;
 
+import com.common.common_module.utility.TracingSupport;
 import com.service.serviceMgmt.indices.ServiceIndex;
 import com.service.serviceMgmt.kafkaTopicConfig.KafkaTopicConfig;
 import com.service.serviceMgmt.mappers.ServiceMapper;
@@ -7,9 +8,11 @@ import com.service.serviceMgmt.model.ServiceDocument;
 import com.service.serviceMgmt.model.ServiceResource;
 import com.service.serviceMgmt.repository.ResourceRepo;
 import com.service.serviceMgmt.repository.ServiceElasticRepo;
+import io.micrometer.tracing.Tracer;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.kafka.clients.consumer.ConsumerRecord;
+import org.springframework.beans.factory.ObjectProvider;
 import org.springframework.kafka.annotation.KafkaListener;
 import org.springframework.kafka.annotation.RetryableTopic;
 import org.springframework.kafka.support.Acknowledgment;
@@ -29,6 +32,7 @@ public class ServiceConsumer {
 
     private final ResourceRepo resourceRepo;
     private final ServiceElasticRepo serviceElasticRepo;
+    private final ObjectProvider<Tracer> tracerProvider;
 
     @RetryableTopic(
             attempts = "3",
@@ -48,11 +52,13 @@ public class ServiceConsumer {
             Acknowledgment ack
     ) {
         ServiceDocument serviceDocument = record.value();
+        Tracer tracer = tracerProvider.getIfAvailable();
 
         try {
             if (serviceDocument == null || serviceDocument.getId() == null) {
                 throw new IllegalStateException("Invalid ServiceDocument: missing service ID");
             }
+            TracingSupport.tagCurrentSpan(tracer, "service.id", serviceDocument.getId());
 
             // Idempotency & out-of-order protection: skip if Elastic already holds a newer snapshot
             Optional<ServiceIndex> existingOpt = serviceElasticRepo.findById(serviceDocument.getId());
@@ -87,9 +93,11 @@ public class ServiceConsumer {
             );
             ack.acknowledge();
         } catch (IllegalStateException e) {
+            TracingSupport.recordError(tracer, e);
             log.error("Non-retryable error. Skipping message: {}", e.getMessage());
             ack.acknowledge();
         } catch (Exception e) {
+            TracingSupport.recordError(tracer, e);
             log.error(
                     "Transient failure processing message [topic={}, partition={}, offset={}]",
                     record.topic(),

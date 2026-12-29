@@ -17,5 +17,6 @@ public class ApiResponse<T> {
     private T data;
     private ErrorResponse error;
     private String correlationId;
+    private String traceId;
     private String timestamp;
 }

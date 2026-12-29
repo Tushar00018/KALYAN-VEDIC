@@ -15,10 +15,16 @@ import com.common.common_module.exception.ConflictException;
 import com.common.common_module.exception.ForbiddenException;
 import com.common.common_module.exception.ResourceNotFoundException;
 import com.common.common_module.response.PagedResponse;
+import com.common.common_module.utility.Constants;
+import com.common.common_module.utility.TracingSupport;
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
+import io.micrometer.tracing.Tracer;
+import io.micrometer.tracing.propagation.Propagator;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import org.slf4j.MDC;
+import org.springframework.beans.factory.ObjectProvider;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
@@ -51,6 +57,8 @@ public class BookingService {
     private final BookingPricingCalculator pricingCalculator;
     private final PaymentGatewayRouter gatewayRouter;
     private final ObjectMapper objectMapper;
+    private final ObjectProvider<Tracer> tracerProvider;
+    private final ObjectProvider<Propagator> propagatorProvider;
 
     @Value("${app.booking.hold-ttl-minutes:15}")
     private int holdTtlMinutes;
@@ -209,6 +217,7 @@ public class BookingService {
                 .build();
         paymentRepository.save(payment);
 
+        tagBookingSpan(savedBooking, gatewayOrder.provider().name());
         writeOutboxEvent(savedBooking, BookingEventType.BOOKING_CREATED, BigDecimal.ZERO, null);
 
         log.info("Created booking hold bookingId={}, ref={}, hallId={}, date={}, {}-{}",
@@ -264,6 +273,7 @@ public class BookingService {
             booking.setStatus(BookingStatus.PAYMENT_FAILED);
             bookingRepository.save(booking);
 
+            tagBookingSpan(booking, payment.getGatewayProvider().name());
             writeOutboxEvent(booking, BookingEventType.PAYMENT_FAILED, BigDecimal.ZERO, payment.getFailureReason());
             return toResponse(booking);
         }
@@ -283,6 +293,7 @@ public class BookingService {
             slotRepository.save(slot);
         });
 
+        tagBookingSpan(confirmed, payment.getGatewayProvider().name());
         writeOutboxEvent(confirmed, BookingEventType.BOOKING_CONFIRMED, BigDecimal.ZERO, null);
         log.info("Confirmed bookingId={}, ref={}, paymentId={}", confirmed.getId(), confirmed.getBookingReference(), payment.getId());
         return toResponse(confirmed);
@@ -335,6 +346,7 @@ public class BookingService {
             bookingRepository.save(booking);
         }
 
+        tagBookingSpan(booking, order.provider().name());
         return BookingResponse.from(booking, payment, order.checkoutKeyId(), List.of());
     }
 
@@ -400,6 +412,7 @@ public class BookingService {
             }
         }
 
+        tagBookingSpan(booking, null);
         writeOutboxEvent(booking, BookingEventType.BOOKING_CANCELLED, refundAmount, req.getReason());
         log.info("Cancelled bookingId={}, previousStatus={}, refundAmount={}", booking.getId(), previousStatus, refundAmount);
         return toResponse(booking);
@@ -531,6 +544,10 @@ public class BookingService {
                 .occurredAt(Instant.now())
                 .build();
 
+        String traceParent = TracingSupport.injectTraceParent(
+                propagatorProvider.getIfAvailable(), tracerProvider.getIfAvailable());
+        String correlationId = MDC.get(Constants.MDC_CORRELATION_ID);
+
         try {
             String json = objectMapper.writeValueAsString(event);
             OutboxEvent outbox = OutboxEvent.builder()
@@ -538,11 +555,24 @@ public class BookingService {
                     .aggregateId(booking.getId())
                     .eventType(type.name())
                     .payload(json)
+                    .traceParent(traceParent)
+                    .correlationId(correlationId)
                     .status(OutboxStatus.PENDING)
                     .build();
             outboxEventRepository.save(outbox);
         } catch (JsonProcessingException e) {
             throw new IllegalStateException("Failed to serialize BookingEvent", e);
+        }
+    }
+
+    private void tagBookingSpan(Booking booking, String paymentProvider) {
+        Tracer tracer = tracerProvider.getIfAvailable();
+        TracingSupport.tagCurrentSpan(tracer, "booking.id", booking.getId());
+        TracingSupport.tagCurrentSpan(tracer, "booking.reference", booking.getBookingReference());
+        TracingSupport.tagCurrentSpan(tracer, "hall.id", booking.getHallId());
+        TracingSupport.tagCurrentSpan(tracer, "booking.status", booking.getStatus() != null ? booking.getStatus().name() : null);
+        if (paymentProvider != null) {
+            TracingSupport.tagCurrentSpan(tracer, "payment.provider", paymentProvider);
         }
     }
 

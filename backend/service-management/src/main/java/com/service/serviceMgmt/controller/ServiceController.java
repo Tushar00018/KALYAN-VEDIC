@@ -14,6 +14,7 @@ import com.service.serviceMgmt.model.Audit;
 import com.service.serviceMgmt.model.Review;
 import com.service.serviceMgmt.model.ServiceResource;
 import com.service.serviceMgmt.service.ServiceApplicationService;
+import com.common.common_module.resilience.CircuitBreakerExecutor;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.servlet.http.HttpServletRequest;
@@ -37,6 +38,7 @@ public class ServiceController {
 
     private final ServiceApplicationService serviceApplicationService;
     private final RequestIdentityResolver identityResolver;
+    private final CircuitBreakerExecutor circuitBreakerExecutor;
 
     @Operation(summary = "List all active services")
     @GetMapping
@@ -77,6 +79,42 @@ public class ServiceController {
                 .message("Discovered services successfully")
                 .data(paged)
                 .build());
+    }
+
+    public ResponseEntity<ApiResponse<PagedResponse<ServiceDTO>>> discoverServicesFallback(
+            ServiceCategory category,
+            ServiceType serviceType,
+            String city,
+            String search,
+            Integer minCapacity,
+            Integer maxCapacity,
+            Float minPrice,
+            Float maxPrice,
+            String facility,
+            String ownerId,
+            Status status,
+            String sortBy,
+            String sortDir,
+            int page,
+            int size,
+            Throwable ex
+    ) {
+        log.warn("Circuit breaker fallback triggered for GET /service/discover (page={}, size={}, city={}): {}",
+                page, size, city, ex.getMessage());
+        PagedResponse<ServiceDTO> emptyPage = PagedResponse.<ServiceDTO>builder()
+                .content(List.of())
+                .page(page)
+                .size(size)
+                .totalElements(0)
+                .totalPages(0)
+                .last(true)
+                .build();
+        return ResponseEntity.status(HttpStatus.SERVICE_UNAVAILABLE)
+                .body(ApiResponse.<PagedResponse<ServiceDTO>>builder()
+                        .success(Boolean.FALSE)
+                        .message("Service discovery is temporarily unavailable. Please try again shortly.")
+                        .data(emptyPage)
+                        .build());
     }
 
     @Operation(summary = "Get service or convention hall details by ID")

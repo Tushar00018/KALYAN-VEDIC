@@ -3,12 +3,17 @@ package com.service.serviceMgmt.exceptions;
 import com.common.common_module.exception.BusinessException;
 import com.common.common_module.response.ApiResponse;
 import com.common.common_module.response.ErrorResponse;
+import com.common.common_module.utility.Constants;
+import com.common.common_module.utility.TracingSupport;
 import com.common.common_module.utility.UtilityMethods;
 import com.mongodb.MongoWriteException;
+import io.micrometer.tracing.Tracer;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.validation.ConstraintViolationException;
 import lombok.extern.slf4j.Slf4j;
 import org.slf4j.MDC;
+import org.springframework.beans.factory.ObjectProvider;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.core.NestedExceptionUtils;
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.http.HttpStatus;
@@ -27,6 +32,17 @@ import java.util.stream.Collectors;
 @RestControllerAdvice(basePackages = "com.service.serviceMgmt.controller")
 public class GlobalExceptionHandler {
 
+    private final Tracer tracer;
+
+    public GlobalExceptionHandler() {
+        this.tracer = null;
+    }
+
+    @Autowired
+    public GlobalExceptionHandler(ObjectProvider<Tracer> tracerProvider) {
+        this.tracer = tracerProvider != null ? tracerProvider.getIfAvailable() : null;
+    }
+
     @ExceptionHandler(BusinessException.class)
     public ResponseEntity<ApiResponse<Void>> handleBusinessException(
             BusinessException ex,
@@ -35,6 +51,9 @@ public class GlobalExceptionHandler {
         HttpStatus status = HttpStatus.resolve(ex.getHttpStatus());
         if (status == null) {
             status = HttpStatus.BAD_REQUEST;
+        }
+        if (status.is5xxServerError()) {
+            TracingSupport.recordError(tracer, ex);
         }
 
         ErrorResponse error = ErrorResponse.builder()
@@ -46,7 +65,8 @@ public class GlobalExceptionHandler {
 
         ApiResponse<Void> response = ApiResponse.<Void>builder()
                 .success(false)
-                .correlationId(MDC.get("correlationId"))
+                .correlationId(MDC.get(Constants.MDC_CORRELATION_ID))
+                .traceId(TracingSupport.currentTraceId(tracer))
                 .error(error)
                 .build();
 
@@ -59,6 +79,8 @@ public class GlobalExceptionHandler {
             Exception ex,
             HttpServletRequest request) {
 
+        TracingSupport.recordError(tracer, ex);
+
         ErrorResponse error = ErrorResponse.builder()
                 .code("INTERNAL_SERVER_ERROR")
                 .message("Something went wrong")
@@ -68,7 +90,8 @@ public class GlobalExceptionHandler {
 
         ApiResponse<Void> response = ApiResponse.<Void>builder()
                 .success(false)
-                .correlationId(MDC.get("correlationId"))
+                .correlationId(MDC.get(Constants.MDC_CORRELATION_ID))
+                .traceId(TracingSupport.currentTraceId(tracer))
                 .error(error)
                 .build();
 
@@ -93,7 +116,8 @@ public class GlobalExceptionHandler {
 
         ApiResponse<Void> response = ApiResponse.<Void>builder()
                 .success(false)
-                .correlationId(MDC.get("correlationId"))
+                .correlationId(MDC.get(Constants.MDC_CORRELATION_ID))
+                .traceId(TracingSupport.currentTraceId(tracer))
                 .error(error)
                 .build();
 
@@ -131,7 +155,8 @@ public class GlobalExceptionHandler {
 
         ApiResponse<Void> response = ApiResponse.<Void>builder()
                 .success(false)
-                .correlationId(MDC.get("correlationId"))
+                .correlationId(MDC.get(Constants.MDC_CORRELATION_ID))
+                .traceId(TracingSupport.currentTraceId(tracer))
                 .error(error)
                 .build();
 
@@ -162,7 +187,8 @@ public class GlobalExceptionHandler {
 
         ApiResponse<Void> response = ApiResponse.<Void>builder()
                 .success(Boolean.FALSE)
-                .correlationId(MDC.get("correlationId"))
+                .correlationId(MDC.get(Constants.MDC_CORRELATION_ID))
+                .traceId(TracingSupport.currentTraceId(tracer))
                 .error(errorResponse)
                 .build();
 
@@ -183,7 +209,8 @@ public class GlobalExceptionHandler {
 
         ApiResponse<Void> response = ApiResponse.<Void>builder()
                 .success(false)
-                .correlationId(MDC.get("correlationId"))
+                .correlationId(MDC.get(Constants.MDC_CORRELATION_ID))
+                .traceId(TracingSupport.currentTraceId(tracer))
                 .error(error)
                 .build();
 

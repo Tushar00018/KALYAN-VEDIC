@@ -3,10 +3,13 @@ package com.gateway.api_gateway.config;
 import com.common.common_module.response.ApiResponse;
 import com.common.common_module.response.ErrorResponse;
 import com.common.common_module.utility.Constants;
+import com.common.common_module.utility.TracingSupport;
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.gateway.api_gateway.filter.JwtAuthFilter;
+import io.micrometer.tracing.Tracer;
 import lombok.RequiredArgsConstructor;
+import org.springframework.beans.factory.ObjectProvider;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.core.io.buffer.DataBuffer;
@@ -32,6 +35,7 @@ public class GatewaySecurityConfig {
 
     private final JwtAuthFilter jwtAuthFilter;
     private final ObjectMapper objectMapper;
+    private final ObjectProvider<Tracer> tracerProvider;
 
     @Bean
     public SecurityWebFilterChain securityFilterChain(ServerHttpSecurity http) {
@@ -81,9 +85,11 @@ public class GatewaySecurityConfig {
         response.getHeaders().setContentType(MediaType.APPLICATION_JSON);
 
         String correlationId = exchange.getRequest().getHeaders().getFirst(Constants.HEADER_CORRELATION_ID);
+        String traceId = TracingSupport.currentTraceId(tracerProvider.getIfAvailable());
         ApiResponse<Void> body = ApiResponse.<Void>builder()
                 .success(false)
                 .correlationId(correlationId)
+                .traceId(traceId)
                 .error(ErrorResponse.builder()
                         .code(code)
                         .message(message)

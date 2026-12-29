@@ -3,9 +3,13 @@ package com.gateway.api_gateway.filter;
 import com.common.common_module.response.ApiResponse;
 import com.common.common_module.response.ErrorResponse;
 import com.common.common_module.utility.Constants;
+import com.common.common_module.utility.TracingSupport;
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
+import io.micrometer.tracing.Tracer;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.beans.factory.ObjectProvider;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.core.Ordered;
 import org.springframework.core.annotation.Order;
@@ -21,7 +25,6 @@ import reactor.core.publisher.Mono;
 import java.net.InetSocketAddress;
 import java.nio.charset.StandardCharsets;
 import java.time.Instant;
-import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.atomic.AtomicLong;
 
@@ -38,17 +41,31 @@ public class RateLimitingFilter implements WebFilter {
     private final long authCapacity;
     private final double authRefillPerSecond;
     private final ObjectMapper objectMapper;
+    private final Tracer tracer;
 
     private final ConcurrentHashMap<String, TokenBucket> buckets = new ConcurrentHashMap<>();
     private final AtomicLong lastCleanupNanos = new AtomicLong(System.nanoTime());
 
+    public RateLimitingFilter(
+            boolean enabled,
+            long generalCapacity,
+            double generalRefillPerSecond,
+            long authCapacity,
+            double authRefillPerSecond,
+            ObjectMapper objectMapper
+    ) {
+        this(enabled, generalCapacity, generalRefillPerSecond, authCapacity, authRefillPerSecond, objectMapper, null);
+    }
+
+    @Autowired
     public RateLimitingFilter(
             @Value("${app.rate-limit.enabled:true}") boolean enabled,
             @Value("${app.rate-limit.general-capacity:120}") long generalCapacity,
             @Value("${app.rate-limit.general-refill-per-second:2.0}") double generalRefillPerSecond,
             @Value("${app.rate-limit.auth-capacity:25}") long authCapacity,
             @Value("${app.rate-limit.auth-refill-per-second:0.5}") double authRefillPerSecond,
-            ObjectMapper objectMapper
+            ObjectMapper objectMapper,
+            ObjectProvider<Tracer> tracerProvider
     ) {
         this.enabled = enabled;
         this.generalCapacity = generalCapacity;
@@ -56,6 +73,7 @@ public class RateLimitingFilter implements WebFilter {
         this.authCapacity = authCapacity;
         this.authRefillPerSecond = authRefillPerSecond;
         this.objectMapper = objectMapper;
+        this.tracer = tracerProvider != null ? tracerProvider.getIfAvailable() : null;
     }
 
     @Override
@@ -112,9 +130,11 @@ public class RateLimitingFilter implements WebFilter {
         response.getHeaders().set("Retry-After", "10");
 
         String correlationId = exchange.getRequest().getHeaders().getFirst(Constants.HEADER_CORRELATION_ID);
+        String traceId = TracingSupport.currentTraceId(tracer);
         ApiResponse<Void> body = ApiResponse.<Void>builder()
                 .success(false)
                 .correlationId(correlationId)
+                .traceId(traceId)
                 .error(ErrorResponse.builder()
                         .code("RATE_LIMIT_EXCEEDED")
                         .message("Too many requests. Please try again in a few seconds.")

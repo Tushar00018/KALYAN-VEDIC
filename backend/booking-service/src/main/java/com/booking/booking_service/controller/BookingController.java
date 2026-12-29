@@ -6,6 +6,7 @@ import com.booking.booking_service.dto.CreateBookingRequest;
 import com.booking.booking_service.enums.BookingStatus;
 import com.booking.booking_service.filter.RequestIdentityResolver;
 import com.booking.booking_service.service.BookingService;
+import com.common.common_module.resilience.CircuitBreakerExecutor;
 import com.common.common_module.response.ApiResponse;
 import com.common.common_module.response.PagedResponse;
 import com.common.common_module.utility.Constants;
@@ -26,6 +27,7 @@ public class BookingController {
 
     private final BookingService bookingService;
     private final RequestIdentityResolver identityResolver;
+    private final CircuitBreakerExecutor circuitBreakerExecutor;
 
     @GetMapping
     public ResponseEntity<ApiResponse<String>> healthInfo() {
@@ -44,13 +46,22 @@ public class BookingController {
             @Valid @RequestBody CreateBookingRequest createRequest
     ) {
         var identity = identityResolver.requireAuthenticated(request);
-        BookingResponse created = bookingService.createBooking(
-                createRequest, idempotencyKey, identity.userId(), identity.email(), identity.email());
-        return ResponseEntity.status(HttpStatus.CREATED).body(ApiResponse.<BookingResponse>builder()
-                .success(true)
-                .message("Booking hold created; complete payment before expiration")
-                .data(created)
-                .build());
+        return circuitBreakerExecutor.execute(
+                "bookingCreation",
+                () -> {
+                    BookingResponse created = bookingService.createBooking(
+                            createRequest, idempotencyKey, identity.userId(), identity.email(), identity.email());
+                    return ResponseEntity.status(HttpStatus.CREATED).body(ApiResponse.<BookingResponse>builder()
+                            .success(true)
+                            .message("Booking hold created; complete payment before expiration")
+                            .data(created)
+                            .build());
+                },
+                ex -> ResponseEntity.status(HttpStatus.SERVICE_UNAVAILABLE).body(ApiResponse.<BookingResponse>builder()
+                        .success(false)
+                        .message("Booking service is temporarily unavailable. Please try again shortly.")
+                        .build())
+        );
     }
 
     @Operation(summary = "Get current authenticated user's booking history")

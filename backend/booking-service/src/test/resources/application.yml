@@ -17,6 +17,12 @@ spring:
     scheduling:
       enabled: false
 
+management:
+  otlp:
+    tracing:
+      export:
+        enabled: false
+
 app:
   payment:
     provider: SANDBOX

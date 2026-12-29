@@ -11,3 +11,9 @@ spring:
     elasticsearch:
       repositories:
         enabled: false
+
+management:
+  otlp:
+    tracing:
+      export:
+        enabled: false

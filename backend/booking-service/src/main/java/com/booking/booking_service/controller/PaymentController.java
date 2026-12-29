@@ -4,6 +4,7 @@ import com.booking.booking_service.dto.BookingResponse;
 import com.booking.booking_service.dto.VerifyPaymentRequest;
 import com.booking.booking_service.filter.RequestIdentityResolver;
 import com.booking.booking_service.service.BookingService;
+import com.common.common_module.resilience.CircuitBreakerExecutor;
 import com.common.common_module.response.ApiResponse;
 import com.common.common_module.utility.Constants;
 import io.swagger.v3.oas.annotations.Operation;
@@ -11,6 +12,7 @@ import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
@@ -22,6 +24,7 @@ public class PaymentController {
 
     private final BookingService bookingService;
     private final RequestIdentityResolver identityResolver;
+    private final CircuitBreakerExecutor circuitBreakerExecutor;
 
     @Operation(summary = "Verify payment signature and confirm booking atomically")
     @PostMapping("/verify")
@@ -30,12 +33,21 @@ public class PaymentController {
             @Valid @RequestBody VerifyPaymentRequest verifyRequest
     ) {
         var identity = identityResolver.requireAuthenticated(request);
-        BookingResponse result = bookingService.verifyAndConfirmPayment(verifyRequest, identity.userId());
-        return ResponseEntity.ok(ApiResponse.<BookingResponse>builder()
-                .success(true)
-                .message("Payment processed")
-                .data(result)
-                .build());
+        return circuitBreakerExecutor.execute(
+                "paymentVerification",
+                () -> {
+                    BookingResponse result = bookingService.verifyAndConfirmPayment(verifyRequest, identity.userId());
+                    return ResponseEntity.ok(ApiResponse.<BookingResponse>builder()
+                            .success(true)
+                            .message("Payment processed")
+                            .data(result)
+                            .build());
+                },
+                ex -> ResponseEntity.status(HttpStatus.SERVICE_UNAVAILABLE).body(ApiResponse.<BookingResponse>builder()
+                        .success(false)
+                        .message("Payment verification is temporarily unavailable. Please try again shortly.")
+                        .build())
+        );
     }
 
     @Operation(summary = "Create a new payment order for retrying a failed/pending booking")

@@ -18,11 +18,24 @@ scrape_configs:
     static_configs:
       - targets: ["localhost:9090"]
 
+  # Grafana Tempo Self-Monitoring (Ingestion, Metrics Generator, Storage)
+  - job_name: "tempo"
+    metrics_path: "/metrics"
+    scrape_interval: 15s
+    static_configs:
+      - targets: ["tempo:3200"]
+        labels:
+          application: "tempo"
+          environment: "local"
+
   # Microservices Scraping (Host Resolution for local development via host.docker.internal)
   - job_name: "spring-boot-microservices"
     metrics_path: "/actuator/prometheus"
     scrape_interval: 5s
     scrape_timeout: 4s
+    scrape_protocols:
+      - OpenMetricsText1.0.0
+      - PrometheusText0.0.4
     static_configs:
       - targets: ["host.docker.internal:9090"]
         labels:
@@ -59,6 +72,9 @@ scrape_configs:
     metrics_path: "/serviceMgmt/actuator/prometheus"
     scrape_interval: 5s
     scrape_timeout: 4s
+    scrape_protocols:
+      - OpenMetricsText1.0.0
+      - PrometheusText0.0.4
     static_configs:
       - targets: ["host.docker.internal:4040"]
         labels:
@@ -71,6 +87,9 @@ scrape_configs:
       - server: "http://eureka-service:8761/eureka"
     metrics_path: "/actuator/prometheus"
     scrape_interval: 10s
+    scrape_protocols:
+      - OpenMetricsText1.0.0
+      - PrometheusText0.0.4
     relabel_configs:
       # Use the Eureka application name as application label (lowercase)
       - source_labels: [__meta_eureka_app_name]

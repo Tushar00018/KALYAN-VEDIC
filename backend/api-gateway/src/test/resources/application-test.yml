@@ -16,6 +16,12 @@ eureka:
     register-with-eureka: false
     fetch-registry: false
 
+management:
+  otlp:
+    tracing:
+      export:
+        enabled: false
+
 SECRET_KEY: testSuperSecretKeyForJwt1092387456
 EXPIRATION_TIME: 180000
 REFRESH_TOKEN_EXPIRATION_TIME: 604800000
